@@ -1,8 +1,10 @@
 "use server";
 
 import { headers } from "next/headers";
+import { createClient as createPlainClient } from "@supabase/supabase-js";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { supabaseAnonKey, supabaseUrl } from "@/lib/supabase/env";
 import { fail, ok, type ActionResult } from "./result";
 import {
   resendSchema,
@@ -71,7 +73,12 @@ export async function requestPasswordReset(input: ResetRequestInput): Promise<Ac
   const parsed = resetRequestSchema.safeParse(input);
   if (!parsed.success) return fail("validation");
   if (await isAllowed(parsed.data.email)) {
-    const supabase = await createClient();
+    // Not the cookie-based client: it ties the link to the browser that asked for it, so opening
+    // the email on a phone, or in a mail app's own browser, quietly failed. This kind of link
+    // works in any browser; /auth/finish reads it there.
+    const supabase = createPlainClient(supabaseUrl(), supabaseAnonKey(), {
+      auth: { flowType: "implicit", persistSession: false, autoRefreshToken: false },
+    });
     await supabase.auth.resetPasswordForEmail(parsed.data.email, {
       redirectTo: await confirmUrl(),
     });

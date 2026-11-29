@@ -718,6 +718,7 @@ Format: user action → system response → resulting state (ACs).
 | canvas.attachment.open / canvas.attachment.showing | "Open" (button-look chip with a side-panel icon) / "Showing in the side panel" (replaces the hint while that card is the open one; the strip and chip turn dark) *(2026-11-21: please confirm)* |
 | canvas.attachment.assets | "Screens attached" / "Screens and details in the side panel" (strip on a Current assets card that has screens) |
 | canvas.attachment.sources | "Sources attached" / "Where each source came from, in the side panel" (strip on an Evidence card once it has sources) |
+| auth.checkingLink / auth.resetSentHelp / auth.resetSendAgain | "Checking your link…" (shown for a moment while a reset link is opened) / "It can take a few minutes. Check your spam folder if you can't see it." / "Send another link" (a link under the "reset link is on its way" message) *(2026-11-29: please confirm)* |
 | email.audit.title / email.audit.help | "Quick audit" / "Checks this email against the toolkit, by part and by lens. Every quote comes from the email." *(Phase 1, 2026-11-21: please confirm)* |
 | email.audit.run / email.audit.again / email.audit.running / email.audit.notRun | "Run quick audit" / "Run again" / "Auditing this email…" / "Not audited yet." |
 | email.audit.summary / email.audit.usedPrinciples | "3 friction points, 5 working well" / "Audited against 20 toolkit principles" (opens to list them; any outside the shortlist are marked "outside the shortlist") |

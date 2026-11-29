@@ -39,5 +39,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.redirect(new URL("/sign-in", origin));
   }
 
-  return NextResponse.redirect(new URL("/auth/expired?type=signup", origin));
+  // No code or token in the address: a reset link opened in any browser carries its proof after
+  // the "#", which only the browser can read. The page it goes to reads it (or says it's expired).
+  return NextResponse.redirect(new URL("/auth/finish", origin));
 }

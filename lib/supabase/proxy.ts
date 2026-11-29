@@ -3,7 +3,14 @@ import { NextResponse, type NextRequest } from "next/server";
 import type { Database } from "./database.types";
 import { supabaseAnonKey, supabaseUrl } from "./env";
 
-const PUBLIC_PATHS = ["/sign-in", "/sign-up", "/reset", "/auth/confirm", "/auth/expired"];
+const PUBLIC_PATHS = [
+  "/sign-in",
+  "/sign-up",
+  "/reset",
+  "/auth/confirm",
+  "/auth/finish",
+  "/auth/expired",
+];
 
 function isPublic(pathname: string): boolean {
   return PUBLIC_PATHS.some((p) => pathname === p || pathname.startsWith(`${p}/`));

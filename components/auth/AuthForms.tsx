@@ -49,7 +49,7 @@ const successCopy: Partial<Record<Status, string>> = {
   resetSent: c.resetSent,
 };
 
-function AuthCard({ title, children }: { title: string; children: ReactNode }) {
+export function AuthCard({ title, children }: { title: string; children: ReactNode }) {
   return (
     <main className="flex min-h-full flex-1 items-center justify-center px-4 py-12">
       <div className="w-full max-w-[400px] rounded-xl border border-line bg-surface p-8">
@@ -278,7 +278,19 @@ export function ResetRequestForm({ action }: { action: Action<ResetRequestInput>
     <AuthCard title={c.resetTitle}>
       <StatusMessage status={status} online={online} />
       {status === "resetSent" ? (
-        <p className="text-body">{c.resetSent}</p>
+        <div className="grid gap-3">
+          <p className="text-body">{c.resetSent}</p>
+          <p className="text-small text-muted">{c.resetSentHelp}</p>
+          <p className="text-small">
+            {/* A plain link on purpose: it reloads this page with an empty form. */}
+            <a
+              className="text-ink underline decoration-line-strong underline-offset-4 hover:decoration-ink"
+              href="/reset"
+            >
+              {c.resetSendAgain}
+            </a>
+          </p>
+        </div>
       ) : (
         <form noValidate onSubmit={form.handleSubmit(submit)}>
           <Field

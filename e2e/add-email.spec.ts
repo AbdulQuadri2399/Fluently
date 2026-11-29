@@ -80,7 +80,13 @@ test("Emails only: Screens is coming soon; add emails on the brief and the canva
     page.locator(".react-flow__node").filter({ hasText: "Twenty percent off" }),
   ).toHaveCount(0);
 
-  const { data } = await serviceClient().from("emails").select("subject").order("created_at");
+  // Only this test's project (the database keeps what earlier runs left behind).
+  const projectId = /\/projects\/([0-9a-f-]{36})/.exec(page.url())![1]!;
+  const { data } = await serviceClient()
+    .from("emails")
+    .select("subject")
+    .eq("project_id", projectId)
+    .order("created_at");
   expect((data ?? []).map((e) => e.subject)).toContain("Welcome to Examplebank");
   expect((data ?? []).map((e) => e.subject)).not.toContain("Twenty percent off");
 });
