@@ -40,7 +40,7 @@ export const statusCircleMeta = {
     purpose: {
       "state.new": "Added and not run yet: an empty outline in muted ink.",
       "state.running":
-        "Being worked on now: a quarter arc turning on a faint track. Stops turning under reduced motion.",
+        "Being worked on now: a quarter arc turning on a faint track, once every 1.2 s, easing in and out. Stops turning under reduced motion.",
       "state.done": "Has run and nothing it depends on changed: a filled ink circle with a tick.",
       "state.stale":
         "Out of date: half filled in amber. The only state with colour, because it needs the person.",
@@ -66,7 +66,7 @@ export const statusCircleMeta = {
       stale: "status-circle.stale",
     },
     spacing: { size: "status-circle.size" },
-    motion: { spin: "status-circle.spin" },
+    motion: { spin: "status-circle.spin", "spin-ease": "status-circle.spin-ease" },
   },
   aiHints: {
     priority: "high",

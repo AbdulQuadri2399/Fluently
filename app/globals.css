@@ -104,6 +104,8 @@
   --button-font-size: 13.5px;
   --button-duration: var(--duration-fast);
   --button-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --button-spinner-duration: 1200ms;
+  --button-spinner-ease: cubic-bezier(0.45, 0, 0.55, 1);
 }
 
 /* Status circle (components/ui/status-circle.tokens.json, DS13). */
@@ -115,7 +117,8 @@
   --status-circle-done-tick: var(--paper);
   --status-circle-stale: var(--warn);
   --status-circle-size: 15px;
-  --status-circle-spin: 1100ms;
+  --status-circle-spin: 1200ms;
+  --status-circle-spin-ease: cubic-bezier(0.45, 0, 0.55, 1);
 }
 
 /* Strength tag (components/canvas/StrengthTag.tokens.json, AC12.12, DS10). */

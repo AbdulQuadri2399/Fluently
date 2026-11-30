@@ -29,7 +29,7 @@ export function StatusCircle({
       className={cn(
         "size-(--status-circle-size) shrink-0",
         state === "running" &&
-          "animate-[spin_var(--status-circle-spin)_linear_infinite] motion-reduce:animate-none",
+          "animate-[spin_var(--status-circle-spin)_var(--status-circle-spin-ease)_infinite] motion-reduce:animate-none",
         className,
       )}
     >

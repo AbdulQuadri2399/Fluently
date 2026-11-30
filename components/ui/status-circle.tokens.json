@@ -32,6 +32,10 @@
     "spin": {
       "$type": "duration",
       "$value": "{duration.spin}"
+    },
+    "spin-ease": {
+      "$type": "cubicBezier",
+      "$value": "{ease.loop}"
     }
   }
 }

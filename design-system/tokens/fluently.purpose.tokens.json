@@ -239,7 +239,7 @@
     },
     "spin": {
       "$type": "duration",
-      "$value": "1100ms",
+      "$value": "1200ms",
       "$description": "One turn of a running indicator; stops under reduced motion"
     }
   },
@@ -248,6 +248,11 @@
       "$type": "cubicBezier",
       "$value": [0.23, 1, 0.32, 1],
       "$description": "Things arriving or responding"
+    },
+    "loop": {
+      "$type": "cubicBezier",
+      "$value": [0.45, 0, 0.55, 1],
+      "$description": "Repeating loaders (spinners, progress, placeholders): eases in and out each cycle"
     }
   },
   "radius": {

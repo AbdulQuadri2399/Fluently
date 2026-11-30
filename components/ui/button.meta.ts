@@ -135,7 +135,12 @@ export const buttonMeta = {
       gap: "button.gap",
     },
     typography: { "font-size": "button.font-size" },
-    motion: { duration: "button.duration", ease: "button.ease" },
+    motion: {
+      duration: "button.duration",
+      ease: "button.ease",
+      "spinner-duration": "button.spinner-duration",
+      "spinner-ease": "button.spinner-ease",
+    },
   },
   aiHints: {
     priority: "high",

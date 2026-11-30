@@ -84,7 +84,10 @@ export function Button({
             {reduced ? (
               <span aria-hidden="true">…</span>
             ) : (
-              <CircleNotch className="animate-spin" aria-hidden="true" />
+              <CircleNotch
+                className="animate-[spin_var(--button-spinner-duration)_var(--button-spinner-ease)_infinite]"
+                aria-hidden="true"
+              />
             )}
             {loadingLabel ?? children}
           </>
