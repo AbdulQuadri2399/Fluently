@@ -253,6 +253,14 @@ export function CardBody({
           ) : null}
         </span>
         <span className="flex shrink-0 flex-col items-center gap-1.5">
+          {/* The status circle sits above the expand arrow (DS17). */}
+          {rs ? (
+            <StatusCircle
+              state={rs.state}
+              label={c.runState[rs.state]}
+              reason={rs.reason ? c.runState[rs.reason] : undefined}
+            />
+          ) : null}
           {onToggle ? (
             <button
               type="button"
@@ -270,13 +278,6 @@ export function CardBody({
                 <CaretDownIcon aria-hidden="true" className="size-3.5" />
               )}
             </button>
-          ) : null}
-          {rs ? (
-            <StatusCircle
-              state={rs.state}
-              label={c.runState[rs.state]}
-              reason={rs.reason ? c.runState[rs.reason] : undefined}
-            />
           ) : null}
         </span>
       </div>
