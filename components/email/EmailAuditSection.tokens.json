@@ -1,0 +1,28 @@
+{
+  "findings-list": {
+    "fg": {
+      "$type": "color",
+      "$value": "{text.default}"
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "{text.muted}"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{border.hairline}"
+    },
+    "error": {
+      "$type": "color",
+      "$value": "{status.bad}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.sm}"
+    },
+    "quote-font-size": {
+      "$type": "dimension",
+      "$value": "{type.reading-small}"
+    }
+  }
+}

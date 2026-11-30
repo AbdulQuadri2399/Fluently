@@ -1,0 +1,48 @@
+{
+  "dialog": {
+    "overlay": {
+      "$type": "color",
+      "$value": "{bg.overlay}"
+    },
+    "bg": {
+      "$type": "color",
+      "$value": "{bg.surface}"
+    },
+    "fg": {
+      "$type": "color",
+      "$value": "{text.default}"
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "{text.muted}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.xl}"
+    },
+    "shadow": {
+      "$type": "shadow",
+      "$value": "{elevation.overlay}"
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.6}"
+    },
+    "max-width": {
+      "$type": "dimension",
+      "$value": "{size.dialog}"
+    },
+    "open": {
+      "$type": "duration",
+      "$value": "{duration.base}"
+    },
+    "close": {
+      "$type": "duration",
+      "$value": "{duration.exit}"
+    },
+    "ease": {
+      "$type": "cubicBezier",
+      "$value": "{ease.out}"
+    }
+  }
+}

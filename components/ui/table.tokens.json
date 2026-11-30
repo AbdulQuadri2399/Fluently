@@ -1,0 +1,28 @@
+{
+  "table": {
+    "border": {
+      "$type": "color",
+      "$value": "{border.hairline}"
+    },
+    "row-hover": {
+      "$type": "color",
+      "$value": "{bg.subtle}"
+    },
+    "head-fg": {
+      "$type": "color",
+      "$value": "{text.muted}"
+    },
+    "font-size": {
+      "$type": "dimension",
+      "$value": "{type.small}"
+    },
+    "cell-padding-x": {
+      "$type": "dimension",
+      "$value": "{space.3}"
+    },
+    "cell-padding-y": {
+      "$type": "dimension",
+      "$value": "{space.2}"
+    }
+  }
+}

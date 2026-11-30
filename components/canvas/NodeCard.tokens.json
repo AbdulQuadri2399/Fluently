@@ -1,0 +1,76 @@
+{
+  "tree-card": {
+    "bg": {
+      "$type": "color",
+      "$value": "{bg.surface}"
+    },
+    "fg": {
+      "$type": "color",
+      "$value": "{text.default}"
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "{text.muted}"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{border.hairline}"
+    },
+    "subtle": {
+      "$type": "color",
+      "$value": "{bg.subtle}"
+    },
+    "selected": {
+      "$type": "color",
+      "$value": "{text.default}"
+    },
+    "halo": {
+      "$type": "color",
+      "$value": "{border.hairline}"
+    },
+    "error": {
+      "$type": "color",
+      "$value": "{status.bad}"
+    },
+    "attention": {
+      "$type": "color",
+      "$value": "{status.warn}"
+    },
+    "attention-bg": {
+      "$type": "color",
+      "$value": "{status.warn-bg}"
+    },
+    "error-bg": {
+      "$type": "color",
+      "$value": "{status.bad-bg}"
+    },
+    "info": {
+      "$type": "color",
+      "$value": "{accent.default}"
+    },
+    "info-bg": {
+      "$type": "color",
+      "$value": "{accent.subtle}"
+    },
+    "neutral-bg": {
+      "$type": "color",
+      "$value": "{bg.canvas}"
+    },
+    "handle": {
+      "$type": "color",
+      "$value": "{line.connector}"
+    },
+    "spinner-track": {
+      "$type": "color",
+      "$value": "{border.strong}"
+    },
+    "spinner-arc": {
+      "$type": "color",
+      "$value": "{text.default}"
+    },
+    "dimmed-opacity": {
+      "$type": "number",
+      "$value": "{opacity.dimmed}"
+    }
+  }
+}

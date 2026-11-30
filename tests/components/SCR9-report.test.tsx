@@ -168,7 +168,7 @@ describe("SCR9 Audit Report", () => {
         "9 sources across 4 kinds gave 4 findings, 2 themes and 2 opportunities: 1 high, 0 medium and 1 low confidence.",
       ),
     ).toBeTruthy();
-    const marker = screen.getAllByRole("link", { name: "Source 1" })[0]!;
+    const marker = screen.getAllByRole("link", { name: /^Source 1: / })[0]!;
     expect(marker.getAttribute("href")).toBe("#ref-1");
     expect(document.getElementById("ref-1")!.textContent).toContain("The goal-gradient hypothesis");
     expect(screen.getByText("AI independent inference")).toBeTruthy();

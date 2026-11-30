@@ -6,9 +6,10 @@ export function Input({ className, type = "text", ...props }: ComponentProps<"in
     <input
       type={type}
       className={cn(
-        "h-9 w-full rounded-sm border border-line bg-surface px-3 text-small text-ink placeholder:text-muted",
-        "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink",
-        "aria-invalid:border-bad disabled:opacity-40",
+        // Only its own tokens (--text-field-*, input.tokens.json); see input.meta.ts.
+        "h-(--text-field-height) w-full rounded-(--text-field-radius) border border-(color:--text-field-border) bg-(--text-field-bg) px-(--text-field-padding-x) text-(length:--text-field-font-size) text-(color:--text-field-fg) placeholder:text-(color:--text-field-placeholder)",
+        "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(color:--text-field-focus-ring)",
+        "aria-invalid:border-(color:--text-field-border-invalid) disabled:opacity-(--text-field-disabled-opacity)",
         className,
       )}
       {...props}

@@ -29,8 +29,8 @@ Counts: **67 components**: 48 built, 5 Fluently soon, 14 core for clients. ("Bui
 ## 2. Inputs and forms
 | Component | Status | In code today | Variants and states | Notes |
 |---|---|---|---|---|
-| Text field | Built | `components/ui/input.tsx` | default, error (with message), disabled, read-only | Border must move to `border.field` (3:1) |
-| Text area | Built | `components/ui/textarea.tsx` | auto-grow, line limit (competitors: 5 lines) | |
+| Text field | Built · **agent-ready** | `components/ui/input.tsx` | default, error (with message), disabled, read-only | Border must move to `border.field` (3:1) |
+| Text area | Built · **agent-ready** | `components/ui/textarea.tsx` | auto-grow, line limit (competitors: 5 lines) | |
 | Coached field | Built | `components/intake/CoachedField.tsx` | idle, suggestion shown, accepted, unavailable | Fluently-specific: AI suggestion under a field |
 | Label and help text | Built | `components/ui/label.tsx` | required marker in words, help, error | |
 | Checkbox | Built | `components/ui/checkbox.tsx` | checked, mixed, disabled | |
@@ -50,10 +50,10 @@ Counts: **67 components**: 48 built, 5 Fluently soon, 14 core for clients. ("Bui
 | Status pill | Built | `badge.tsx` (kind=status) | ok, warn, bad, info, neutral | Words always present |
 | Strength tag | Built · **agent-ready**, dots added | `components/canvas/StrengthTag.tsx` | High / Med / Low; strength vs confidence wording | **Add the dot shape** ●●○ (DS10) |
 | Status circle | Built · **agent-ready** | small green tick on cards today | not run yet, running, up to date, out of date (+ reason) | DS13; accessible name and tooltip |
-| Table | Built | `components/ui/table.tsx` | comfortable / compact rows, sticky header, sortable header, right-aligned numbers | Horizontal hairlines only, small-caps headers |
+| Table | Built · **agent-ready** | `components/ui/table.tsx` | comfortable / compact rows, sticky header, sortable header, right-aligned numbers | Horizontal hairlines only, small-caps headers |
 | Data table with sorting and filters | Core for clients | — | sort, filter chips, empty, loading rows | Builds on Table |
 | Property list | Built | details panel rows in `Inspector.tsx` | label/value, editable value | |
-| Findings list | Built | `components/email/EmailAuditSection.tsx` | grouped by part; Friction / Working well; proof kind (quote, read from the image, measured) | Restyle to Spellbook shape: finding · why it matters (cited) · suggested change (02) |
+| Findings list | Built · **agent-ready** | `components/email/EmailAuditSection.tsx` | grouped by part; Friction / Working well; proof kind (quote, read from the image, measured) | Restyle to Spellbook shape: finding · why it matters (cited) · suggested change (02) |
 | Link list | Built | `components/email/LinkList.tsx` | button vs link, main, above/below the fold, small to tap, low contrast | Email-specific |
 | Avatar | Built (ad hoc) | account menu initials | initials, image | |
 | Key (keyboard shortcut) | Core for clients | — | single, combo | Geist Mono, `radius.xs` |
@@ -64,7 +64,7 @@ Counts: **67 components**: 48 built, 5 Fluently soon, 14 core for clients. ("Bui
 ## 4. Feedback
 | Component | Status | In code today | Variants and states | Notes |
 |---|---|---|---|---|
-| Toast | Built | `components/ui/toaster.tsx` | success, error, with Undo (10 s) | Hairline toast, bottom-left, fade only |
+| Toast | Built · **agent-ready** | `components/ui/toaster.tsx` | success, error, with Undo (10 s) | Hairline toast, bottom-left, fade only |
 | Inline alert | Built (ad hoc) | `role="alert"` paragraphs | error, warning, info | Make one component |
 | Banner | Built (ad hoc) | trial / budget notices | info, warning | |
 | Run progress | Fluently soon | `components/canvas/ActivityPanel.tsx` (activity log) | steps with counts, time, estimate, current step; uses status circles | DS14; reused by research and the quick audit |
@@ -87,14 +87,14 @@ Counts: **67 components**: 48 built, 5 Fluently soon, 14 core for clients. ("Bui
 ## 6. Overlays
 | Component | Status | In code today | Variants and states | Notes |
 |---|---|---|---|---|
-| Dialog | Built | `components/ui/dialog.tsx` | standard, confirm (destructive), form | `radius.xl`, `elevation.overlay` |
+| Dialog | Built · **agent-ready** | `components/ui/dialog.tsx` | standard, confirm (destructive), form | `radius.xl`, `elevation.overlay` |
 | Popover and hover card | Fluently soon | — | citation preview card | 300 ms hover delay (02 A, micro-interaction 1) |
 | Sheet | Built | `components/ui/sheet.tsx` | right side | |
 
 ## 7. Canvas (Fluently-specific, but generic enough for any staged method)
 | Component | Status | In code today | Variants and states | Notes |
 |---|---|---|---|---|
-| Tree card | Built | `components/canvas/NodeCard.tsx` | collapsed, expanded, selected, dimmed (trace), new arrival, AI-suggested | Add status circle (DS13); small-caps type label |
+| Tree card | Built · **agent-ready** | `components/canvas/NodeCard.tsx` | collapsed, expanded, selected, dimmed (trace), new arrival, AI-suggested | Add status circle (DS13); small-caps type label |
 | Attachment strip | Built | `components/canvas/AttachmentStrip.tsx` | email (phone shape), screens, sources; open / showing | |
 | Lane and lane header | Fluently soon | `components/canvas/TreeCanvas.tsx` | numbered header "3 Themes · 4" (DS12), add (+), empty lane | |
 | Connector | Built | `components/canvas/DashedEdge.tsx` | solid accepted, dashed AI-suggested, traced | Switch from all-dashed to solid (DS10) |
@@ -106,7 +106,7 @@ Counts: **67 components**: 48 built, 5 Fluently soon, 14 core for clients. ("Bui
 | Component | Status | In code today | Variants and states | Notes |
 |---|---|---|---|---|
 | Report layout | Built | `components/report/ReportView.tsx` | reading column 680 px, Newsreader | Restyle per Direction A |
-| Citation marker | Fluently soon | numbered references in the report | superscript ink-blue, hover/focus preview | Pairs with the hover card |
+| Citation marker | Built · **agent-ready** | numbered references in the report | superscript ink-blue, hover/focus preview | Pairs with the hover card |
 | Reference list | Built | report references | numbered, hanging indent, source type and date | |
 | Evidence quote card | Core for clients | — | quote, source, date | From Direction C; optional |
 

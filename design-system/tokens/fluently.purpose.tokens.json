@@ -36,6 +36,13 @@
         "fluently.dark": "#24221d",
         "fluently.css": "--soft"
       }
+    },
+    "overlay": {
+      "$type": "color",
+      "$value": "rgba(29,27,23,0.32)",
+      "$extensions": {
+        "fluently.dark": "rgba(0,0,0,0.55)"
+      }
     }
   },
   "border": {
@@ -62,7 +69,8 @@
       "$value": "#8f8778",
       "$description": "Input outlines, at least 3 to 1",
       "$extensions": {
-        "fluently.dark": "#78715f"
+        "fluently.dark": "#78715f",
+        "fluently.css": "--field"
       }
     }
   },
@@ -227,6 +235,11 @@
       "$type": "number",
       "$value": 0.4,
       "$description": "Disabled controls"
+    },
+    "dimmed": {
+      "$type": "number",
+      "$value": 0.35,
+      "$description": "Cards off the traced path"
     }
   },
   "duration": {
@@ -241,6 +254,28 @@
       "$type": "duration",
       "$value": "1200ms",
       "$description": "One turn of a running indicator; stops under reduced motion"
+    },
+    "base": {
+      "$type": "duration",
+      "$value": "200ms",
+      "$extensions": {
+        "fluently.css": "--duration-base"
+      }
+    },
+    "exit": {
+      "$type": "duration",
+      "$value": "150ms",
+      "$description": "Things leaving (faster than arriving)"
+    },
+    "hover-delay": {
+      "$type": "duration",
+      "$value": "300ms",
+      "$description": "Wait before a hover preview opens"
+    },
+    "preview": {
+      "$type": "duration",
+      "$value": "150ms",
+      "$description": "Hover previews appearing (citation card)"
     }
   },
   "ease": {
@@ -266,6 +301,22 @@
     "full": {
       "$type": "dimension",
       "$value": "999px"
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": "8px"
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": "10px"
+    },
+    "xl": {
+      "$type": "dimension",
+      "$value": "12px"
+    },
+    "xs": {
+      "$type": "dimension",
+      "$value": "4px"
     }
   },
   "size": {
@@ -286,6 +337,14 @@
       "$type": "dimension",
       "$value": "15px",
       "$description": "Small state symbols (status circle)"
+    },
+    "dialog": {
+      "$type": "dimension",
+      "$value": "480px"
+    },
+    "text-area-min": {
+      "$type": "dimension",
+      "$value": "96px"
     }
   },
   "space": {
@@ -300,6 +359,10 @@
     "2": {
       "$type": "dimension",
       "$value": "8px"
+    },
+    "6": {
+      "$type": "dimension",
+      "$value": "24px"
     }
   },
   "type": {
@@ -314,6 +377,10 @@
       "$extensions": {
         "fluently.css": "--text-caption"
       }
+    },
+    "reading-small": {
+      "$type": "dimension",
+      "$value": "15px"
     }
   },
   "evidence": {
@@ -343,6 +410,22 @@
     "low-bg": {
       "$type": "color",
       "$value": "{status.bad-bg}"
+    }
+  },
+  "elevation": {
+    "float": {
+      "$type": "shadow",
+      "$value": "0 1px 0 rgba(29,27,23,.04), 0 10px 30px rgba(29,27,23,.07)",
+      "$extensions": {
+        "fluently.css": "--shadow-1"
+      }
+    },
+    "overlay": {
+      "$type": "shadow",
+      "$value": "0 16px 48px rgba(29,27,23,.12)",
+      "$extensions": {
+        "fluently.css": "--shadow-2"
+      }
     }
   }
 }

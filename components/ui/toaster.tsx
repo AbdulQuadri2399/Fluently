@@ -11,7 +11,9 @@ export function Toaster() {
       // Clear of the 232 px sidebar (03b SCR3).
       offset={{ left: 256, bottom: 24 }}
       toastOptions={{
-        className: "!bg-surface !text-ink !border !border-line !rounded-md !text-small",
+        // Only its own tokens (--toast-*, toaster.tokens.json); see toaster.meta.ts.
+        className:
+          "!bg-(--toast-bg) !text-(color:--toast-fg) !border !border-(color:--toast-border) !rounded-(--toast-radius) !text-(length:--toast-font-size) !shadow-(--toast-shadow)",
       }}
     />
   );

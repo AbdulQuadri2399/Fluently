@@ -11,6 +11,7 @@
   --soft: #f7f6f3;
   --line: #eaeaea;
   --line-strong: #dedcd8;
+  --field: #8f8778;
   --wire: #8e8c86;
   --ink: #1f2123;
   --muted: #6f6e6a;
@@ -34,6 +35,7 @@
     --soft: #2a2926;
     --line: #33322f;
     --line-strong: #45443f;
+    --field: #78715f;
     --wire: #8b8983;
     --ink: #eeede9;
     --muted: #a8a6a0;
@@ -131,6 +133,118 @@
   --strength-tag-low-bg: var(--bad-bg);
   --strength-tag-radius: 999px;
   --strength-tag-font-size: 12px;
+}
+
+/* Text field (components/ui/input.tokens.json) */
+:root {
+  --text-field-bg: var(--surface);
+  --text-field-fg: var(--ink);
+  --text-field-placeholder: var(--muted);
+  --text-field-border: var(--field);
+  --text-field-border-invalid: var(--bad);
+  --text-field-focus-ring: var(--ink);
+  --text-field-radius: 6px;
+  --text-field-height: 36px;
+  --text-field-padding-x: 12px;
+  --text-field-font-size: 13.5px;
+  --text-field-disabled-opacity: 0.4;
+}
+
+/* Text area (components/ui/textarea.tokens.json) */
+:root {
+  --text-area-bg: var(--surface);
+  --text-area-fg: var(--ink);
+  --text-area-placeholder: var(--muted);
+  --text-area-border: var(--field);
+  --text-area-border-invalid: var(--bad);
+  --text-area-focus-ring: var(--ink);
+  --text-area-radius: 6px;
+  --text-area-min-height: 96px;
+  --text-area-padding-x: 12px;
+  --text-area-padding-y: 8px;
+  --text-area-font-size: 13.5px;
+}
+
+/* Dialog (components/ui/dialog.tokens.json) */
+:root {
+  --dialog-overlay: rgb(0 0 0 / 0.4);
+  --dialog-bg: var(--surface);
+  --dialog-fg: var(--ink);
+  --dialog-muted: var(--muted);
+  --dialog-radius: 12px;
+  --dialog-shadow: var(--shadow-2);
+  --dialog-padding: 24px;
+  --dialog-max-width: 480px;
+  --dialog-open: 200ms;
+  --dialog-close: 150ms;
+  --dialog-ease: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Toast (components/ui/toaster.tokens.json) */
+:root {
+  --toast-bg: var(--surface);
+  --toast-fg: var(--ink);
+  --toast-border: var(--line);
+  --toast-radius: 8px;
+  --toast-font-size: 13.5px;
+  --toast-shadow: var(--shadow-1);
+}
+
+/* Table (components/ui/table.tokens.json) */
+:root {
+  --table-border: var(--line);
+  --table-row-hover: var(--soft);
+  --table-head-fg: var(--muted);
+  --table-font-size: 13.5px;
+  --table-cell-padding-x: 12px;
+  --table-cell-padding-y: 8px;
+}
+
+/* Tree card (components/canvas/NodeCard.tokens.json) */
+:root {
+  --tree-card-bg: var(--surface);
+  --tree-card-fg: var(--ink);
+  --tree-card-muted: var(--muted);
+  --tree-card-border: var(--line);
+  --tree-card-subtle: var(--soft);
+  --tree-card-selected: var(--ink);
+  --tree-card-halo: var(--line);
+  --tree-card-error: var(--bad);
+  --tree-card-attention: var(--warn);
+  --tree-card-attention-bg: var(--warn-bg);
+  --tree-card-error-bg: var(--bad-bg);
+  --tree-card-info: var(--info);
+  --tree-card-info-bg: var(--info-bg);
+  --tree-card-neutral-bg: var(--canvas);
+  --tree-card-handle: var(--wire);
+  --tree-card-spinner-track: var(--line-strong);
+  --tree-card-spinner-arc: var(--ink);
+  --tree-card-dimmed-opacity: 0.35;
+}
+
+/* Findings list (components/email/EmailAuditSection.tokens.json) */
+:root {
+  --findings-list-fg: var(--ink);
+  --findings-list-muted: var(--muted);
+  --findings-list-border: var(--line);
+  --findings-list-error: var(--bad);
+  --findings-list-radius: 6px;
+  --findings-list-quote-font-size: 15px;
+}
+
+/* Citation marker (components/report/CitationMarker.tokens.json) */
+:root {
+  --citation-marker-fg: var(--info);
+  --citation-marker-card-bg: var(--surface);
+  --citation-marker-card-fg: var(--ink);
+  --citation-marker-card-muted: var(--muted);
+  --citation-marker-card-border: var(--line);
+  --citation-marker-card-shadow: var(--shadow-1);
+  --citation-marker-card-radius: 10px;
+  --citation-marker-glow: var(--info-bg);
+  --citation-marker-hover-delay: 300ms;
+  --citation-marker-enter: 150ms;
+  --citation-marker-ease: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 @theme inline {
@@ -249,5 +363,27 @@
 @media (prefers-reduced-motion: reduce) {
   .dash-flow {
     animation: none !important;
+  }
+}
+
+/* Jump to a reference (06-motion.md): the report scrolls smoothly and the reference glows pale blue,
+   fading over 1.5 s. Smooth scrolling only on the report, and never under reduced motion. */
+@keyframes citation-glow {
+  from {
+    background-color: var(--citation-marker-glow);
+  }
+  to {
+    background-color: transparent;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:has(#r-references) {
+    scroll-behavior: smooth;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [id^="ref-"]:target {
+    animation: none;
+    background-color: var(--citation-marker-glow);
   }
 }

@@ -24,10 +24,10 @@ test("Slice 8: trace, add, connect, delete with undo, merge, regenerate stale (A
   await expect(
     panel.getByRole("listitem").filter({ hasText: "Objective ·" }).first(),
   ).toBeVisible();
-  await expect(page.locator('[data-testid^="card-"].opacity-35').first()).toBeVisible();
+  await expect(page.locator('[data-testid^="card-"][data-dimmed]').first()).toBeVisible();
   await shoot(page, "SCR5-trace");
   await page.keyboard.press("Escape");
-  await expect(page.locator('[data-testid^="card-"].opacity-35')).toHaveCount(0);
+  await expect(page.locator('[data-testid^="card-"][data-dimmed]')).toHaveCount(0);
 
   // Add a theme by hand, built from a finding.
   await page.getByRole("button", { name: "Add a card to Themes" }).click();

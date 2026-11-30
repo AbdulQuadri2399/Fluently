@@ -47,4 +47,11 @@ The maps are written for people. An agent could read them, but it would still gu
 - `StrengthTag` (restyled): now its own pill on its own tokens, with the dot shape (●●● ●●○ ●○○) as a second signal besides colour.
 - Both have description files, token files and CSS variables, and pass the validator; the index lists 3 components.
 
-**Next:** Tree card, Text field, Dialog, Toast, Table, Findings list, Citation marker.
+**2026-11-30: the rest of step 3 done. 11 components are agent-ready** (index: `design-system/metadata/index.json`).
+- TreeCard (`NodeCard.tsx`): 18 own tokens covering surface, text, borders, selected outline and halo, attention, error, info and neutral labels, connection points, spinner and dimming. Dimmed cards now expose `data-dimmed` for tests instead of a class name.
+- TextField and TextArea: own tokens; **their border now uses the field colour (border.field, 3.56 to 1)** instead of the 1.37 to 1 hairline (WCAG 1.4.11).
+- Dialog: own tokens; opens in 200 ms and closes in 150 ms, growing from 98% (06-motion.md).
+- Toast, Table, FindingsList (`EmailAuditSection.tsx`): own tokens.
+- CitationMarker (new, `components/report/CitationMarker.tsx`): ink-blue superscript numbers in the report with a preview card (300 ms hover wait, at once on keyboard focus); jumping to a reference scrolls smoothly and the reference glows pale blue, fading over 1.5 s; replaces the old "[1]" links.
+
+**Next:** Figma and the agent-facing side, then the remaining components from 04 as they're needed.

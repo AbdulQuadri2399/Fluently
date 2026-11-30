@@ -25,6 +25,50 @@
       ]
     },
     {
+      "name": "CitationMarker",
+      "category": "atoms",
+      "type": "interactive",
+      "status": "built",
+      "priority": "high",
+      "description": "A source number after a sentence in the report: ink-blue superscript linking to its reference, with a preview card on hover (after 300 ms) or keyboard focus (at once).",
+      "path": "components/report/CitationMarker.tsx",
+      "metadata": "components/report/CitationMarker.meta.ts",
+      "tokens": "components/report/CitationMarker.tokens.json",
+      "keywords": ["citation", "reference", "source", "footnote", "evidence"]
+    },
+    {
+      "name": "Dialog",
+      "category": "organisms",
+      "type": "container",
+      "status": "built",
+      "priority": "high",
+      "description": "A box over a dimmed page that asks for a decision or a short form: confirm a delete, add an email, rename a project. Focus is trapped inside; Esc closes.",
+      "path": "components/ui/dialog.tsx",
+      "metadata": "components/ui/dialog.meta.ts",
+      "tokens": "components/ui/dialog.tokens.json",
+      "keywords": ["dialog", "modal", "confirm", "popup", "delete", "form"]
+    },
+    {
+      "name": "FindingsList",
+      "category": "organisms",
+      "type": "display",
+      "status": "built",
+      "priority": "medium",
+      "description": "An email's quick-audit findings in the side panel: grouped by part, each with Friction or Working well, the lens, the principle, its strength and its proof; problems outside the toolkit apart; and notes on what was left out.",
+      "path": "components/email/EmailAuditSection.tsx",
+      "metadata": "components/email/EmailAuditSection.meta.ts",
+      "tokens": "components/email/EmailAuditSection.tokens.json",
+      "keywords": [
+        "findings",
+        "audit",
+        "quick audit",
+        "friction",
+        "working well",
+        "principle",
+        "proof"
+      ]
+    },
+    {
       "name": "StatusCircle",
       "category": "atoms",
       "type": "display",
@@ -67,6 +111,77 @@
         "score",
         "tag",
         "pill"
+      ]
+    },
+    {
+      "name": "Table",
+      "category": "organisms",
+      "type": "display",
+      "status": "built",
+      "priority": "medium",
+      "description": "Rows of comparable records with column headings: projects, members, toolkit principles, findings. Horizontal lines only; numbers right-aligned.",
+      "path": "components/ui/table.tsx",
+      "metadata": "components/ui/table.meta.ts",
+      "tokens": "components/ui/table.tokens.json",
+      "keywords": ["table", "list", "rows", "columns", "data", "grid"]
+    },
+    {
+      "name": "TextArea",
+      "category": "atoms",
+      "type": "input",
+      "status": "built",
+      "priority": "medium",
+      "description": "A multi-line text input, at least 96 px tall. Same rules as TextField.",
+      "path": "components/ui/textarea.tsx",
+      "metadata": "components/ui/textarea.meta.ts",
+      "tokens": "components/ui/textarea.tokens.json",
+      "keywords": ["textarea", "multi-line", "notes", "description", "competitors"]
+    },
+    {
+      "name": "TextField",
+      "category": "atoms",
+      "type": "input",
+      "status": "built",
+      "priority": "high",
+      "description": "A single-line text input. Pair with a label, help text and an error message.",
+      "path": "components/ui/input.tsx",
+      "metadata": "components/ui/input.meta.ts",
+      "tokens": "components/ui/input.tokens.json",
+      "keywords": ["input", "text field", "field", "form", "email", "password", "search"]
+    },
+    {
+      "name": "Toast",
+      "category": "molecules",
+      "type": "display",
+      "status": "built",
+      "priority": "medium",
+      "description": "A short note bottom-left saying what just happened (\"Theme deleted.\"), with an optional Undo. 5 seconds, or 10 with Undo; pauses on hover or focus.",
+      "path": "components/ui/toaster.tsx",
+      "metadata": "components/ui/toaster.meta.ts",
+      "tokens": "components/ui/toaster.tokens.json",
+      "keywords": ["toast", "notification", "snackbar", "undo", "saved", "message"]
+    },
+    {
+      "name": "TreeCard",
+      "category": "organisms",
+      "type": "interactive",
+      "status": "built",
+      "priority": "high",
+      "description": "One card on the Opportunity Solution Tree canvas (objective, email, evidence, finding, theme, opportunity, gap…): a title, one status line in words, markers, a status circle, and an expand arrow. Also used in the list view.",
+      "path": "components/canvas/NodeCard.tsx",
+      "metadata": "components/canvas/NodeCard.meta.ts",
+      "tokens": "components/canvas/NodeCard.tokens.json",
+      "keywords": [
+        "card",
+        "node",
+        "tree",
+        "canvas",
+        "theme",
+        "opportunity",
+        "finding",
+        "evidence",
+        "objective",
+        "stage"
       ]
     }
   ]

@@ -1,5 +1,6 @@
 // Audit Report copy (SCR9), quoted from specs/fluently-mvp/03-ux-flows.md section 7.
 export const reportCopy = {
+  sourceLabel: (n: number) => `Source ${n}`,
   title: "Audit Report",
   notYet: "The Audit Report appears once research finishes.",
   hasStale: "Some parts of this report are out of date. Update them on the canvas.",

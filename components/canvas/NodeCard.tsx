@@ -59,13 +59,13 @@ const ICONS: Record<string, ComponentType<{ className?: string; "aria-hidden"?: 
 };
 
 const MARKER_TONE: Record<Marker["kind"], string> = {
-  stale: "bg-warn-bg text-warn",
-  lowSpecificity: "bg-warn-bg text-warn",
-  lowConfidence: "bg-warn-bg text-warn",
-  failed: "bg-bad-bg text-bad",
-  flagged: "bg-bad-bg text-bad",
-  overridden: "bg-info-bg text-info",
-  running: "bg-canvas text-ink",
+  stale: "bg-(--tree-card-attention-bg) text-(color:--tree-card-attention)",
+  lowSpecificity: "bg-(--tree-card-attention-bg) text-(color:--tree-card-attention)",
+  lowConfidence: "bg-(--tree-card-attention-bg) text-(color:--tree-card-attention)",
+  failed: "bg-(--tree-card-error-bg) text-(color:--tree-card-error)",
+  flagged: "bg-(--tree-card-error-bg) text-(color:--tree-card-error)",
+  overridden: "bg-(--tree-card-info-bg) text-(color:--tree-card-info)",
+  running: "bg-(--tree-card-neutral-bg) text-(color:--tree-card-fg)",
 };
 
 export type CardData = {
@@ -139,7 +139,7 @@ function Expanded({
         {d.groups.map((g) => (
           <li key={g.key} className="flex justify-between gap-3">
             <span>{g.title}</span>
-            <span className="font-mono text-[12px] text-muted">
+            <span className="font-mono text-[12px] text-(color:--tree-card-muted)">
               {g.status === "done" ? g.count : (c.stepStatus[g.status] ?? g.status)}
             </span>
           </li>
@@ -154,7 +154,11 @@ function Expanded({
       </p>,
     );
   if (!rows.length) return null;
-  return <div className="grid gap-2 border-t border-line pt-2.5 text-caption text-ink">{rows}</div>;
+  return (
+    <div className="grid gap-2 border-t border-(color:--tree-card-border) pt-2.5 text-caption text-(color:--tree-card-fg)">
+      {rows}
+    </div>
+  );
 }
 
 /** What is behind a card, when something is: an email, uploaded screens, or gathered sources. */
@@ -203,24 +207,24 @@ export function CardBody({
   return (
     <div
       className={cn(
-        "relative grid gap-2.5 rounded-md border border-line bg-surface p-3 text-left",
-        selected && "border-ink shadow-[0_0_0_3px_var(--line)]",
-        node.status === "failed" && "border-bad",
+        "relative grid gap-2.5 rounded-md border border-(color:--tree-card-border) bg-(--tree-card-bg) p-3 text-left",
+        selected && "border-(color:--tree-card-selected) shadow-[0_0_0_3px_var(--tree-card-halo)]",
+        node.status === "failed" && "border-(color:--tree-card-error)",
       )}
       style={{ width: CARD_W }}
     >
       {stale ? (
-        <span className="absolute -top-2.5 right-10 rounded-full border border-surface bg-warn-bg px-2 text-caption font-medium text-warn">
+        <span className="absolute -top-2.5 right-10 rounded-full border border-(color:--tree-card-bg) bg-(--tree-card-attention-bg) px-2 text-caption font-medium text-(color:--tree-card-attention)">
           {stale.label}
         </span>
       ) : null}
       <div className="flex gap-3">
         <span
           aria-hidden="true"
-          className="grid size-[30px] shrink-0 place-items-center rounded-sm border border-line bg-soft text-muted"
+          className="grid size-[30px] shrink-0 place-items-center rounded-sm border border-(color:--tree-card-border) bg-(--tree-card-subtle) text-(color:--tree-card-muted)"
         >
           {v.markers.some((m) => m.kind === "running") ? (
-            <span className="size-3.5 animate-spin rounded-full border-2 border-line-strong border-t-ink" />
+            <span className="size-3.5 animate-spin rounded-full border-2 border-(color:--tree-card-spinner-track) border-t-(color:--tree-card-spinner-arc)" />
           ) : (
             <Icon aria-hidden className="size-4" />
           )}
@@ -229,7 +233,12 @@ export function CardBody({
           <span className={cn("text-small font-semibold", !expanded && "line-clamp-2")}>
             {v.title}
           </span>
-          <span className={cn("text-caption text-muted", !expanded && "line-clamp-2")}>
+          <span
+            className={cn(
+              "text-caption text-(color:--tree-card-muted)",
+              !expanded && "line-clamp-2",
+            )}
+          >
             {v.status}
           </span>
           {others.length || v.tag ? (
@@ -270,7 +279,7 @@ export function CardBody({
                 e.stopPropagation();
                 onToggle(node.id);
               }}
-              className="nodrag grid size-5 place-items-center rounded-xs text-muted hover:bg-soft hover:text-ink"
+              className="nodrag grid size-5 place-items-center rounded-xs text-(color:--tree-card-muted) hover:bg-(--tree-card-subtle) hover:text-(color:--tree-card-fg)"
             >
               {expanded ? (
                 <CaretUpIcon aria-hidden="true" className="size-3.5" />
@@ -310,10 +319,11 @@ export function NodeCard({ data, selected }: NodeProps<Node<CardData>>) {
   return (
     <div
       data-testid={`card-${data.node.id}`}
+      data-dimmed={data.dimmed || undefined}
       className={cn(
         "group",
         data.isNew && (reduced ? mi.cardInReduced : mi.cardIn),
-        data.dimmed && "pointer-events-none opacity-35",
+        data.dimmed && "pointer-events-none opacity-(--tree-card-dimmed-opacity)",
       )}
       style={data.isNew ? { animationDelay: `${data.delayMs}ms` } : undefined}
       // AC22.11: an assets card accepts screens dragged from another assets card.
@@ -342,7 +352,7 @@ export function NodeCard({ data, selected }: NodeProps<Node<CardData>>) {
         type="target"
         position={Position.Left}
         isConnectable={Boolean(data.canConnect)}
-        className="!size-2 !border-wire !bg-surface opacity-0 group-focus-within:opacity-100 group-hover:opacity-100"
+        className="!size-2 !border-(color:--tree-card-handle) !bg-(--tree-card-bg) opacity-0 group-focus-within:opacity-100 group-hover:opacity-100"
       />
       <CardBody
         node={data.node}
@@ -358,7 +368,7 @@ export function NodeCard({ data, selected }: NodeProps<Node<CardData>>) {
         type="source"
         position={Position.Right}
         isConnectable={Boolean(data.canConnect)}
-        className="!size-2 !border-wire !bg-surface opacity-0 group-focus-within:opacity-100 group-hover:opacity-100"
+        className="!size-2 !border-(color:--tree-card-handle) !bg-(--tree-card-bg) opacity-0 group-focus-within:opacity-100 group-hover:opacity-100"
       />
     </div>
   );

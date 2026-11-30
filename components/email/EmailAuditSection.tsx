@@ -24,7 +24,10 @@ function Finding({ f }: { f: AuditFinding }) {
         ? c.audit.proofImage
         : c.audit.proofMeasured;
   return (
-    <li className="grid gap-1.5 rounded-sm border border-line p-2.5" data-testid="audit-finding">
+    <li
+      className="grid gap-1.5 rounded-(--findings-list-radius) border border-(color:--findings-list-border) p-2.5"
+      data-testid="audit-finding"
+    >
       <div className="flex flex-wrap items-center gap-1.5">
         <Badge kind="status" tone={f.verdict === "friction" ? "warn" : "ok"}>
           {f.verdict === "friction" ? c.audit.friction : c.audit.working}
@@ -36,13 +39,16 @@ function Finding({ f }: { f: AuditFinding }) {
         <p className="text-caption font-medium">
           {f.principleName}
           {f.extra ? (
-            <span className="font-normal text-muted"> · {c.audit.extraMarker}</span>
+            <span className="font-normal text-(color:--findings-list-muted)">
+              {" "}
+              · {c.audit.extraMarker}
+            </span>
           ) : null}
         </p>
       ) : null}
-      <p className="text-caption text-muted">
+      <p className="text-caption text-(color:--findings-list-muted)">
         {proofLabel}:{" "}
-        <span className="text-ink">
+        <span className="text-(color:--findings-list-fg)">
           {f.proofKind === "quote" ? `“${f.proofText}”` : f.proofText}
         </span>
       </p>
@@ -60,7 +66,7 @@ function Results({ view }: { view: EmailAuditView }) {
   return (
     <div className="grid gap-3">
       <p className="text-caption font-medium">{c.audit.summary(friction, working)}</p>
-      <details className="text-caption text-muted">
+      <details className="text-caption text-(color:--findings-list-muted)">
         <summary className="cursor-pointer">{c.audit.usedPrinciples(used)}</summary>
         <ul className="mt-1 grid gap-0.5">
           {view.shortlist.map((p) => (
@@ -85,11 +91,13 @@ function Results({ view }: { view: EmailAuditView }) {
           </section>
         );
       })}
-      {!inToolkit.length ? <p className="text-caption text-muted">{c.audit.noFindings}</p> : null}
+      {!inToolkit.length ? (
+        <p className="text-caption text-(color:--findings-list-muted)">{c.audit.noFindings}</p>
+      ) : null}
       {outside.length ? (
         <section aria-label={c.audit.outsideTitle} className="grid gap-1.5">
           <h4 className="text-small font-medium">{c.audit.outsideTitle}</h4>
-          <p className="text-caption text-muted">{c.audit.outsideHelp}</p>
+          <p className="text-caption text-(color:--findings-list-muted)">{c.audit.outsideHelp}</p>
           <ul className="grid gap-1.5">
             {outside.map((f) => (
               <Finding key={f.id} f={f} />
@@ -98,10 +106,16 @@ function Results({ view }: { view: EmailAuditView }) {
         </section>
       ) : null}
       {view.droppedCount ? (
-        <p className="text-caption text-muted">{c.audit.dropped(view.droppedCount)}</p>
+        <p className="text-caption text-(color:--findings-list-muted)">
+          {c.audit.dropped(view.droppedCount)}
+        </p>
       ) : null}
-      {!view.usedImage ? <p className="text-caption text-muted">{c.audit.noImage}</p> : null}
-      {!view.usedMeasured ? <p className="text-caption text-muted">{c.audit.noMeasured}</p> : null}
+      {!view.usedImage ? (
+        <p className="text-caption text-(color:--findings-list-muted)">{c.audit.noImage}</p>
+      ) : null}
+      {!view.usedMeasured ? (
+        <p className="text-caption text-(color:--findings-list-muted)">{c.audit.noMeasured}</p>
+      ) : null}
     </div>
   );
 }
@@ -152,7 +166,7 @@ export function EmailAuditSection({ emailId, fns }: { emailId: string; fns: Emai
   return (
     <section aria-label={c.audit.title} className="grid gap-3">
       <h3 className="text-small font-medium">{c.audit.title}</h3>
-      <p className="text-caption text-muted">{c.audit.help}</p>
+      <p className="text-caption text-(color:--findings-list-muted)">{c.audit.help}</p>
       <Button
         variant="secondary"
         size="sm"
@@ -164,16 +178,18 @@ export function EmailAuditSection({ emailId, fns }: { emailId: string; fns: Emai
         {view && view.status !== "running" ? c.audit.again : c.audit.run}
       </Button>
       {running ? (
-        <p role="status" className="text-caption text-muted">
+        <p role="status" className="text-caption text-(color:--findings-list-muted)">
           {c.audit.running}
         </p>
       ) : null}
       {failedToStart || view?.status === "failed" ? (
-        <p role="alert" className="text-caption text-bad">
+        <p role="alert" className="text-caption text-(color:--findings-list-error)">
           {view?.errorCode === "no_toolkit" ? c.audit.noToolkit : c.audit.failed}
         </p>
       ) : null}
-      {view === null ? <p className="text-caption text-muted">{c.audit.notRun}</p> : null}
+      {view === null ? (
+        <p className="text-caption text-(color:--findings-list-muted)">{c.audit.notRun}</p>
+      ) : null}
       {view?.status === "done" ? <Results view={view} /> : null}
     </section>
   );

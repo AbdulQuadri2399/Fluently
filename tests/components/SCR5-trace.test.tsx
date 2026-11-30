@@ -66,14 +66,14 @@ describe("SCR5 trace", () => {
   it("off-path cards fade to 35% and can't be clicked; path cards stay", () => {
     canvas(new Set(["o1", "t1", "f1", "src", "biz"]));
     for (const id of ["o1", "t1", "f1", "src", "biz"])
-      expect(card(id).className).not.toContain("opacity-35");
-    expect(card("other").className).toContain("opacity-35");
+      expect(card(id)).not.toHaveAttribute("data-dimmed");
+    expect(card("other")).toHaveAttribute("data-dimmed");
     expect(card("other").className).toContain("pointer-events-none");
   });
 
   it("no trace: nothing is dimmed", () => {
     canvas(null);
-    for (const n of nodes) expect(card(n.id).className).not.toContain("opacity-35");
+    for (const n of nodes) expect(card(n.id)).not.toHaveAttribute("data-dimmed");
   });
 
   it("path lines turn ink and thicken", () => {

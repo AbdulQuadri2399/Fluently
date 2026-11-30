@@ -4,31 +4,35 @@ import { StrengthTag } from "@/components/canvas/StrengthTag";
 import { Badge } from "@/components/ui/badge";
 import type { Citation, Report, ReportGap } from "@/lib/report/model";
 import { cn } from "@/lib/utils";
+import { CitationMarker } from "./CitationMarker";
 import { reportCopy as c } from "./copy";
 
 const date = (iso: string) =>
   new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 
-/** A citation marker: a small numbered link to the reference list (AC15.2). */
-function Cites({ nums }: { nums: number[] }) {
+/** Source numbers after a sentence (AC15.2): ink-blue superscripts with a preview (CitationMarker). */
+function Cites({ nums, citations }: { nums: number[]; citations: Citation[] }) {
   if (!nums.length)
     return (
       <Badge kind="type" className="ml-1 align-middle">
         {c.aiInference}
       </Badge>
     );
+  const byN = new Map(citations.map((r) => [r.n, r]));
   return (
     <span className="ml-0.5 whitespace-nowrap">
-      {nums.map((n) => (
-        <a
-          key={n}
-          href={`#ref-${n}`}
-          aria-label={`Source ${n}`}
-          className="ml-0.5 align-super font-mono text-[10.5px] text-info underline-offset-2 hover:underline"
-        >
-          [{n}]
-        </a>
-      ))}
+      {nums.map((n) => {
+        const r = byN.get(n);
+        return (
+          <CitationMarker
+            key={n}
+            n={n}
+            title={r?.title ?? c.sourceLabel(n)}
+            detail={r ? details(r) : undefined}
+            label={r ? `${c.sourceLabel(n)}: ${r.title}` : c.sourceLabel(n)}
+          />
+        );
+      })}
     </span>
   );
 }
@@ -253,7 +257,7 @@ export function ReportView({
                 {t.findings.map((f) => (
                   <li key={f.id}>
                     {f.text}
-                    <Cites nums={f.citations} />
+                    <Cites nums={f.citations} citations={report.citations} />
                     {f.qualitative && f.qualitative === f.citations.length ? (
                       <span className="ml-1 text-caption text-muted">
                         {c.qualitative(f.qualitative)}
@@ -280,7 +284,7 @@ export function ReportView({
               </h3>
               <p className="text-body">
                 {o.summary}
-                <Cites nums={o.citations} />
+                <Cites nums={o.citations} citations={report.citations} />
               </p>
               {o.reason ? (
                 <p className="text-small text-muted">{c.confidenceReason[o.reason] ?? ""}</p>
@@ -348,7 +352,9 @@ export function ReportView({
             <li
               key={r.id}
               id={`ref-${r.n}`}
-              className={cn("grid grid-cols-[2rem_1fr] scroll-mt-20")}
+              className={cn(
+                "grid scroll-mt-20 grid-cols-[2rem_1fr] rounded-xs target:animate-[citation-glow_1.5s_cubic-bezier(0.23,1,0.32,1)]",
+              )}
             >
               <span className="font-mono text-muted">[{r.n}]</span>
               <span>
