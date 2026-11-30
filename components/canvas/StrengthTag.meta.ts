@@ -10,7 +10,7 @@ export const strengthTagMeta = {
       "How strong the evidence is (High, Med, Low) for a theme, or how confident Fluently is in an opportunity. A pastel pill with the word and a dot shape.",
     path: "components/canvas/StrengthTag.tsx",
     status: "built",
-    figma: { nodeId: null },
+    figma: { nodeId: "4:68" },
   },
   props: {
     level: {

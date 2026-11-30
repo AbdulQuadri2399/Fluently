@@ -9,9 +9,7 @@ export const textFieldMeta = {
     description: "A single-line text input. Pair with a label, help text and an error message.",
     path: "components/ui/input.tsx",
     status: "built",
-    figma: {
-      nodeId: null,
-    },
+    figma: { nodeId: "4:79" },
   },
   props: {
     type: {

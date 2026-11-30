@@ -9,9 +9,7 @@ export const textAreaMeta = {
     description: "A multi-line text input, at least 96 px tall. Same rules as TextField.",
     path: "components/ui/textarea.tsx",
     status: "built",
-    figma: {
-      nodeId: null,
-    },
+    figma: { nodeId: "4:90" },
   },
   props: {
     rows: {

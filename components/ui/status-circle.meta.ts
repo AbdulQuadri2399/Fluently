@@ -10,7 +10,7 @@ export const statusCircleMeta = {
       "A small circle that says whether something has run: not run yet, running, up to date, or out of date. Sits in a card's top-right corner, list rows and the side panel.",
     path: "components/ui/status-circle.tsx",
     status: "built",
-    figma: { nodeId: null },
+    figma: { nodeId: "4:58" },
   },
   props: {
     state: {

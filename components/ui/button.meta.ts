@@ -13,7 +13,7 @@ export const buttonMeta = {
       "Starts an action on this page: saving, starting a run, confirming, cancelling or deleting. Not for going to another page (use Link).",
     path: "components/ui/button.tsx",
     status: "built",
-    figma: { nodeId: null },
+    figma: { nodeId: "3:122" },
   },
   props: {
     variant: {

@@ -34,7 +34,13 @@
       "path": "components/report/CitationMarker.tsx",
       "metadata": "components/report/CitationMarker.meta.ts",
       "tokens": "components/report/CitationMarker.tokens.json",
-      "keywords": ["citation", "reference", "source", "footnote", "evidence"]
+      "keywords": [
+        "citation",
+        "reference",
+        "source",
+        "footnote",
+        "evidence"
+      ]
     },
     {
       "name": "Dialog",
@@ -46,7 +52,14 @@
       "path": "components/ui/dialog.tsx",
       "metadata": "components/ui/dialog.meta.ts",
       "tokens": "components/ui/dialog.tokens.json",
-      "keywords": ["dialog", "modal", "confirm", "popup", "delete", "form"]
+      "keywords": [
+        "dialog",
+        "modal",
+        "confirm",
+        "popup",
+        "delete",
+        "form"
+      ]
     },
     {
       "name": "FindingsList",
@@ -123,7 +136,14 @@
       "path": "components/ui/table.tsx",
       "metadata": "components/ui/table.meta.ts",
       "tokens": "components/ui/table.tokens.json",
-      "keywords": ["table", "list", "rows", "columns", "data", "grid"]
+      "keywords": [
+        "table",
+        "list",
+        "rows",
+        "columns",
+        "data",
+        "grid"
+      ]
     },
     {
       "name": "TextArea",
@@ -135,7 +155,13 @@
       "path": "components/ui/textarea.tsx",
       "metadata": "components/ui/textarea.meta.ts",
       "tokens": "components/ui/textarea.tokens.json",
-      "keywords": ["textarea", "multi-line", "notes", "description", "competitors"]
+      "keywords": [
+        "textarea",
+        "multi-line",
+        "notes",
+        "description",
+        "competitors"
+      ]
     },
     {
       "name": "TextField",
@@ -147,7 +173,15 @@
       "path": "components/ui/input.tsx",
       "metadata": "components/ui/input.meta.ts",
       "tokens": "components/ui/input.tokens.json",
-      "keywords": ["input", "text field", "field", "form", "email", "password", "search"]
+      "keywords": [
+        "input",
+        "text field",
+        "field",
+        "form",
+        "email",
+        "password",
+        "search"
+      ]
     },
     {
       "name": "Toast",
@@ -159,7 +193,14 @@
       "path": "components/ui/toaster.tsx",
       "metadata": "components/ui/toaster.meta.ts",
       "tokens": "components/ui/toaster.tokens.json",
-      "keywords": ["toast", "notification", "snackbar", "undo", "saved", "message"]
+      "keywords": [
+        "toast",
+        "notification",
+        "snackbar",
+        "undo",
+        "saved",
+        "message"
+      ]
     },
     {
       "name": "TreeCard",
