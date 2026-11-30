@@ -79,9 +79,10 @@ export const canvasCopy = {
     delete: "Delete",
     deleting: "Deleting…",
     deleteTitle: (type: string) => `Delete this ${type.toLowerCase()}?`,
-    deleteConfirm: (type: string, n: number) =>
-      `Delete this ${type.toLowerCase()}? ${n} ${n === 1 ? "item" : "items"} built from it will be marked out of date.`,
-    deleteConfirmNone: (type: string) => `Delete this ${type.toLowerCase()}?`,
+    // The dialog's title already asks the question; the body says what follows (2026-11-30).
+    deleteConfirm: (_type: string, n: number) =>
+      `${n} ${n === 1 ? "item" : "items"} built from it will be marked out of date. You can undo for 10 seconds.`,
+    deleteConfirmNone: "You can undo for 10 seconds.",
     deleted: (type: string) => `${type} deleted.`,
     undo: "Undo",
     restored: "Restored.",

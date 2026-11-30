@@ -47,7 +47,7 @@ export function DeleteCardSection({
             {c.editing.deleteTitle(type)}
           </DialogTitle>
           <DialogDescription className="text-body text-muted">
-            {deps > 0 ? c.editing.deleteConfirm(type, deps) : c.editing.deleteConfirmNone(type)}
+            {deps > 0 ? c.editing.deleteConfirm(type, deps) : c.editing.deleteConfirmNone}
           </DialogDescription>
           <div className="flex justify-end gap-2">
             <Button variant="ghost" onClick={() => setOpen(false)} disabled={busy}>

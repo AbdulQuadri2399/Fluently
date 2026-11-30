@@ -379,7 +379,7 @@ Format: user action → system response → resulting state (ACs).
 | canvas.intakeFirst | "Start with the intake. Your objectives will appear here." |
 | canvas.lockedWhileRunning | "This is being worked on right now. You can edit it once {stage} finishes." |
 | app.desktopOnly | "Fluently works on laptop and desktop screens. Open it on a computer, or make this window wider." *(added 2026-11-16, please confirm)* |
-| canvas.deleteConfirm | "Delete this {type}? {n} items built from it will be marked out of date." |
+| canvas.deleteConfirm | "{n} items built from it will be marked out of date. You can undo for 10 seconds." (the title "Delete this {type}?" asks the question; changed 2026-11-30 at the owner's request to stop it repeating) |
 | canvas.deleted | "{type} deleted." (with *Undo*) |
 | canvas.editConflict | "{name} changed this while you were editing. Your text is still here; see the latest version before saving." |
 | canvas.cantDeleteObjective | "Objectives can't be deleted. Change them in the brief instead." |
@@ -756,7 +756,7 @@ Format: user action → system response → resulting state (ACs).
 | editing.addTitle / editing.add / editing.adding | "Add a {type}" / "Add card" / "Adding…" |
 | editing.builtFrom / editing.chooseOne / editing.noneToLink | "Built from" / "Choose at least one {required} to build this from." / "There are no {required} cards to build this from yet." |
 | editing.addLater | "Adding cards to this column comes in a later build step." |
-| editing.delete / editing.deleteConfirm | "Delete" / "Delete this {type}? {n} items built from it will be marked out of date." (as canvas.deleteConfirm) |
+| editing.delete / editing.deleteConfirm | "Delete" / "{n} items built from it will be marked out of date. You can undo for 10 seconds." (as canvas.deleteConfirm); with nothing built from it: "You can undo for 10 seconds." |
 | editing.undo / editing.restored / editing.undoLate | "Undo" / "Restored." / "It's been too long to undo this." |
 | editing.selectedCount / editing.merge | "{n} cards selected" / "Merge" |
 | editing.mergeTitle / editing.mergeHint / editing.mergeLabel | "Merge cards" / "Makes one new card with all their connections. The originals are removed." / "Title of the merged card" |
