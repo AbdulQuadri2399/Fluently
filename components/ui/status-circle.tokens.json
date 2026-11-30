@@ -1,0 +1,37 @@
+{
+  "status-circle": {
+    "$description": "Status circle's component-scoped tokens (DS13).",
+    "new": {
+      "$type": "color",
+      "$value": "{text.muted}"
+    },
+    "running-track": {
+      "$type": "color",
+      "$value": "{border.strong}"
+    },
+    "running-arc": {
+      "$type": "color",
+      "$value": "{text.default}"
+    },
+    "done-fill": {
+      "$type": "color",
+      "$value": "{text.default}"
+    },
+    "done-tick": {
+      "$type": "color",
+      "$value": "{bg.page}"
+    },
+    "stale": {
+      "$type": "color",
+      "$value": "{status.warn}"
+    },
+    "size": {
+      "$type": "dimension",
+      "$value": "{size.indicator}"
+    },
+    "spin": {
+      "$type": "duration",
+      "$value": "{duration.spin}"
+    }
+  }
+}

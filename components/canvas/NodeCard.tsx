@@ -4,7 +4,6 @@ import {
   BookOpenIcon,
   CaretDownIcon,
   CaretUpIcon,
-  CheckIcon,
   DeviceMobileIcon,
   EnvelopeSimpleIcon,
   FlaskIcon,
@@ -30,6 +29,8 @@ import { CARD_W } from "@/lib/canvas/layout";
 import type { TreeNode } from "@/lib/canvas/load";
 import { mi } from "@/lib/motion";
 import { cn } from "@/lib/utils";
+import { StatusCircle } from "@/components/ui/status-circle";
+import { runState } from "@/lib/canvas/runState";
 import { AttachmentStrip } from "./AttachmentStrip";
 import { StrengthTag } from "./StrengthTag";
 import { canvasCopy as c } from "./copy";
@@ -196,6 +197,7 @@ export function CardBody({
   const v = cardView(node, running);
   const Icon = ICONS[node.type] ?? BookOpenIcon;
   const attached = attachment(node);
+  const rs = runState(node, running);
   const stale = v.markers.find((m) => m.kind === "stale");
   const others = v.markers.filter((m) => m.kind !== "stale");
   return (
@@ -269,13 +271,12 @@ export function CardBody({
               )}
             </button>
           ) : null}
-          {v.done ? (
-            <span
-              aria-hidden="true"
-              className="grid size-4 place-items-center rounded-full bg-ok-bg text-ok"
-            >
-              <CheckIcon className="size-2.5" />
-            </span>
+          {rs ? (
+            <StatusCircle
+              state={rs.state}
+              label={c.runState[rs.state]}
+              reason={rs.reason ? c.runState[rs.reason] : undefined}
+            />
           ) : null}
         </span>
       </div>

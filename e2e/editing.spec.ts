@@ -47,7 +47,9 @@ test("Slice 8: trace, add, connect, delete with undo, merge, regenerate stale (A
     .selectOption({ label: "Make the ID step feel shorter" });
   await themePanel.getByRole("button", { name: "Connect", exact: true }).click();
   await expect(page.getByText("Connected.")).toBeVisible();
-  await expect(card(page, "Make the ID step feel shorter").getByText("Out of date")).toBeVisible();
+  await expect(
+    card(page, "Make the ID step feel shorter").getByText("Out of date", { exact: true }),
+  ).toBeVisible();
   await expect(
     page.getByRole("button", { name: /^Update out-of-date cards \(\d+\)$/ }),
   ).toBeVisible();

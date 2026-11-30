@@ -106,6 +106,30 @@
   --button-ease: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
+/* Status circle (components/ui/status-circle.tokens.json, DS13). */
+:root {
+  --status-circle-new: var(--muted);
+  --status-circle-running-track: var(--line-strong);
+  --status-circle-running-arc: var(--ink);
+  --status-circle-done-fill: var(--ink);
+  --status-circle-done-tick: var(--paper);
+  --status-circle-stale: var(--warn);
+  --status-circle-size: 15px;
+  --status-circle-spin: 1100ms;
+}
+
+/* Strength tag (components/canvas/StrengthTag.tokens.json, AC12.12, DS10). */
+:root {
+  --strength-tag-high-fg: var(--ok);
+  --strength-tag-high-bg: var(--ok-bg);
+  --strength-tag-med-fg: var(--warn);
+  --strength-tag-med-bg: var(--warn-bg);
+  --strength-tag-low-fg: var(--bad);
+  --strength-tag-low-bg: var(--bad-bg);
+  --strength-tag-radius: 999px;
+  --strength-tag-font-size: 12px;
+}
+
 @theme inline {
   --color-paper: var(--paper);
   --color-canvas: var(--canvas);

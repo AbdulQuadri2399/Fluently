@@ -29,6 +29,15 @@ export const typeNames: Record<string, string> = {
 };
 
 export const canvasCopy = {
+  // The status circle on each card (DS13). Words are the tooltip and the spoken name.
+  runState: {
+    new: "Not run yet",
+    running: "Running",
+    done: "Up to date",
+    stale: "Out of date",
+    edited: "You edited this after the last run.",
+    upstream: "Something it's built from changed since it last ran.",
+  },
   // The strip on a card that has something behind it (screens, an email, sources): says so, and
   // that the side panel shows it.
   attachment: {

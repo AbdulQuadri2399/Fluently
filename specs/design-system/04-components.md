@@ -48,8 +48,8 @@ Counts: **67 components**: 48 built, 5 Fluently soon, 14 core for clients. ("Bui
 |---|---|---|---|---|
 | Badge (type) | Built | `components/ui/badge.tsx` (kind=type) | neutral | 4 px corners, no icon |
 | Status pill | Built | `badge.tsx` (kind=status) | ok, warn, bad, info, neutral | Words always present |
-| Strength tag | Built | `components/canvas/StrengthTag.tsx` | High / Med / Low; strength vs confidence wording | **Add the dot shape** ●●○ (DS10) |
-| Status circle | Fluently soon | small green tick on cards today | not run yet, running, up to date, out of date (+ reason) | DS13; accessible name and tooltip |
+| Strength tag | Built · **agent-ready**, dots added | `components/canvas/StrengthTag.tsx` | High / Med / Low; strength vs confidence wording | **Add the dot shape** ●●○ (DS10) |
+| Status circle | Built · **agent-ready** | small green tick on cards today | not run yet, running, up to date, out of date (+ reason) | DS13; accessible name and tooltip |
 | Table | Built | `components/ui/table.tsx` | comfortable / compact rows, sticky header, sortable header, right-aligned numbers | Horizontal hairlines only, small-caps headers |
 | Data table with sorting and filters | Core for clients | — | sort, filter chips, empty, loading rows | Builds on Table |
 | Property list | Built | details panel rows in `Inspector.tsx` | label/value, editable value | |

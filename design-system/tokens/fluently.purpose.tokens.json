@@ -236,6 +236,11 @@
       "$extensions": {
         "fluently.css": "--duration-fast"
       }
+    },
+    "spin": {
+      "$type": "duration",
+      "$value": "1100ms",
+      "$description": "One turn of a running indicator; stops under reduced motion"
     }
   },
   "ease": {
@@ -252,6 +257,10 @@
       "$extensions": {
         "fluently.css": "--radius-sm"
       }
+    },
+    "full": {
+      "$type": "dimension",
+      "$value": "999px"
     }
   },
   "size": {
@@ -267,6 +276,11 @@
       "$type": "dimension",
       "$value": "24px",
       "$description": "Locked minimum for mouse-only desktop controls (DS11)"
+    },
+    "indicator": {
+      "$type": "dimension",
+      "$value": "15px",
+      "$description": "Small state symbols (status circle)"
     }
   },
   "space": {
@@ -288,6 +302,42 @@
       "$type": "dimension",
       "$value": "13px",
       "$description": "Controls and cards (13.5px in 03b today)"
+    },
+    "caption": {
+      "$type": "dimension",
+      "$value": "12px",
+      "$extensions": {
+        "fluently.css": "--text-caption"
+      }
+    }
+  },
+  "evidence": {
+    "high": {
+      "$type": "color",
+      "$value": "{status.ok}",
+      "$description": "Evidence strength High (word + dot shape, never colour alone)"
+    },
+    "high-bg": {
+      "$type": "color",
+      "$value": "{status.ok-bg}"
+    },
+    "med": {
+      "$type": "color",
+      "$value": "{status.warn}",
+      "$description": "Evidence strength Med (word + dot shape, never colour alone)"
+    },
+    "med-bg": {
+      "$type": "color",
+      "$value": "{status.warn-bg}"
+    },
+    "low": {
+      "$type": "color",
+      "$value": "{status.bad}",
+      "$description": "Evidence strength Low (word + dot shape, never colour alone)"
+    },
+    "low-bg": {
+      "$type": "color",
+      "$value": "{status.bad-bg}"
     }
   }
 }

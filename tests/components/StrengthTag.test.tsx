@@ -7,13 +7,16 @@ import type { TreeNode } from "@/lib/canvas/load";
 // AC12.12: one pastel tag style for strength and confidence, always with the word.
 describe("StrengthTag", () => {
   it.each([
-    ["High", "bg-ok-bg"],
-    ["Med", "bg-warn-bg"],
-    ["Low", "bg-bad-bg"],
-  ] as const)("%s is %s with its word", (level, bg) => {
+    ["High", "--strength-tag-high-bg", "●●●"],
+    ["Med", "--strength-tag-med-bg", "●●○"],
+    ["Low", "--strength-tag-low-bg", "●○○"],
+  ] as const)("%s uses %s, its word and the dots %s", (level, bg, dots) => {
     render(<StrengthTag level={level} of="confidence" />);
-    const tag = screen.getByText(`${level} confidence`);
+    const tag = screen.getByText(`${level} confidence`).closest("[data-level]")!;
     expect(tag.className).toContain(bg);
+    // The dots are a second signal besides colour, hidden from screen readers (the word is read).
+    const glyph = tag.querySelector("[aria-hidden='true']")!;
+    expect(glyph.textContent).toBe(dots);
   });
 
   it("themes say strength, opportunities say confidence", () => {

@@ -1,0 +1,43 @@
+{
+  "strength-tag": {
+    "$description": "Strength tag's component-scoped tokens (AC12.12, DS10).",
+    "high": {
+      "fg": {
+        "$type": "color",
+        "$value": "{evidence.high}"
+      },
+      "bg": {
+        "$type": "color",
+        "$value": "{evidence.high-bg}"
+      }
+    },
+    "med": {
+      "fg": {
+        "$type": "color",
+        "$value": "{evidence.med}"
+      },
+      "bg": {
+        "$type": "color",
+        "$value": "{evidence.med-bg}"
+      }
+    },
+    "low": {
+      "fg": {
+        "$type": "color",
+        "$value": "{evidence.low}"
+      },
+      "bg": {
+        "$type": "color",
+        "$value": "{evidence.low-bg}"
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.full}"
+    },
+    "font-size": {
+      "$type": "dimension",
+      "$value": "{type.caption}"
+    }
+  }
+}

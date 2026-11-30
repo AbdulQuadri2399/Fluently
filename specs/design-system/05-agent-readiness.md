@@ -42,4 +42,9 @@ The maps are written for people. An agent could read them, but it would still gu
 - Validator: `lib/design-system/validate.ts`, run by `tests/unit/designSystemMeta.test.ts` (also checks the index is current and every meta file is registered, and proves the validator catches 12 kinds of problem). Visual test surface: `tests/components/Button.matrix.test.tsx` renders all 10 allowed combinations.
 - Bridge: the CSS variables still carry today's 03b values; they switch to Paper & Ink when the tokens step swaps `app/globals.css`.
 
-**Next:** the nine components in step 3, one at a time.
+**2026-11-30: StatusCircle and StrengthTag done (step 3, 2 of 9).**
+- `StatusCircle` (new, `components/ui/status-circle.tsx`): the four DS13 states, words as its spoken name and tooltip, turning only while running and never under reduced motion. Its state comes from `lib/canvas/runState.ts`; failed cards keep their "Failed" label and show no circle. Email cards show "not run yet" until their quick audit finishes (the audit now records `auditStatus` on the card). Replaces the small green tick on cards.
+- `StrengthTag` (restyled): now its own pill on its own tokens, with the dot shape (●●● ●●○ ●○○) as a second signal besides colour.
+- Both have description files, token files and CSS variables, and pass the validator; the index lists 3 components.
+
+**Next:** Tree card, Text field, Dialog, Toast, Table, Findings list, Citation marker.

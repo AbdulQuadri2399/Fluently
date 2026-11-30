@@ -129,7 +129,8 @@ describe("SCR5 canvas", () => {
     ];
     for (const [over, label] of cases) {
       const { unmount } = render(<CardBody node={node(over)} running={false} />);
-      expect(screen.getByText(label)).toBeInTheDocument();
+      // The visible marker word; a running card's status circle also has "Running" as its spoken name.
+      expect(screen.getAllByText(label).length).toBeGreaterThanOrEqual(1);
       unmount();
     }
     render(

@@ -23,6 +23,51 @@
         "run",
         "CTA"
       ]
+    },
+    {
+      "name": "StatusCircle",
+      "category": "atoms",
+      "type": "display",
+      "status": "built",
+      "priority": "high",
+      "description": "A small circle that says whether something has run: not run yet, running, up to date, or out of date. Sits in a card's top-right corner, list rows and the side panel.",
+      "path": "components/ui/status-circle.tsx",
+      "metadata": "components/ui/status-circle.meta.ts",
+      "tokens": "components/ui/status-circle.tokens.json",
+      "keywords": [
+        "status",
+        "state",
+        "run",
+        "progress",
+        "out of date",
+        "stale",
+        "running",
+        "done",
+        "new",
+        "indicator"
+      ]
+    },
+    {
+      "name": "StrengthTag",
+      "category": "atoms",
+      "type": "display",
+      "status": "built",
+      "priority": "high",
+      "description": "How strong the evidence is (High, Med, Low) for a theme, or how confident Fluently is in an opportunity. A pastel pill with the word and a dot shape.",
+      "path": "components/canvas/StrengthTag.tsx",
+      "metadata": "components/canvas/StrengthTag.meta.ts",
+      "tokens": "components/canvas/StrengthTag.tokens.json",
+      "keywords": [
+        "strength",
+        "confidence",
+        "evidence",
+        "high",
+        "medium",
+        "low",
+        "score",
+        "tag",
+        "pill"
+      ]
     }
   ]
 }

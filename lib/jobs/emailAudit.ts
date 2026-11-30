@@ -168,11 +168,23 @@ export async function runEmailAudit(
     if (error || !created) throw new Error(`could not start audit: ${error?.message}`);
     auditId = created.id;
   }
-  const finish = async (patch: Database["public"]["Tables"]["email_audits"]["Update"]) =>
-    db
+  // The email's card shows the audit's progress in its status circle (DS13).
+  const markCard = async (auditStatus: "running" | "done" | "failed") => {
+    if (!email.node_id) return;
+    const { data: node } = await db.from("nodes").select("data").eq("id", email.node_id).single();
+    await db
+      .from("nodes")
+      .update({ data: { ...((node?.data ?? {}) as Record<string, unknown>), auditStatus } })
+      .eq("id", email.node_id);
+  };
+  await markCard("running");
+  const finish = async (patch: Database["public"]["Tables"]["email_audits"]["Update"]) => {
+    await markCard(patch.status === "done" ? "done" : "failed");
+    return db
       .from("email_audits")
       .update({ ...patch, finished_at: now() })
       .eq("id", auditId!);
+  };
   const fail = async (code: string) => {
     await finish({ status: "failed", error_code: code });
     return { status: "failed" as const, findings: 0, dropped: 0 };
