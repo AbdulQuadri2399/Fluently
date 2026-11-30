@@ -4,6 +4,8 @@
 
 Date: 2026-11-30 · Status: proposal for the owner to review · Current agreed look: the design direction file (03b, "calm, document-like, evidential")
 
+**Constraints from the owner's decisions** (`decisions.md`, DS1–DS7): one brand-neutral core with themes on top, and Fluently (light + dark) is the only theme for now. Tokens are named by job, not look. Meaning colours, fonts, radius, shadow/border style, icon style, density preset (comfortable/compact), motion preset (calm/expressive) and chart palette are themeable. The 4 px unit and the accessibility minimums are locked. The token file (W3C DTCG JSON) is the master. **Direction A refines the current 03b look; B and C are genuine alternatives.** Each direction states what it puts in the core and what in the Fluently theme.
+
 **How to read the contrast numbers.** Every ratio below was calculated with the WCAG 2.x formula (script kept outside the repo). Text needs **≥ 4.5:1**, and lines, input borders and chart marks need **≥ 3:1**. Hairlines (`line`, `line-strong`) are decorative separators at ~1.5:1 on purpose. For that reason each direction adds a **field border** token at ≥ 3:1 for input outlines.
 
 > Observation on the current tokens: 03b's input border (`line-strong #dedcd8` on white) measures **1.37:1**. WCAG 1.4.11 asks for 3:1 when the outline is what tells you "this is a field". All three directions fix this with a `border.field` token.
@@ -80,8 +82,12 @@ Reduced motion: fades only, 120 ms.
 ### How it extends to client brands
 Most of a client theme comes from a few swaps: the accent (ink-blue → client colour, kept at ≥ 4.5:1), the reading serif (Newsreader → client's serif or a sans), the paper tint, and the logo. Under decision DS2, the meaning colours (ok/warn/bad/info, strength), radius, shadow style, density, motion preset and chart palette are themeable too. Their *roles* and the contrast checks stay fixed. What stays the same in every A-based theme is the structure: the strength glyph, "colour is never the only signal", the 4 px unit and the motion rules.
 
+### What goes in the core vs the Fluently theme
+- **Core (brand-neutral, shared with every future theme):** token *roles* named by job (`bg.page`, `bg.canvas`, `text.muted`, `border.field`, `line.connector`, `action`, `accent.citation`, `status.ok/warn/bad/info`, `evidence.high/med/low`); the 4 px spacing scale; type-size roles (`caption … page-title`, `reading-body`); component anatomy and variants (node card, strength tag *with glyph*, citation marker + hover card, findings table, toast, side panel); density presets `comfortable` (36 px rows) / `compact` (32 px); motion presets `calm` (this direction's values) / `expressive`; the rules ("colour is never the only signal", "one filled action per view", "dashed connector = AI-suggested").
+- **Fluently theme (values):** the warm stone neutrals and status pastels above, ink-blue citation accent, black action, Geist + Newsreader + Geist Mono, radius 4/6/8/10/12, hairline-and-float shadow style, Phosphor icons, `calm` motion, `comfortable` density, the printer's-inks chart palette.
+
 ### Difference from current 03b
-Small. Warmer paper; small caps replace mono uppercase for labels; a serif for the report and page titles; ink-blue accent for citations; solid (not dashed) connectors, with dashed now meaning "AI-suggested"; a strength glyph; a 3:1 field border.
+Small. **This is the direction that refines the current calm, warm-monochrome 03b look**; B and C are genuine alternatives. Warmer paper; small caps replace mono uppercase for labels; a serif for the report and page titles; ink-blue accent for citations; solid (not dashed) connectors, with dashed now meaning "AI-suggested"; a strength glyph; a 3:1 field border.
 
 ---
 
@@ -154,8 +160,13 @@ Signature micro-interactions:
 ### How it extends to client brands
 The natural knob is the accent (one hue, with the whole ramp regenerated from it, Linear-style), plus light/dark default and logo. DS2 allows more (meaning colours, fonts, radius), but the look depends on cool neutrals, mono labels and density, so changing those turns it into a different direction. The most "tool-like" and least brand-flexible of the three. It suits client *internal tools*, less so client-facing pieces.
 
+### What goes in the core vs the Fluently theme
+- **Core:** the same job-named roles as A, plus `id.label` (mono) and `meter.strength` as a component with a `bars` variant; a `compact` density preset (32 / 28 px rows) as the default; a `calm-fast` motion preset (0/100/160/240); orthogonal-connector and dot-grid as canvas variants; the provenance rail and step-list components.
+- **Fluently theme (values):** zinc neutrals, signal-blue action and accent, Okabe–Ito-derived chart palette, IBM Plex Sans/Mono, radius 2/4/6, borders-only depth.
+- **Watch-out:** because the core here is shaped around density and mono labels, a warm or editorial client theme would fight it. The core leaks this direction's character more than A's does.
+
 ### Difference from current 03b
-Large. Cool instead of warm greys; blue main button instead of black; Plex instead of Geist; dot grid; orthogonal solid connectors; ID-led cards; strength as a meter (changes AC12.12); faster motion; density up one step.
+Large (an alternative, not a refinement). Cool instead of warm greys; blue main button instead of black; Plex instead of Geist; dot grid; orthogonal solid connectors; ID-led cards; strength as a meter (changes AC12.12); faster motion; density up one step.
 
 ---
 
@@ -231,8 +242,12 @@ Reduced motion: fades and colour only; no draw-on, no spring.
 ### How it extends to client brands
 Themeable: action/accent hue, display font, the stage-hue family (a client can map their own method's stages to their palette), radius step, illustrations, and (per DS2) the meaning colours, as long as the contrast checks pass. Fixed in every C-based theme: the "stage colour ≠ status colour" rule (which a build check should test, because client palettes make collisions likely), the 4 px unit and the motion rules. This is the most brandable direction, which also makes it the most work to keep consistent.
 
+### What goes in the core vs the Fluently theme
+- **Core:** job-named roles as in A, plus a **`stage.1…stage.6` role family** (lane tint + rule), kept separate from `status.*`, with a build check that no stage value is too close to a status value; `meter.strength` with a `segments` variant; the evidence-quote-card and why-it-matters callout components; the `expressive` motion preset (springs allowed for drag and card arrival only); `comfortable` density (40 / 34 px rows).
+- **Fluently theme (values):** cream neutrals, clay action, sage/ochre/indigo/slate stage hues, earthy chart palette, Bricolage + Hanken + JetBrains Mono, radius 6/8/12/16, soft warm shadows, illustrations drawn from Fluently's own shapes.
+
 ### Difference from current 03b
-Large. Cream instead of near-white; clay main button instead of black; colour-coded lanes (03b keeps lanes neutral); larger radii and soft card shadows (03b: shadow only on floating things); new fonts; spring motion (03b: "No springs").
+Large (an alternative, not a refinement). Cream instead of near-white; clay main button instead of black; colour-coded lanes (03b keeps lanes neutral); larger radii and soft card shadows (03b: shadow only on floating things); new fonts; spring motion (03b: "No springs").
 
 ---
 
@@ -282,4 +297,5 @@ If the owner's own taste pulls toward more warmth and personality, C is the alte
 5. **Stage colours**: do you want each tree stage to have its own colour, and if so, as a thin rule only or as tinted lanes?
 6. **Springs**: 03b says "No springs". Allow a gentle spring for drag-and-drop only?
 7. **Dark mode priority**: equal to light, or light-first with dark as a later release?
-8. **Client theming scope**: for agency reuse, which parts must clients be able to change (accent only, fonts, radius, stage colours, illustration style)?
+8. **44 px targets vs dense rows**: DS2 locks 44 px targets, but every direction (and Linear, Attio, Notion) uses 28–40 px rows on desktop. Options: (a) keep 44 px as the minimum for *touch* and use WCAG 2.2's 24 px minimum ([2.5.8](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)) for pointer-only desktop rows, or (b) make each whole row the target and keep row height ≥ 44 px in `comfortable`, allowing smaller rows only in `compact`. Which do you want?
+9. **Stage colours in the core**: should the core include a `stage.*` role family (useful for any method with ordered stages), or keep it Fluently-only?

@@ -120,7 +120,7 @@ A micro-interaction is one small loop: *trigger → rules → feedback → loops
 
 ## 10. Accessibility as a system property
 
-Bake these into components so screens get them for free: visible focus ring (≥ 3:1, 2 px), keyboard paths for everything (canvas included), text alternatives for icons and charts, a minimum 24 × 24 px target ([WCAG 2.5.8](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)), live-region announcements for background progress, and "disabled with a reason" instead of silent greyed-out buttons. Vercel's public [Web Interface Guidelines](https://vercel.com/design/guidelines) are a compact checklist of these craft details.
+Bake these into components so screens get them for free: visible focus ring (≥ 3:1, 2 px), keyboard paths for everything (canvas included), text alternatives for icons and charts, a minimum 24 × 24 px target ([WCAG 2.5.8](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html); Fluently has locked a stricter 44 px, see DS2), live-region announcements for background progress, and "disabled with a reason" instead of silent greyed-out buttons. Vercel's public [Web Interface Guidelines](https://vercel.com/design/guidelines) are a compact checklist of these craft details.
 
 ## 11. Naming conventions
 
