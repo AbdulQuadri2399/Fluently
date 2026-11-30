@@ -9,19 +9,23 @@ import { mi } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex min-h-9 items-center justify-center gap-2 whitespace-nowrap rounded-sm px-4 text-small font-medium transition-colors duration-fast ease-standard focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:opacity-40 aria-disabled:cursor-not-allowed aria-disabled:opacity-40 [&_svg]:size-4 [&_svg]:shrink-0",
+  // Only component-scoped tokens (--button-*, components/ui/button.tokens.json); see button.meta.ts.
+  "inline-flex min-h-(--button-height) items-center justify-center gap-(--button-gap) whitespace-nowrap rounded-(--button-radius) px-(--button-padding-x) text-(length:--button-font-size) font-medium transition-colors duration-(--button-duration) ease-(--button-ease) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(color:--button-focus-ring) disabled:opacity-(--button-disabled-opacity) aria-disabled:cursor-not-allowed aria-disabled:opacity-(--button-disabled-opacity) [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        primary: "bg-action text-on-action hover:opacity-90",
-        secondary: "border border-line-strong bg-surface text-ink hover:bg-soft",
-        ghost: "text-ink hover:bg-soft",
-        danger: "bg-bad text-on-action hover:opacity-90",
+        primary:
+          "bg-(--button-primary-bg) text-(color:--button-primary-fg) hover:bg-(--button-primary-bg-hover)",
+        secondary:
+          "border border-(color:--button-secondary-border) bg-(--button-secondary-bg) text-(color:--button-secondary-fg) hover:bg-(--button-secondary-bg-hover)",
+        ghost: "text-(color:--button-ghost-fg) hover:bg-(--button-ghost-bg-hover)",
+        danger:
+          "bg-(--button-danger-bg) text-(color:--button-danger-fg) hover:bg-(--button-danger-bg-hover)",
       },
       size: {
-        default: "h-9",
-        sm: "h-8 px-3",
-        icon: "size-9 px-0",
+        default: "h-(--button-height)",
+        sm: "h-(--button-height-sm) px-(--button-padding-x-sm)",
+        icon: "size-(--button-height) px-0",
       },
     },
     defaultVariants: { variant: "primary", size: "default" },

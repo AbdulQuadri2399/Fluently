@@ -1,0 +1,28 @@
+{
+  "$description": "Fluently design system: component index for AI agents. Generated; do not edit.",
+  "components": [
+    {
+      "name": "Button",
+      "category": "atoms",
+      "type": "interactive",
+      "status": "built",
+      "priority": "high",
+      "description": "Starts an action on this page: saving, starting a run, confirming, cancelling or deleting. Not for going to another page (use Link).",
+      "path": "components/ui/button.tsx",
+      "metadata": "components/ui/button.meta.ts",
+      "tokens": "components/ui/button.tokens.json",
+      "keywords": [
+        "button",
+        "action",
+        "submit",
+        "save",
+        "confirm",
+        "cancel",
+        "delete",
+        "start",
+        "run",
+        "CTA"
+      ]
+    }
+  ]
+}

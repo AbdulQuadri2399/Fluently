@@ -20,7 +20,7 @@ Counts: **67 components**: 48 built, 5 Fluently soon, 14 core for clients. ("Bui
 ## 1. Actions
 | Component | Status | In code today | Variants and states | Notes |
 |---|---|---|---|---|
-| Button | Built | `components/ui/button.tsx` | primary (one per view), secondary, ghost, danger · sizes default 36 / small 32 / icon · loading (with label), disabled with reason | Restyle: `action.bg`, press `scale(0.98)` |
+| Button | Built · **agent-ready** (`button.meta.ts`) | `components/ui/button.tsx` | primary (one per view), secondary, ghost, danger · sizes default 36 / small 32 / icon · loading (with label), disabled with reason | Restyle: `action.bg`, press `scale(0.98)` |
 | Icon button | Built | inside `button.tsx` (`size="icon"`) | ghost / secondary · tooltip required | Promote to its own component with a required accessible name |
 | Link | Built (ad hoc) | inline Tailwind in many screens | inline, standalone, quiet | Make one component: `accent.default` for citations, `text.default` underline elsewhere |
 | Menu (dropdown) | Built | `components/ui/dropdown-menu.tsx` | items, separators, danger item, keyboard | Used by project menu, download menu, account menu |

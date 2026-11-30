@@ -32,3 +32,14 @@ The maps are written for people. An agent could read them, but it would still gu
 3. **Hand-write the next nine** in priority order: Tree card, Status circle, Strength tag, Text field, Dialog, Toast, Table, Findings list, Citation marker. After about ten, patterns are clear enough to template the rest.
 4. **Generate the index and add the validator** to `pnpm test`.
 5. **Switch over one component at a time**, tracking parity between code, metadata and Figma.
+
+## Progress
+**2026-11-30: steps 1, 2 and 4 done for Button.**
+- Contract: `lib/design-system/schema.ts` (`ComponentMeta`, with `status` and an `opacity` token group added to the skill's version).
+- Button description: `components/ui/button.meta.ts`: 4 appearances × 3 sizes, 2 combinations not allowed (danger or primary as icon-only), accessibility, 6 anti-patterns, 3 common compositions.
+- Button's own tokens: `components/ui/button.tokens.json` (states included), pointing at purpose names in the first master token file `design-system/tokens/fluently.purpose.tokens.json`; CSS variables `--button-*` in `app/globals.css`. `components/ui/button.tsx` now uses only these. Measured in the app: same colours, height, corners, text size and padding as before; hover is now a set colour (`action.bg-hover`) instead of a 90% fade.
+- One canonical list and the index: `lib/design-system/registry.ts`, `design-system/metadata/index.json` (generate with `pnpm tsx scripts/build-ds-index.ts`).
+- Validator: `lib/design-system/validate.ts`, run by `tests/unit/designSystemMeta.test.ts` (also checks the index is current and every meta file is registered, and proves the validator catches 12 kinds of problem). Visual test surface: `tests/components/Button.matrix.test.tsx` renders all 10 allowed combinations.
+- Bridge: the CSS variables still carry today's 03b values; they switch to Paper & Ink when the tokens step swaps `app/globals.css`.
+
+**Next:** the nine components in step 3, one at a time.

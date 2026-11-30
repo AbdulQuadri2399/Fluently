@@ -1,0 +1,293 @@
+{
+  "$description": "Fluently theme, purpose-named tokens (03-tokens.md). Light values in $value, dark in $extensions['fluently.dark']. Master file (DS4); partial: grows as components move over.",
+  "bg": {
+    "page": {
+      "$type": "color",
+      "$value": "#faf8f3",
+      "$description": "Page background",
+      "$extensions": {
+        "fluently.dark": "#161512",
+        "fluently.css": "--paper"
+      }
+    },
+    "canvas": {
+      "$type": "color",
+      "$value": "#f2efe7",
+      "$description": "Tree canvas, segmented controls",
+      "$extensions": {
+        "fluently.dark": "#1a1915",
+        "fluently.css": "--canvas"
+      }
+    },
+    "surface": {
+      "$type": "color",
+      "$value": "#ffffff",
+      "$description": "Cards, panels, inputs, dialogs",
+      "$extensions": {
+        "fluently.dark": "#1f1d19",
+        "fluently.css": "--surface"
+      }
+    },
+    "subtle": {
+      "$type": "color",
+      "$value": "#f7f5ef",
+      "$description": "Hover, suggestion blocks",
+      "$extensions": {
+        "fluently.dark": "#24221d",
+        "fluently.css": "--soft"
+      }
+    }
+  },
+  "border": {
+    "hairline": {
+      "$type": "color",
+      "$value": "#e6e1d6",
+      "$description": "Dividers, card edges (decorative)",
+      "$extensions": {
+        "fluently.dark": "#34312b",
+        "fluently.css": "--line"
+      }
+    },
+    "strong": {
+      "$type": "color",
+      "$value": "#d6cfc0",
+      "$description": "Secondary buttons, table header rule",
+      "$extensions": {
+        "fluently.dark": "#47433b",
+        "fluently.css": "--line-strong"
+      }
+    },
+    "field": {
+      "$type": "color",
+      "$value": "#8f8778",
+      "$description": "Input outlines, at least 3 to 1",
+      "$extensions": {
+        "fluently.dark": "#78715f"
+      }
+    }
+  },
+  "text": {
+    "default": {
+      "$type": "color",
+      "$value": "#1d1b17",
+      "$description": "Body text, titles",
+      "$extensions": {
+        "fluently.dark": "#ece8df",
+        "fluently.css": "--ink"
+      }
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "#6b655a",
+      "$description": "Secondary text, labels",
+      "$extensions": {
+        "fluently.dark": "#a8a193",
+        "fluently.css": "--muted"
+      }
+    },
+    "on-action": {
+      "$type": "color",
+      "$value": "#ffffff",
+      "$description": "Text on filled buttons",
+      "$extensions": {
+        "fluently.dark": "#161512",
+        "fluently.css": "--on-action"
+      }
+    }
+  },
+  "action": {
+    "bg": {
+      "$type": "color",
+      "$value": "#1d1b17",
+      "$description": "Main (filled) button",
+      "$extensions": {
+        "fluently.dark": "#ece8df",
+        "fluently.css": "--action"
+      }
+    },
+    "bg-hover": {
+      "$type": "color",
+      "$value": "#33302a",
+      "$description": "Main button hover",
+      "$extensions": {
+        "fluently.dark": "#d9d4c9",
+        "fluently.css": "--action-hover"
+      }
+    }
+  },
+  "accent": {
+    "default": {
+      "$type": "color",
+      "$value": "#2f4f7a",
+      "$description": "Citations, links, information",
+      "$extensions": {
+        "fluently.dark": "#9db8de",
+        "fluently.css": "--info"
+      }
+    },
+    "subtle": {
+      "$type": "color",
+      "$value": "#e8eef6",
+      "$description": "Citation card, info background",
+      "$extensions": {
+        "fluently.dark": "#1c2633",
+        "fluently.css": "--info-bg"
+      }
+    }
+  },
+  "status": {
+    "ok": {
+      "$type": "color",
+      "$value": "#2f6b3a",
+      "$description": "Done, passed",
+      "$extensions": {
+        "fluently.dark": "#93c89c",
+        "fluently.css": "--ok"
+      }
+    },
+    "ok-bg": {
+      "$type": "color",
+      "$value": "#e9f1e6",
+      "$description": "Done background",
+      "$extensions": {
+        "fluently.dark": "#1e2a20",
+        "fluently.css": "--ok-bg"
+      }
+    },
+    "warn": {
+      "$type": "color",
+      "$value": "#85600d",
+      "$description": "Attention, out of date",
+      "$extensions": {
+        "fluently.dark": "#e0bd6a",
+        "fluently.css": "--warn"
+      }
+    },
+    "warn-bg": {
+      "$type": "color",
+      "$value": "#f8efd6",
+      "$description": "Attention background",
+      "$extensions": {
+        "fluently.dark": "#312812",
+        "fluently.css": "--warn-bg"
+      }
+    },
+    "bad": {
+      "$type": "color",
+      "$value": "#9a3324",
+      "$description": "Errors, flagged, delete",
+      "$extensions": {
+        "fluently.dark": "#ee9f92",
+        "fluently.css": "--bad"
+      }
+    },
+    "bad-bg": {
+      "$type": "color",
+      "$value": "#f9e7e3",
+      "$description": "Error background",
+      "$extensions": {
+        "fluently.dark": "#3a1f1a",
+        "fluently.css": "--bad-bg"
+      }
+    },
+    "bad-hover": {
+      "$type": "color",
+      "$value": "#82291c",
+      "$description": "Delete button hover",
+      "$extensions": {
+        "fluently.dark": "#f3b3a8",
+        "fluently.css": "--bad-hover"
+      }
+    }
+  },
+  "line": {
+    "connector": {
+      "$type": "color",
+      "$value": "#8a8274",
+      "$description": "Lines between cards",
+      "$extensions": {
+        "fluently.dark": "#8d8678",
+        "fluently.css": "--wire"
+      }
+    }
+  },
+  "focus": {
+    "ring": {
+      "$type": "color",
+      "$value": "#1d1b17",
+      "$description": "Focus outline",
+      "$extensions": {
+        "fluently.dark": "#ece8df",
+        "fluently.css": "--ink"
+      }
+    }
+  },
+  "opacity": {
+    "disabled": {
+      "$type": "number",
+      "$value": 0.4,
+      "$description": "Disabled controls"
+    }
+  },
+  "duration": {
+    "fast": {
+      "$type": "duration",
+      "$value": "120ms",
+      "$extensions": {
+        "fluently.css": "--duration-fast"
+      }
+    }
+  },
+  "ease": {
+    "out": {
+      "$type": "cubicBezier",
+      "$value": [0.23, 1, 0.32, 1],
+      "$description": "Things arriving or responding"
+    }
+  },
+  "radius": {
+    "sm": {
+      "$type": "dimension",
+      "$value": "6px",
+      "$extensions": {
+        "fluently.css": "--radius-sm"
+      }
+    }
+  },
+  "size": {
+    "control": {
+      "$type": "dimension",
+      "$value": "36px"
+    },
+    "control-sm": {
+      "$type": "dimension",
+      "$value": "32px"
+    },
+    "target-pointer": {
+      "$type": "dimension",
+      "$value": "24px",
+      "$description": "Locked minimum for mouse-only desktop controls (DS11)"
+    }
+  },
+  "space": {
+    "3": {
+      "$type": "dimension",
+      "$value": "12px"
+    },
+    "4": {
+      "$type": "dimension",
+      "$value": "16px"
+    },
+    "2": {
+      "$type": "dimension",
+      "$value": "8px"
+    }
+  },
+  "type": {
+    "small": {
+      "$type": "dimension",
+      "$value": "13px",
+      "$description": "Controls and cards (13.5px in 03b today)"
+    }
+  }
+}

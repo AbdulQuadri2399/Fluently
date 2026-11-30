@@ -1,0 +1,105 @@
+{
+  "button": {
+    "$description": "Button's component-scoped tokens (Paper & Ink). Components use only these; each points at a purpose name. States live here (hover, disabled).",
+    "primary": {
+      "bg": {
+        "$type": "color",
+        "$value": "{action.bg}"
+      },
+      "bg-hover": {
+        "$type": "color",
+        "$value": "{action.bg-hover}"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{text.on-action}"
+      }
+    },
+    "secondary": {
+      "bg": {
+        "$type": "color",
+        "$value": "{bg.surface}"
+      },
+      "bg-hover": {
+        "$type": "color",
+        "$value": "{bg.subtle}"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{text.default}"
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{border.strong}"
+      }
+    },
+    "ghost": {
+      "bg-hover": {
+        "$type": "color",
+        "$value": "{bg.subtle}"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{text.default}"
+      }
+    },
+    "danger": {
+      "bg": {
+        "$type": "color",
+        "$value": "{status.bad}"
+      },
+      "bg-hover": {
+        "$type": "color",
+        "$value": "{status.bad-hover}"
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{text.on-action}"
+      }
+    },
+    "focus-ring": {
+      "$type": "color",
+      "$value": "{focus.ring}"
+    },
+    "disabled-opacity": {
+      "$type": "number",
+      "$value": "{opacity.disabled}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.sm}"
+    },
+    "height": {
+      "$type": "dimension",
+      "$value": "{size.control}"
+    },
+    "height-sm": {
+      "$type": "dimension",
+      "$value": "{size.control-sm}"
+    },
+    "padding-x": {
+      "$type": "dimension",
+      "$value": "{space.4}"
+    },
+    "padding-x-sm": {
+      "$type": "dimension",
+      "$value": "{space.3}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.2}"
+    },
+    "font-size": {
+      "$type": "dimension",
+      "$value": "{type.small}"
+    },
+    "duration": {
+      "$type": "duration",
+      "$value": "{duration.fast}"
+    },
+    "ease": {
+      "$type": "cubicBezier",
+      "$value": "{ease.out}"
+    }
+  }
+}
