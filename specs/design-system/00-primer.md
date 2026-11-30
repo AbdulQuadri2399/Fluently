@@ -147,7 +147,7 @@ Good token names read like a sentence from general to specific: **category · pr
 | **Style Dictionary** | Turns one token JSON file into CSS variables, Tailwind theme, iOS, Android ([styledictionary.com](https://styledictionary.com/)) |
 | **Code Connect** | Links each Figma component to its real code component, so Dev Mode (and Figma's MCP server) shows real code, not guesses ([Figma Code Connect](https://help.figma.com/hc/en-us/articles/23920389749655-Code-Connect)) |
 
-A sensible flow for you: **Figma variables are the source of truth for humans → exported as DTCG JSON into the repo → Style Dictionary builds `globals.css` → Code Connect maps components back.** One direction, one source.
+The flow Fluently has chosen (decisions DS4–DS5 in `decisions.md`): **a DTCG token file in the repo is the master for values → a build step turns it into `globals.css` (with contrast checks) → the same values are synced to Figma variables via Claude → Figma is the source of truth for humans on how things look and are used → Code Connect maps components back.** Tokens Studio comes in later, once other people edit values. One source for values, one for usage.
 
 ## 14. What makes a system ready for AI agents
 
