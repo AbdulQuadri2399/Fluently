@@ -79,9 +79,13 @@ export async function requestPasswordReset(input: ResetRequestInput): Promise<Ac
     const supabase = createPlainClient(supabaseUrl(), supabaseAnonKey(), {
       auth: { flowType: "implicit", persistSession: false, autoRefreshToken: false },
     });
-    await supabase.auth.resetPasswordForEmail(parsed.data.email, {
+    const { error } = await supabase.auth.resetPasswordForEmail(parsed.data.email, {
       redirectTo: await confirmUrl(),
     });
+    // The page says a link is on its way whatever happens (AC1.5), so a send that failed is only
+    // visible here, in the server logs. On Supabase's built-in mailer the usual cause is its limit
+    // of 2 emails an hour for the whole project (04 D47). The code only: messages can hold the email.
+    if (error) console.error("reset email not sent", error.code ?? "unknown", error.status ?? "");
   }
   return ok(undefined);
 }
@@ -106,11 +110,13 @@ export async function resendLink(input: ResendInput): Promise<ActionResult> {
   if (type === "recovery") return requestPasswordReset({ email });
   if (await isAllowed(email)) {
     const supabase = await createClient();
-    await supabase.auth.resend({
+    const { error } = await supabase.auth.resend({
       type: "signup",
       email,
       options: { emailRedirectTo: await confirmUrl() },
     });
+    if (error)
+      console.error("confirmation email not sent", error.code ?? "unknown", error.status ?? "");
   }
   return ok(undefined);
 }
