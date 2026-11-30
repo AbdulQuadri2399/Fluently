@@ -145,7 +145,9 @@ All themeable (shape and shadow style, DS2); nested corners step down one size.
 | `motion.hover-delay` | 300 ms (citation preview; none on keyboard focus) | — |
 | `motion.preset` | `calm` (Fluently) / `expressive` (core option: allows a gentle spring for drag and card arrival) | — |
 
-**Locked rule:** under reduced motion, movement is removed and only quick fades (120 ms) remain; the running arc stops turning.
+**Locked rule:** under reduced motion, movement is removed and only quick fades (120 ms) remain; loops stop.
+
+Added 2026-11-30 (DS21): `duration.spin` 1200 ms, `duration.loop` 1600 ms, `duration.panel` 240 ms, `ease.loop` cubic-bezier(0.45, 0, 0.55, 1) for anything that repeats while you wait. Where each is used: 06-motion.md.
 
 ---
 
