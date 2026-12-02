@@ -57,7 +57,7 @@ The maps are written for people. An agent could read them, but it would still gu
 **2026-11-30: Figma library started** (DS23; file `jLDwmUpSnwX019a790mYwh`).
 - Foundations done: 30 colours (light and dark), 28 sizes, 9 durations, 13 text styles (Geist, Newsreader, Geist Mono), 2 shadow styles. Code names on every colour that has a CSS variable.
 - Components done, each bound only to its own component-scoped variables (53 so far): Button (32 variants: 4 appearances × 2 sizes × default, hover, focus, disabled; Label text and Loading spinner switch), Icon button (8) with a swappable Close icon, Status circle (4), Strength tag (3), Text field (5 states), Text area (5 states). `figma.nodeId` filled in on their description files.
-- Known fixes waiting (the Figma connection's Starter limit stopped the fix call): Strength tag variants all read "Low strength" and the field variants all show the placeholder wording, because a shared text setting overwrote each variant; the two field sets are clipped at 360 px wide.
+- 2026-12-02: the three faults are fixed (Strength tag says High / Med / Low; fields show real wording, with the example only in the Placeholder state; nothing clipped). The next step, Tree card plus Badge, is saved as `design-system/figma/01-tree-card-badge.js`, ready to run; the Starter connection limit stopped it again after one call.
 - Still to build: Tree card, Dialog, Toast, Table, Findings list, Citation marker; Cover and Foundations pages; Code Connect.
 
 **Next:** finish the Figma library when the connection allows, then the remaining components from 04 as they're needed.
