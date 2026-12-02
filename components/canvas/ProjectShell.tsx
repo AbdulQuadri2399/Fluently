@@ -83,7 +83,7 @@ export function SessionGuard({
           }}
         >
           {error ? (
-            <p role="alert" className="text-small text-bad">
+            <p role="alert" className="text-small text-(color:--project-header-bad)">
               {authCopy.wrongCredentials}
             </p>
           ) : null}
@@ -143,12 +143,14 @@ export function ProjectShell({
   ];
   return (
     <div className="flex h-dvh min-h-0 flex-col">
-      <header className="flex items-end gap-6 border-b border-line bg-paper px-6 pt-4">
+      <header className="flex items-end gap-6 border-b border-(color:--project-header-border) bg-(--project-header-page) px-6 pt-4">
         <div className="grid min-w-0 gap-0.5 pb-3">
           <div className="flex min-w-0 items-center gap-1">
             <h1 className="truncate text-lead font-semibold tracking-tight">{header.name}</h1>
             {header.clientLabel ? (
-              <span className="truncate text-small text-muted">· {header.clientLabel}</span>
+              <span className="truncate text-small text-(color:--project-header-muted)">
+                · {header.clientLabel}
+              </span>
             ) : null}
             {projectActions ? (
               <ProjectMenu
@@ -164,7 +166,7 @@ export function ProjectShell({
               />
             ) : null}
           </div>
-          <p className="truncate text-caption text-muted">
+          <p className="truncate text-caption text-(color:--project-header-muted)">
             {MODE_NAMES[header.mode] ?? header.mode} ·{" "}
             {channelNames[header.channel] ?? header.channel}
             {header.pinned !== null ? ` · ${toolkitCopy.pinned(header.pinned)}` : ""}
@@ -188,8 +190,9 @@ export function ProjectShell({
               href={t.href}
               aria-current={t.current ? "page" : undefined}
               className={cn(
-                "border-b-2 border-transparent px-3 pb-3 text-small text-muted hover:text-ink",
-                t.current && "border-ink font-medium text-ink",
+                "border-b-2 border-transparent px-3 pb-3 text-small text-(color:--project-header-muted) hover:text-(color:--project-header-ink)",
+                t.current &&
+                  "border-(color:--project-header-ink) font-medium text-(color:--project-header-ink)",
               )}
             >
               {t.label}
@@ -198,7 +201,10 @@ export function ProjectShell({
         </nav>
       </header>
       {!online ? (
-        <p role="status" className="border-b border-warn bg-warn-bg px-6 py-2 text-small text-warn">
+        <p
+          role="status"
+          className="border-b border-(color:--project-header-warn) bg-(--project-header-warn-bg) px-6 py-2 text-small text-(color:--project-header-warn)"
+        >
           {c.offline}
         </p>
       ) : null}

@@ -1,7 +1,6 @@
 "use client";
 
 import "@xyflow/react/dist/style.css";
-import { ArrowsOutIcon, MinusIcon, PlusIcon } from "@phosphor-icons/react/dist/ssr";
 import {
   MiniMap,
   ReactFlow,
@@ -25,7 +24,9 @@ import {
   type Lane,
 } from "@/lib/canvas/layout";
 import type { TreeEdge, TreeNode } from "@/lib/canvas/load";
+import { CanvasControls } from "./CanvasControls";
 import { canvasCopy as c, laneNames } from "./copy";
+import { LaneBody, LaneHeader } from "./Lane";
 import { canConnect } from "@/lib/canvas/connect";
 import type { EmailPreviewData } from "@/lib/email/service";
 import { DashedEdge } from "./DashedEdge";
@@ -35,13 +36,7 @@ const nodeTypes = { card: NodeCard, lane: LaneBackground };
 const edgeTypes = { dashed: DashedEdge };
 
 function LaneBackground({ data }: { data: { height: number } }) {
-  return (
-    <div
-      aria-hidden="true"
-      className="rounded-lg bg-canvas"
-      style={{ width: LANE_W, height: data.height }}
-    />
-  );
+  return <LaneBody width={LANE_W} height={data.height} />;
 }
 
 type Props = {
@@ -68,12 +63,14 @@ type Props = {
   loadEmailPreview?: (nodeId: string) => Promise<EmailPreviewData | null>;
 };
 
-/** Lane names stay pinned at the top while the canvas pans (AC22.12). */
+/** Lane names stay pinned at the top while the canvas pans (AC22.12), numbered (DS12). */
 function LaneStrip({
   viewport,
+  counts,
   onAddCard,
 }: {
   viewport: Viewport;
+  counts: Map<string, number>;
   onAddCard?: (lane: Lane) => void;
 }) {
   return (
@@ -81,53 +78,18 @@ function LaneStrip({
       data-testid="lane-strip"
       className="pointer-events-none absolute inset-x-0 top-0 z-10 h-11 overflow-hidden border-b border-line bg-paper"
     >
-      {LANES.map((lane) => (
-        <div
+      {LANES.map((lane, i) => (
+        <LaneHeader
           key={lane}
-          className="absolute top-0 flex h-11 items-center px-4 font-mono text-[11px] tracking-wide text-muted uppercase"
+          number={i + 1}
+          name={laneNames[lane]!}
+          count={counts.get(lane) ?? 0}
+          countLabel={c.laneCount(counts.get(lane) ?? 0)}
+          addLabel={c.addCard(laneNames[lane]!)}
+          onAdd={() => onAddCard?.(lane)}
           style={{ left: laneX(lane) * viewport.zoom + viewport.x, width: LANE_W * viewport.zoom }}
-        >
-          <span className="truncate">{laneNames[lane]}</span>
-          <button
-            type="button"
-            aria-label={c.addCard(laneNames[lane]!)}
-            title={c.addCard(laneNames[lane]!)}
-            onClick={() => onAddCard?.(lane)}
-            className="pointer-events-auto ml-auto grid size-6 shrink-0 place-items-center rounded-xs text-muted hover:bg-soft hover:text-ink"
-          >
-            <PlusIcon aria-hidden="true" className="size-3.5" />
-          </button>
-        </div>
+        />
       ))}
-    </div>
-  );
-}
-
-function Toolbar() {
-  const rf = useReactFlow();
-  const btn =
-    "grid size-8 place-items-center rounded-sm text-muted hover:bg-soft hover:text-ink [&_svg]:size-4";
-  return (
-    <div className="absolute right-4 bottom-4 z-10 flex gap-0.5 rounded-lg border border-line bg-surface p-1 shadow-elev-1">
-      <button
-        type="button"
-        className={btn}
-        aria-label={c.zoomOut}
-        onClick={() => void rf.zoomOut()}
-      >
-        <MinusIcon aria-hidden="true" />
-      </button>
-      <button type="button" className={btn} aria-label={c.zoomIn} onClick={() => void rf.zoomIn()}>
-        <PlusIcon aria-hidden="true" />
-      </button>
-      <button
-        type="button"
-        className={btn}
-        aria-label={c.fit}
-        onClick={() => void rf.fitView({ padding: 0.15 })}
-      >
-        <ArrowsOutIcon aria-hidden="true" />
-      </button>
     </div>
   );
 }
@@ -185,6 +147,11 @@ function Canvas({
       ),
     [nodes, sizes],
   );
+  const laneCounts = useMemo(() => {
+    const m = new Map<string, number>();
+    for (const p of placed) m.set(p.lane, (m.get(p.lane) ?? 0) + 1);
+    return m;
+  }, [placed]);
 
   // MI3: cards that weren't there when the canvas opened arrive with a short stagger (max 5).
   const [initialIds] = useState(() => new Set(nodes.map((n) => n.id)));
@@ -340,7 +307,7 @@ function Canvas({
 
   return (
     <div className="relative h-full w-full" onKeyDownCapture={onKeyDown}>
-      <LaneStrip viewport={viewport} onAddCard={onAddCard} />
+      <LaneStrip viewport={viewport} counts={laneCounts} onAddCard={onAddCard} />
       <ReactFlow
         nodes={flowNodes}
         edges={flowEdges}
@@ -386,7 +353,7 @@ function Canvas({
           nodeColor="var(--line-strong)"
           maskColor="rgba(31,33,35,0.06)"
         />
-        <Toolbar />
+        <CanvasControls labels={{ zoomOut: c.zoomOut, zoomIn: c.zoomIn, fit: c.fit }} />
       </ReactFlow>
     </div>
   );

@@ -75,21 +75,25 @@ export function EmailPreviewBody({
     <div className="grid gap-3">
       <dl className="grid gap-2">
         <div className="grid gap-0.5">
-          <dt className="text-caption text-muted">{c.parts.preheader}</dt>
-          <dd className="text-caption text-ink">
-            {p.preheader ?? <span className="text-muted">{c.parts.noPreheader}</span>}
+          <dt className="text-caption text-(color:--email-preview-muted)">{c.parts.preheader}</dt>
+          <dd className="text-caption text-(color:--email-preview-ink)">
+            {p.preheader ?? (
+              <span className="text-(color:--email-preview-muted)">{c.parts.noPreheader}</span>
+            )}
           </dd>
         </div>
         <div className="grid gap-0.5">
-          <dt className="text-caption text-muted">{c.parts.buttons}</dt>
-          <dd className="text-caption text-ink">
+          <dt className="text-caption text-(color:--email-preview-muted)">{c.parts.buttons}</dt>
+          <dd className="text-caption text-(color:--email-preview-ink)">
             <LinkList parts={p} positions={positions} />
           </dd>
         </div>
       </dl>
       {showPhone ? (
         <div className="grid gap-1.5">
-          <p className="text-caption font-medium text-ink">{c.preview.heading}</p>
+          <p className="text-caption font-medium text-(color:--email-preview-ink)">
+            {c.preview.heading}
+          </p>
           <EmailPreviewFrame
             html={data.html}
             subject={data.subject}
@@ -106,15 +110,15 @@ export function EmailPreviewBody({
             />
             <span className="grid gap-0.5">
               <span>{c.preview.loadImages}</span>
-              <span className="text-muted">
+              <span className="text-(color:--email-preview-muted)">
                 {images ? c.preview.loadImagesHint : c.preview.imagesOff}
               </span>
             </span>
           </label>
-          <p className="text-caption text-muted">
+          <p className="text-caption text-(color:--email-preview-muted)">
             {images ? c.preview.foldNoteOn : c.preview.foldNote}
           </p>
-          <p className="text-caption text-muted">{c.preview.note}</p>
+          <p className="text-caption text-(color:--email-preview-muted)">{c.preview.note}</p>
         </div>
       ) : null}
     </div>
@@ -146,12 +150,12 @@ function useEmailPreview(load: Load, active: boolean) {
 export function EmailExpanded({ load }: { load: Load }) {
   const state = useEmailPreview(load, true);
   return (
-    <div className="nodrag nowheel grid gap-2.5 border-t border-line pt-2.5">
+    <div className="nodrag nowheel grid gap-2.5 border-t border-(color:--email-preview-border) pt-2.5">
       {state.status === "loading" ? (
-        <p className="text-caption text-muted">{c.preview.loading}</p>
+        <p className="text-caption text-(color:--email-preview-muted)">{c.preview.loading}</p>
       ) : null}
       {state.status === "failed" ? (
-        <p className="text-caption text-bad">{c.preview.failed}</p>
+        <p className="text-caption text-(color:--email-preview-bad)">{c.preview.failed}</p>
       ) : null}
       {state.status === "ready" ? (
         <EmailPreviewBody data={state.data} width={256} showPhone={false} />
@@ -179,10 +183,10 @@ export function EmailPreviewDialog({
         </DialogTitle>
         <DialogDescription className="sr-only">{c.preview.note}</DialogDescription>
         {state.status === "loading" ? (
-          <p className="text-small text-muted">{c.preview.loading}</p>
+          <p className="text-small text-(color:--email-preview-muted)">{c.preview.loading}</p>
         ) : null}
         {state.status === "failed" ? (
-          <p className="text-small text-bad">{c.preview.failed}</p>
+          <p className="text-small text-(color:--email-preview-bad)">{c.preview.failed}</p>
         ) : null}
         {state.status === "ready" ? (
           <>

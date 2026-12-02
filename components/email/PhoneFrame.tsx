@@ -68,7 +68,7 @@ export function PhoneFrame({
       data-testid="phone-frame"
     >
       <div
-        className="absolute left-0 top-0 bg-ink"
+        className="absolute left-0 top-0 bg-(--phone-frame-body)"
         style={{
           width: FRAME_W,
           height: FRAME_H,
@@ -76,11 +76,11 @@ export function PhoneFrame({
           borderRadius: 52,
           transform: `scale(${scale})`,
           transformOrigin: "top left",
-          boxShadow: "inset 0 0 0 2px rgba(255,255,255,0.12)",
+          boxShadow: "inset 0 0 0 2px var(--phone-frame-edge)",
         }}
       >
         <div
-          className="relative flex flex-col overflow-hidden bg-white text-[#1c1c1e]"
+          className="relative flex flex-col overflow-hidden bg-(--phone-frame-screen) text-(color:--phone-frame-text)"
           style={{ width: SCREEN_W, height: SCREEN_H, borderRadius: 44 }}
         >
           {/* status bar, with the camera island */}
@@ -91,14 +91,14 @@ export function PhoneFrame({
           >
             <span>9:41</span>
             <span
-              className="absolute left-1/2 top-[11px] -translate-x-1/2 rounded-full bg-black"
+              className="absolute left-1/2 top-[11px] -translate-x-1/2 rounded-full bg-(--phone-frame-notch)"
               style={{ width: 110, height: 31 }}
             />
             <StatusIcons />
           </div>
           {/* the mail app's top bar */}
           <div
-            className="flex shrink-0 items-center justify-between px-3 text-[17px] text-[#0a7aff]"
+            className="flex shrink-0 items-center justify-between px-3 text-[17px] text-(color:--phone-frame-tint)"
             style={{ height: NAV_H }}
             aria-hidden="true"
           >
@@ -119,11 +119,11 @@ export function PhoneFrame({
           </div>
           {/* who it's from, and the subject line */}
           <div
-            className="shrink-0 border-b border-[#e5e5ea] px-4 pt-2.5"
+            className="shrink-0 border-b border-(color:--phone-frame-separator) px-4 pt-2.5"
             style={{ height: HEADER_H }}
           >
             <div className="flex items-center gap-2.5" aria-hidden="true">
-              <span className="flex size-10 items-center justify-center rounded-full bg-[#c7c7cc] text-white">
+              <span className="flex size-10 items-center justify-center rounded-full bg-(--phone-frame-avatar) text-(color:--phone-frame-on-avatar)">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
                   <circle cx="12" cy="8.5" r="4.2" />
                   <path d="M3.5 21c.6-4.4 4-6.8 8.5-6.8s7.9 2.4 8.5 6.8z" />
@@ -131,7 +131,9 @@ export function PhoneFrame({
               </span>
               <span className="grid leading-tight">
                 <span className="text-[15px] font-semibold">{c.frame.sender}</span>
-                <span className="text-[13px] text-[#8e8e93]">{c.frame.to}</span>
+                <span className="text-[13px] text-(color:--phone-frame-secondary)">
+                  {c.frame.to}
+                </span>
               </span>
             </div>
             <p className="mt-2 truncate text-[17px] font-semibold leading-snug" title={subject}>
@@ -144,7 +146,7 @@ export function PhoneFrame({
           </div>
           {/* the mail app's bottom bar and the home bar */}
           <div
-            className="flex shrink-0 items-center justify-between border-t border-[#e5e5ea] bg-[#f9f9f9] px-8 text-[#0a7aff]"
+            className="flex shrink-0 items-center justify-between border-t border-(color:--phone-frame-separator) bg-(--phone-frame-bar) px-8 text-(color:--phone-frame-tint)"
             style={{ height: TOOLBAR_H }}
             aria-hidden="true"
           >
@@ -162,11 +164,11 @@ export function PhoneFrame({
             </svg>
           </div>
           <div
-            className="flex shrink-0 items-start justify-center bg-[#f9f9f9]"
+            className="flex shrink-0 items-start justify-center bg-(--phone-frame-bar)"
             style={{ height: HOME_H }}
             aria-hidden="true"
           >
-            <span className="mt-2 h-[5px] w-36 rounded-full bg-black" />
+            <span className="mt-2 h-[5px] w-36 rounded-full bg-(--phone-frame-notch)" />
           </div>
         </div>
       </div>

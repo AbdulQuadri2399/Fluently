@@ -1,0 +1,44 @@
+{
+  "badge": {
+    "accent": {
+      "$type": "color",
+      "$value": "{accent.default}"
+    },
+    "accent-bg": {
+      "$type": "color",
+      "$value": "{accent.subtle}"
+    },
+    "bad": {
+      "$type": "color",
+      "$value": "{status.bad}"
+    },
+    "bad-bg": {
+      "$type": "color",
+      "$value": "{status.bad-bg}"
+    },
+    "canvas": {
+      "$type": "color",
+      "$value": "{bg.canvas}"
+    },
+    "ink": {
+      "$type": "color",
+      "$value": "{text.default}"
+    },
+    "ok": {
+      "$type": "color",
+      "$value": "{status.ok}"
+    },
+    "ok-bg": {
+      "$type": "color",
+      "$value": "{status.ok-bg}"
+    },
+    "warn": {
+      "$type": "color",
+      "$value": "{status.warn}"
+    },
+    "warn-bg": {
+      "$type": "color",
+      "$value": "{status.warn-bg}"
+    }
+  }
+}

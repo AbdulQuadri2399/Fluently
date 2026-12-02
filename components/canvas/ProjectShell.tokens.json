@@ -1,0 +1,32 @@
+{
+  "project-header": {
+    "bad": {
+      "$type": "color",
+      "$value": "{status.bad}"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{border.hairline}"
+    },
+    "ink": {
+      "$type": "color",
+      "$value": "{text.default}"
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "{text.muted}"
+    },
+    "page": {
+      "$type": "color",
+      "$value": "{bg.page}"
+    },
+    "warn": {
+      "$type": "color",
+      "$value": "{status.warn}"
+    },
+    "warn-bg": {
+      "$type": "color",
+      "$value": "{status.warn-bg}"
+    }
+  }
+}

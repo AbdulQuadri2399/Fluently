@@ -60,4 +60,10 @@ The maps are written for people. An agent could read them, but it would still gu
 - 2026-12-02: the three faults are fixed (Strength tag says High / Med / Low; fields show real wording, with the example only in the Placeholder state; nothing clipped). The next step, Tree card plus Badge, is saved as `design-system/figma/01-tree-card-badge.js`, ready to run; the Starter connection limit stopped it again after one call.
 - Still to build: Tree card, Dialog, Toast, Table, Findings list, Citation marker; Cover and Foundations pages; Code Connect.
 
-**Next:** finish the Figma library when the connection allows, then the remaining components from 04 as they're needed.
+**2026-12-02: every component Fluently uses is agent-ready (DS24).** 53 components pass the checker (`pnpm test`); the index (`design-system/metadata/index.json`) lists them plus 14 planned client components with what to use meanwhile.
+- 26 existing components were rewired to their own tokens by `scripts/ds-componentize.ts` (rendering unchanged), then described.
+- 17 new shared parts replace hand-built versions across the app (see DS24); screens now use Empty state, Banner, Inline alert, Page header, Select, Segmented control, Search field, Avatar and Icon button.
+- Descriptions for the later 33 are generated from `scripts/ds-metas.py`; their `tokens` section is read from the token file (`describeTokens`).
+- The checker was tightened (side borders, dividers, field and hover colours, old shadow classes); all 53 still pass.
+
+**Next:** switch the purpose values to Paper & Ink (owner's four steps), then finish the Figma library when the connection allows.

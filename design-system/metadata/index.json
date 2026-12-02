@@ -2,6 +2,78 @@
   "$description": "Fluently design system: component index for AI agents. Generated; do not edit.",
   "components": [
     {
+      "name": "AddCardDialog",
+      "category": "organisms",
+      "type": "interactive",
+      "status": "built",
+      "priority": "low",
+      "description": "Add a card by hand to a lane: only the types the lane allows, a title, notes and the links that type needs. Also MergeDialog: merge cards of one type into one.",
+      "path": "components/canvas/AddCardDialog.tsx",
+      "metadata": "components/canvas/AddCardDialog.meta.ts",
+      "tokens": "components/canvas/AddCardDialog.tokens.json",
+      "keywords": ["add card", "new card", "create", "merge"]
+    },
+    {
+      "name": "AppShell",
+      "category": "organisms",
+      "type": "container",
+      "status": "built",
+      "priority": "low",
+      "description": "The signed-in layout: Sidebar on the left, the page on the right, a desktop-only notice below 1024 px, and the first-run introduction.",
+      "path": "components/shell/AppShell.tsx",
+      "metadata": "components/shell/AppShell.meta.ts",
+      "tokens": "components/shell/AppShell.tokens.json",
+      "keywords": ["layout", "shell", "app frame", "chrome"]
+    },
+    {
+      "name": "AttachmentStrip",
+      "category": "molecules",
+      "type": "interactive",
+      "status": "built",
+      "priority": "low",
+      "description": "A strip along the bottom of a card that has something behind it (an email, screens, sources): says what is attached and that the side panel shows it; clicking opens the panel.",
+      "path": "components/canvas/AttachmentStrip.tsx",
+      "metadata": "components/canvas/AttachmentStrip.meta.ts",
+      "tokens": "components/canvas/AttachmentStrip.tokens.json",
+      "keywords": ["attachment", "asset", "file", "affordance"]
+    },
+    {
+      "name": "Avatar",
+      "category": "atoms",
+      "type": "display",
+      "status": "built",
+      "priority": "low",
+      "description": "A person's initials in a small circle, or their picture. Decorative: their name or email always sits next to it or in the control's name.",
+      "path": "components/ui/avatar.tsx",
+      "metadata": "components/ui/avatar.meta.ts",
+      "tokens": "components/ui/avatar.tokens.json",
+      "keywords": ["avatar", "initials", "profile", "user"]
+    },
+    {
+      "name": "Badge",
+      "category": "atoms",
+      "type": "display",
+      "status": "built",
+      "priority": "medium",
+      "description": "A short label. kind=\"type\" names a category (4 px corners, neutral: \"Content\"); kind=\"status\" is a status pill (fully round, pastel tone, words always present: \"Friction\", \"Working well\").",
+      "path": "components/ui/badge.tsx",
+      "metadata": "components/ui/badge.meta.ts",
+      "tokens": "components/ui/badge.tokens.json",
+      "keywords": ["badge", "pill", "tag", "status", "chip", "label"]
+    },
+    {
+      "name": "Banner",
+      "category": "molecules",
+      "type": "display",
+      "status": "built",
+      "priority": "low",
+      "description": "A full-width notice at the top of a page or area about the situation as a whole (no toolkit yet, AI budget nearly used). Icon, words, and at most one action on the right.",
+      "path": "components/ui/banner.tsx",
+      "metadata": "components/ui/banner.meta.ts",
+      "tokens": "components/ui/banner.tokens.json",
+      "keywords": ["banner", "notice", "announcement", "warning", "callout"]
+    },
+    {
       "name": "Button",
       "category": "atoms",
       "type": "interactive",
@@ -25,6 +97,30 @@
       ]
     },
     {
+      "name": "CanvasControls",
+      "category": "molecules",
+      "type": "interactive",
+      "status": "built",
+      "priority": "low",
+      "description": "Zoom out, zoom in and fit, floating bottom-right of the canvas. Fit animates over 300 ms; zoom steps don't. Each button has its name as a tooltip.",
+      "path": "components/canvas/CanvasControls.tsx",
+      "metadata": "components/canvas/CanvasControls.meta.ts",
+      "tokens": "components/canvas/CanvasControls.tokens.json",
+      "keywords": ["zoom", "fit", "canvas controls", "toolbar", "map controls"]
+    },
+    {
+      "name": "Checkbox",
+      "category": "atoms",
+      "type": "input",
+      "status": "built",
+      "priority": "medium",
+      "description": "Turns one option on or off, or picks several from a list (selecting opportunities). Takes effect on save, not at once.",
+      "path": "components/ui/checkbox.tsx",
+      "metadata": "components/ui/checkbox.meta.ts",
+      "tokens": "components/ui/checkbox.tokens.json",
+      "keywords": ["checkbox", "tick", "select", "multi-select", "option"]
+    },
+    {
       "name": "CitationMarker",
       "category": "atoms",
       "type": "interactive",
@@ -34,13 +130,43 @@
       "path": "components/report/CitationMarker.tsx",
       "metadata": "components/report/CitationMarker.meta.ts",
       "tokens": "components/report/CitationMarker.tokens.json",
-      "keywords": [
-        "citation",
-        "reference",
-        "source",
-        "footnote",
-        "evidence"
-      ]
+      "keywords": ["citation", "reference", "source", "footnote", "evidence"]
+    },
+    {
+      "name": "CoachedField",
+      "category": "organisms",
+      "type": "input",
+      "status": "built",
+      "priority": "medium",
+      "description": "A brief field with an AI coach (AC8.2 to AC8.5): a text area, then, after leaving it, a suggestion card under it with Use this, Edit or Keep mine. The person's words are never changed without a choice.",
+      "path": "components/intake/CoachedField.tsx",
+      "metadata": "components/intake/CoachedField.meta.ts",
+      "tokens": "components/intake/CoachedField.tokens.json",
+      "keywords": ["coach", "ai suggestion", "assist", "rewrite", "brief field"]
+    },
+    {
+      "name": "Connector",
+      "category": "atoms",
+      "type": "display",
+      "status": "built",
+      "priority": "low",
+      "description": "The line between two tree cards, with a small circle at the receiving end. Solid for links people have (DS10); dashed when AI-suggested or while a stage runs along it (the dashes flow). Ink and thicker on a traced path.",
+      "path": "components/canvas/DashedEdge.tsx",
+      "metadata": "components/canvas/DashedEdge.meta.ts",
+      "tokens": "components/canvas/DashedEdge.tokens.json",
+      "keywords": ["edge", "connector", "line", "link", "arrow"]
+    },
+    {
+      "name": "DecisionBar",
+      "category": "organisms",
+      "type": "interactive",
+      "status": "built",
+      "priority": "high",
+      "description": "The bar at the bottom of the canvas (SCR8): what's done, what to decide now, and one main action. Minimised, standard or expanded; the size is remembered. Its state comes from the project (barState).",
+      "path": "components/canvas/CheckpointBar.tsx",
+      "metadata": "components/canvas/CheckpointBar.meta.ts",
+      "tokens": "components/canvas/CheckpointBar.tokens.json",
+      "keywords": ["checkpoint", "decision bar", "bottom bar", "action bar", "next step"]
     },
     {
       "name": "Dialog",
@@ -52,14 +178,43 @@
       "path": "components/ui/dialog.tsx",
       "metadata": "components/ui/dialog.meta.ts",
       "tokens": "components/ui/dialog.tokens.json",
-      "keywords": [
-        "dialog",
-        "modal",
-        "confirm",
-        "popup",
-        "delete",
-        "form"
-      ]
+      "keywords": ["dialog", "modal", "confirm", "popup", "delete", "form"]
+    },
+    {
+      "name": "EmailPreview",
+      "category": "organisms",
+      "type": "display",
+      "status": "built",
+      "priority": "low",
+      "description": "The email as a mail app shows it, inside the phone: sandboxed, no scripts, no network (D38), with a dashed line at the end of the first screen and an images on/off switch; plus the preheader and buttons above.",
+      "path": "components/email/EmailPreview.tsx",
+      "metadata": "components/email/EmailPreview.meta.ts",
+      "tokens": "components/email/EmailPreview.tokens.json",
+      "keywords": ["email preview", "render", "iframe", "html email"]
+    },
+    {
+      "name": "EmptyState",
+      "category": "molecules",
+      "type": "display",
+      "status": "built",
+      "priority": "medium",
+      "description": "What a list or page shows when there's nothing in it: plain words and at most one action. First use explains and invites; no results offers a way back; error says what failed and offers to try again.",
+      "path": "components/ui/empty-state.tsx",
+      "metadata": "components/ui/empty-state.meta.ts",
+      "tokens": "components/ui/empty-state.tokens.json",
+      "keywords": ["empty state", "no results", "nothing here", "zero state", "error", "blank"]
+    },
+    {
+      "name": "FileDropZone",
+      "category": "organisms",
+      "type": "input",
+      "status": "built",
+      "priority": "medium",
+      "description": "Upload rows for files on the brief (current assets, client data): a drop area with Choose files, then one row per file with its state. A bad file is rejected by name; the others still upload.",
+      "path": "components/intake/UploadList.tsx",
+      "metadata": "components/intake/UploadList.meta.ts",
+      "tokens": "components/intake/UploadList.tokens.json",
+      "keywords": ["upload", "file", "drop zone", "dropzone", "attachment"]
     },
     {
       "name": "FindingsList",
@@ -80,6 +235,306 @@
         "principle",
         "proof"
       ]
+    },
+    {
+      "name": "HoverCard",
+      "category": "molecules",
+      "type": "display",
+      "status": "built",
+      "priority": "medium",
+      "description": "A small preview card above its trigger: after a 300 ms wait on hover, at once on keyboard focus, rising 4 px over 150 ms. Pure CSS. A preview only: the trigger's own name must say the same.",
+      "path": "components/ui/hover-card.tsx",
+      "metadata": "components/ui/hover-card.meta.ts",
+      "tokens": "components/ui/hover-card.tokens.json",
+      "keywords": ["hover card", "popover", "preview", "peek", "tooltip card"]
+    },
+    {
+      "name": "Icon",
+      "category": "atoms",
+      "type": "display",
+      "status": "built",
+      "priority": "low",
+      "description": "The icon set: Phosphor, regular weight, drawn in the text colour around it, in three sizes. Decorative unless a label is given; an icon never carries meaning alone.",
+      "path": "components/ui/icon.tsx",
+      "metadata": "components/ui/icon.meta.ts",
+      "tokens": "components/ui/icon.tokens.json",
+      "keywords": ["icon", "glyph", "phosphor", "symbol"]
+    },
+    {
+      "name": "IconButton",
+      "category": "atoms",
+      "type": "interactive",
+      "status": "built",
+      "priority": "high",
+      "description": "An icon-only action for well-known actions (close, more, expand, zoom) with the two things it must have: a spoken name and a tooltip with the same words. Built on Button, so it has no tokens of its own.",
+      "path": "components/ui/icon-button.tsx",
+      "metadata": "components/ui/icon-button.meta.ts",
+      "tokens": "components/ui/icon-button.tokens.json",
+      "keywords": ["icon button", "close", "more", "kebab", "toolbar button"]
+    },
+    {
+      "name": "InlineAlert",
+      "category": "molecules",
+      "type": "display",
+      "status": "built",
+      "priority": "high",
+      "description": "A message inside a form, dialog or section about what just happened there: an error that stopped the action (announced), a warning, or a note. The words carry the meaning; icon and colour repeat it.",
+      "path": "components/ui/inline-alert.tsx",
+      "metadata": "components/ui/inline-alert.meta.ts",
+      "tokens": "components/ui/inline-alert.tokens.json",
+      "keywords": ["alert", "error", "inline error", "message", "warning", "notice"]
+    },
+    {
+      "name": "Label",
+      "category": "atoms",
+      "type": "display",
+      "status": "built",
+      "priority": "high",
+      "description": "The name above a form field (Label), and the line below it (FieldHelp): help in muted text, or an error in red that says what to fix.",
+      "path": "components/ui/label.tsx",
+      "metadata": "components/ui/label.meta.ts",
+      "tokens": "components/ui/label.tokens.json",
+      "keywords": ["label", "help text", "hint", "error message", "validation", "form"]
+    },
+    {
+      "name": "Lane",
+      "category": "molecules",
+      "type": "display",
+      "status": "built",
+      "priority": "medium",
+      "description": "One stage of the tree. LaneHeader is pinned above the canvas and numbered so the stage reads without colour (DS12): \"3 Themes · 4\", then an add (+) button. LaneBody is the pale column the cards sit in.",
+      "path": "components/canvas/Lane.tsx",
+      "metadata": "components/canvas/Lane.meta.ts",
+      "tokens": "components/canvas/Lane.tokens.json",
+      "keywords": ["lane", "column", "stage", "swimlane", "header"]
+    },
+    {
+      "name": "LinkList",
+      "category": "molecules",
+      "type": "display",
+      "status": "built",
+      "priority": "low",
+      "description": "Every meaningful link in an email: buttons first, then plain links. Each says which it is and, once measured, whether it's above the fold, too small to tap or low contrast.",
+      "path": "components/email/LinkList.tsx",
+      "metadata": "components/email/LinkList.meta.ts",
+      "tokens": "components/email/LinkList.tokens.json",
+      "keywords": ["links", "cta", "buttons", "email links"]
+    },
+    {
+      "name": "ListView",
+      "category": "organisms",
+      "type": "navigation",
+      "status": "built",
+      "priority": "medium",
+      "description": "The accessible alternative to the canvas: every card as a list item under numbered lane headings, each card's stage spelled out as \"3 · Theme\" (DS12).",
+      "path": "components/canvas/ListView.tsx",
+      "metadata": "components/canvas/ListView.meta.ts",
+      "tokens": "components/canvas/ListView.tokens.json",
+      "keywords": ["list view", "accessible", "outline", "tree list"]
+    },
+    {
+      "name": "MeasuredFacts",
+      "category": "organisms",
+      "type": "display",
+      "status": "built",
+      "priority": "low",
+      "description": "The phone view of an email for the audit: render it, see the picture the audit will use, and what the code measured in plain words (fits or shrunk, contrast, preheader, colours).",
+      "path": "components/email/EmailRenderSection.tsx",
+      "metadata": "components/email/EmailRenderSection.meta.ts",
+      "tokens": "components/email/EmailRenderSection.tokens.json",
+      "keywords": ["measured", "facts", "render", "email check", "contrast"]
+    },
+    {
+      "name": "Menu",
+      "category": "molecules",
+      "type": "interactive",
+      "status": "built",
+      "priority": "medium",
+      "description": "A short list of actions that opens from a button (project ⋯ menu, Download, account menu). Not for choosing a value in a form (use Select or Radio group).",
+      "path": "components/ui/dropdown-menu.tsx",
+      "metadata": "components/ui/dropdown-menu.meta.ts",
+      "tokens": "components/ui/dropdown-menu.tokens.json",
+      "keywords": ["menu", "dropdown", "more", "overflow", "actions", "kebab"]
+    },
+    {
+      "name": "PageHeader",
+      "category": "molecules",
+      "type": "display",
+      "status": "built",
+      "priority": "medium",
+      "description": "The top of a page: the title (the page's only h1), an optional line of facts under it, and the page's actions on the right, primary last.",
+      "path": "components/ui/page-header.tsx",
+      "metadata": "components/ui/page-header.meta.ts",
+      "tokens": "components/ui/page-header.tokens.json",
+      "keywords": ["page header", "title", "heading", "h1", "page actions"]
+    },
+    {
+      "name": "PhoneFrame",
+      "category": "organisms",
+      "type": "container",
+      "status": "built",
+      "priority": "low",
+      "description": "An iPhone-style mail app around an email (D45): status bar, toolbar, sender, subject, the email scrolling inside, and the bottom bar; a 580 px fold. Its colours are fixed device colours, the same in light and dark, because a real phone doesn't follow Fluently's theme.",
+      "path": "components/email/PhoneFrame.tsx",
+      "metadata": "components/email/PhoneFrame.meta.ts",
+      "tokens": "components/email/PhoneFrame.tokens.json",
+      "keywords": ["phone", "device frame", "mockup", "iphone", "mail app"]
+    },
+    {
+      "name": "ProjectHeader",
+      "category": "organisms",
+      "type": "navigation",
+      "status": "built",
+      "priority": "medium",
+      "description": "The top of a project: name, mode · channel, toolkit version, AI spend, the project menu, and the Canvas / Brief / Report tabs (links). Also signs people back in on the spot if their session ends.",
+      "path": "components/canvas/ProjectShell.tsx",
+      "metadata": "components/canvas/ProjectShell.meta.ts",
+      "tokens": "components/canvas/ProjectShell.tokens.json",
+      "keywords": ["project header", "tabs", "project nav", "breadcrumb"]
+    },
+    {
+      "name": "PropertyList",
+      "category": "molecules",
+      "type": "display",
+      "status": "built",
+      "priority": "low",
+      "description": "Label and value pairs about one thing (a card's type, stage, status, strength) in the side panel. Labels muted in a 110 px column; values wrap.",
+      "path": "components/canvas/PropertyList.tsx",
+      "metadata": "components/canvas/PropertyList.meta.ts",
+      "tokens": "components/canvas/PropertyList.tokens.json",
+      "keywords": ["properties", "details", "key value", "metadata", "description list"]
+    },
+    {
+      "name": "RadioGroup",
+      "category": "molecules",
+      "type": "input",
+      "status": "built",
+      "priority": "medium",
+      "description": "Pick exactly one of 2 to 5 visible options (New project: quick or full audit).",
+      "path": "components/ui/radio-group.tsx",
+      "metadata": "components/ui/radio-group.meta.ts",
+      "tokens": "components/ui/radio-group.tokens.json",
+      "keywords": ["radio", "choice", "option", "one of", "mode"]
+    },
+    {
+      "name": "ReferenceList",
+      "category": "molecules",
+      "type": "display",
+      "status": "built",
+      "priority": "medium",
+      "description": "The numbered sources at the end of the report: number, title (a link when there's an address), and a muted line with the kind of source. Each has the id citation markers jump to; when jumped to it glows pale blue and fades over 1.5 s.",
+      "path": "components/report/ReferenceList.tsx",
+      "metadata": "components/report/ReferenceList.meta.ts",
+      "tokens": "components/report/ReferenceList.tokens.json",
+      "keywords": ["references", "bibliography", "sources", "citations", "footnotes"]
+    },
+    {
+      "name": "ReportLayout",
+      "category": "organisms",
+      "type": "container",
+      "status": "built",
+      "priority": "medium",
+      "description": "The Audit Report: a 680 px reading column with numbered sections, findings with strength tags and citations, gaps, and references at the end. Marks itself out of date when the tree has changed.",
+      "path": "components/report/ReportView.tsx",
+      "metadata": "components/report/ReportView.meta.ts",
+      "tokens": "components/report/ReportView.tokens.json",
+      "keywords": ["report", "document", "reading", "audit report", "article"]
+    },
+    {
+      "name": "RunProgress",
+      "category": "molecules",
+      "type": "display",
+      "status": "built",
+      "priority": "medium",
+      "description": "The steps of a run (DS14): one row per step with its status circle (turning while running, a tick when done), what it found and kept, and how long it took, counting up while it runs. Failed steps say so in words and show no circle (DS17).",
+      "path": "components/canvas/RunProgress.tsx",
+      "metadata": "components/canvas/RunProgress.meta.ts",
+      "tokens": "components/canvas/RunProgress.tokens.json",
+      "keywords": ["progress", "steps", "run", "stepper", "activity", "status"]
+    },
+    {
+      "name": "SearchField",
+      "category": "atoms",
+      "type": "input",
+      "status": "built",
+      "priority": "medium",
+      "description": "A search box: magnifying glass, the field, and an optional keyboard shortcut hint. Filters as people type; Esc clears it.",
+      "path": "components/ui/search-field.tsx",
+      "metadata": "components/ui/search-field.meta.ts",
+      "tokens": "components/ui/search-field.tokens.json",
+      "keywords": ["search", "filter", "find", "query"]
+    },
+    {
+      "name": "SegmentedControl",
+      "category": "molecules",
+      "type": "interactive",
+      "status": "built",
+      "priority": "medium",
+      "description": "Two to four mutually exclusive views of the same content side by side (Canvas / List; Active / Archived). The chosen one sits raised on a white chip.",
+      "path": "components/ui/segmented-control.tsx",
+      "metadata": "components/ui/segmented-control.meta.ts",
+      "tokens": "components/ui/segmented-control.tokens.json",
+      "keywords": ["segmented control", "toggle", "view switch", "filter", "button group"]
+    },
+    {
+      "name": "Select",
+      "category": "atoms",
+      "type": "input",
+      "status": "built",
+      "priority": "medium",
+      "description": "Pick one value from a list in a form, using the browser's own select styled like Text field, so it works with every keyboard and screen reader.",
+      "path": "components/ui/select.tsx",
+      "metadata": "components/ui/select.meta.ts",
+      "tokens": "components/ui/select.tokens.json",
+      "keywords": ["select", "dropdown", "picker", "choose", "options"]
+    },
+    {
+      "name": "Sheet",
+      "category": "organisms",
+      "type": "container",
+      "status": "built",
+      "priority": "low",
+      "description": "A 384 px panel that slides in from the right over the page (12 px + fade) for a task that keeps the page in view, like editing details. Has a close button.",
+      "path": "components/ui/sheet.tsx",
+      "metadata": "components/ui/sheet.meta.ts",
+      "tokens": "components/ui/sheet.tokens.json",
+      "keywords": ["sheet", "drawer", "panel", "slide over"]
+    },
+    {
+      "name": "Sidebar",
+      "category": "organisms",
+      "type": "navigation",
+      "status": "built",
+      "priority": "medium",
+      "description": "The global sidebar: product name, search, New project, Projects and Toolkit links, recent projects, help, and the account menu. Expanded or collapsed (icons with tooltips).",
+      "path": "components/shell/Sidebar.tsx",
+      "metadata": "components/shell/Sidebar.meta.ts",
+      "tokens": "components/shell/Sidebar.tokens.json",
+      "keywords": ["sidebar", "navigation", "nav", "menu", "drawer"]
+    },
+    {
+      "name": "SidePanel",
+      "category": "organisms",
+      "type": "container",
+      "status": "built",
+      "priority": "high",
+      "description": "The 384 px details panel on the right of the canvas: a card's type, title, properties, evidence, connections, history, and editing. Slides in 12 px with a fade over 240 ms (DS19); the canvas stays usable beside it.",
+      "path": "components/canvas/Inspector.tsx",
+      "metadata": "components/canvas/Inspector.meta.ts",
+      "tokens": "components/canvas/Inspector.tokens.json",
+      "keywords": ["side panel", "inspector", "details", "drawer", "properties panel"]
+    },
+    {
+      "name": "Skeleton",
+      "category": "atoms",
+      "type": "display",
+      "status": "built",
+      "priority": "low",
+      "description": "A grey placeholder in the shape of content that is loading (a text line, a card, a table row). Breathes gently; still under reduced motion.",
+      "path": "components/ui/skeleton.tsx",
+      "metadata": "components/ui/skeleton.meta.ts",
+      "tokens": "components/ui/skeleton.tokens.json",
+      "keywords": ["skeleton", "loading", "placeholder", "shimmer"]
     },
     {
       "name": "StatusCircle",
@@ -136,14 +591,19 @@
       "path": "components/ui/table.tsx",
       "metadata": "components/ui/table.meta.ts",
       "tokens": "components/ui/table.tokens.json",
-      "keywords": [
-        "table",
-        "list",
-        "rows",
-        "columns",
-        "data",
-        "grid"
-      ]
+      "keywords": ["table", "list", "rows", "columns", "data", "grid"]
+    },
+    {
+      "name": "Tabs",
+      "category": "molecules",
+      "type": "navigation",
+      "status": "built",
+      "priority": "medium",
+      "description": "Switches between views of the same thing on one page (Paste HTML / Upload a file; settings sections). Underline style.",
+      "path": "components/ui/tabs.tsx",
+      "metadata": "components/ui/tabs.meta.ts",
+      "tokens": "components/ui/tabs.tokens.json",
+      "keywords": ["tabs", "tab", "switch view", "segments"]
     },
     {
       "name": "TextArea",
@@ -155,13 +615,7 @@
       "path": "components/ui/textarea.tsx",
       "metadata": "components/ui/textarea.meta.ts",
       "tokens": "components/ui/textarea.tokens.json",
-      "keywords": [
-        "textarea",
-        "multi-line",
-        "notes",
-        "description",
-        "competitors"
-      ]
+      "keywords": ["textarea", "multi-line", "notes", "description", "competitors"]
     },
     {
       "name": "TextField",
@@ -173,15 +627,19 @@
       "path": "components/ui/input.tsx",
       "metadata": "components/ui/input.meta.ts",
       "tokens": "components/ui/input.tokens.json",
-      "keywords": [
-        "input",
-        "text field",
-        "field",
-        "form",
-        "email",
-        "password",
-        "search"
-      ]
+      "keywords": ["input", "text field", "field", "form", "email", "password", "search"]
+    },
+    {
+      "name": "TextLink",
+      "category": "atoms",
+      "type": "navigation",
+      "status": "built",
+      "priority": "high",
+      "description": "A link to another page or place. Inline links sit in sentences (underlined); standalone links stand on their own line; quiet links are muted, for secondary ways out like Back to the canvas.",
+      "path": "components/ui/text-link.tsx",
+      "metadata": "components/ui/text-link.meta.ts",
+      "tokens": "components/ui/text-link.tokens.json",
+      "keywords": ["link", "anchor", "href", "navigate", "back"]
     },
     {
       "name": "Toast",
@@ -193,14 +651,19 @@
       "path": "components/ui/toaster.tsx",
       "metadata": "components/ui/toaster.meta.ts",
       "tokens": "components/ui/toaster.tokens.json",
-      "keywords": [
-        "toast",
-        "notification",
-        "snackbar",
-        "undo",
-        "saved",
-        "message"
-      ]
+      "keywords": ["toast", "notification", "snackbar", "undo", "saved", "message"]
+    },
+    {
+      "name": "Tooltip",
+      "category": "atoms",
+      "type": "display",
+      "status": "built",
+      "priority": "medium",
+      "description": "A small dark label naming an icon-only control or explaining a blocked one. Appears after 300 ms on hover, at once on keyboard focus.",
+      "path": "components/ui/tooltip.tsx",
+      "metadata": "components/ui/tooltip.meta.ts",
+      "tokens": "components/ui/tooltip.tokens.json",
+      "keywords": ["tooltip", "hint", "hover", "label", "title"]
     },
     {
       "name": "TreeCard",
@@ -224,6 +687,162 @@
         "objective",
         "stage"
       ]
+    }
+  ],
+  "planned": [
+    {
+      "name": "CommandMenu",
+      "category": "organisms",
+      "type": "navigation",
+      "description": "⌘K search across actions and places, grouped, with shortcuts and an empty state. Opens with no animation.",
+      "plannedPath": "components/ui/command-menu.tsx",
+      "variants": ["results", "empty", "loading"],
+      "keywords": ["command palette", "cmd k", "quick search", "launcher"],
+      "meanwhile": "Sidebar search and page navigation.",
+      "status": "core-for-clients"
+    },
+    {
+      "name": "Switch",
+      "category": "atoms",
+      "type": "input",
+      "description": "An on/off setting that takes effect at once, with its label.",
+      "plannedPath": "components/ui/switch.tsx",
+      "variants": ["on", "off", "disabled"],
+      "keywords": ["switch", "toggle", "on off"],
+      "meanwhile": "Checkbox, when the setting is saved with a form.",
+      "status": "core-for-clients"
+    },
+    {
+      "name": "DatePicker",
+      "category": "molecules",
+      "type": "input",
+      "description": "Pick a single date or a range, by typing or from a calendar.",
+      "plannedPath": "components/ui/date-picker.tsx",
+      "variants": ["single", "range"],
+      "keywords": ["date", "calendar", "range"],
+      "meanwhile": "A Text field with the date format in its help line.",
+      "status": "core-for-clients"
+    },
+    {
+      "name": "FormLayout",
+      "category": "organisms",
+      "type": "container",
+      "description": "One column of fields in sections, with a sticky action bar for long forms.",
+      "plannedPath": "components/ui/form-layout.tsx",
+      "variants": ["one-column", "sections", "sticky-actions"],
+      "keywords": ["form", "layout", "fieldset"],
+      "meanwhile": "Label + field + FieldHelp in a grid with 16 px gaps.",
+      "status": "core-for-clients"
+    },
+    {
+      "name": "DataTable",
+      "category": "organisms",
+      "type": "interactive",
+      "description": "Table with sortable headers, filter chips, loading rows and an empty state.",
+      "plannedPath": "components/ui/data-table.tsx",
+      "variants": ["sortable", "filtered", "loading", "empty"],
+      "keywords": ["data table", "grid", "sort", "filter"],
+      "meanwhile": "Table, with Search field and Segmented control above it.",
+      "status": "core-for-clients"
+    },
+    {
+      "name": "Key",
+      "category": "atoms",
+      "type": "display",
+      "description": "A keyboard key or combination, in Geist Mono with 4 px corners.",
+      "plannedPath": "components/ui/key.tsx",
+      "variants": ["single", "combo"],
+      "keywords": ["kbd", "keyboard", "shortcut"],
+      "meanwhile": "A <kbd> with the Search field's style.",
+      "status": "core-for-clients"
+    },
+    {
+      "name": "Chart",
+      "category": "organisms",
+      "type": "display",
+      "description": "Bar, line and sparkline in ink by default; category colours only when comparing; direct labels instead of legends. Never uses status or evidence colours.",
+      "plannedPath": "components/ui/chart.tsx",
+      "variants": ["bar", "line", "sparkline"],
+      "keywords": ["chart", "graph", "plot", "visualisation"],
+      "meanwhile": "A Table of the numbers.",
+      "status": "core-for-clients"
+    },
+    {
+      "name": "ProgressBar",
+      "category": "atoms",
+      "type": "display",
+      "description": "Determinate progress, or an unknown-length bar that glides back and forth (1.6 s each way, DS21).",
+      "plannedPath": "components/ui/progress-bar.tsx",
+      "variants": ["determinate", "indeterminate"],
+      "keywords": ["progress", "loading bar", "meter"],
+      "meanwhile": "Run progress for runs; a Button's loading state for single actions.",
+      "status": "core-for-clients"
+    },
+    {
+      "name": "Breadcrumbs",
+      "category": "molecules",
+      "type": "navigation",
+      "description": "2 to 4 levels of where you are, middle levels shortened when long.",
+      "plannedPath": "components/ui/breadcrumbs.tsx",
+      "variants": ["full", "truncated"],
+      "keywords": ["breadcrumb", "path", "hierarchy"],
+      "meanwhile": "A quiet TextLink back to the parent page.",
+      "status": "core-for-clients"
+    },
+    {
+      "name": "Pagination",
+      "category": "molecules",
+      "type": "navigation",
+      "description": "Numbered pages or a Load more button for long lists.",
+      "plannedPath": "components/ui/pagination.tsx",
+      "variants": ["numbered", "load-more"],
+      "keywords": ["pagination", "pages", "load more"],
+      "meanwhile": "A secondary Button \"Load more\", as on the projects list.",
+      "status": "core-for-clients"
+    },
+    {
+      "name": "Divider",
+      "category": "atoms",
+      "type": "display",
+      "description": "A hairline between sections, with an optional small-caps label.",
+      "plannedPath": "components/ui/divider.tsx",
+      "variants": ["plain", "labelled"],
+      "keywords": ["divider", "separator", "rule", "section"],
+      "meanwhile": "A border-t in the component's own border token.",
+      "status": "core-for-clients"
+    },
+    {
+      "name": "EvidenceQuoteCard",
+      "category": "molecules",
+      "type": "display",
+      "description": "A quote with its source and date, for evidence shown on its own (from Direction C).",
+      "plannedPath": "components/report/EvidenceQuoteCard.tsx",
+      "variants": ["quote", "quote-with-source"],
+      "keywords": ["quote", "evidence", "testimonial", "excerpt"],
+      "meanwhile": "Findings list rows, which show quotes with their proof.",
+      "status": "core-for-clients"
+    },
+    {
+      "name": "LogoLockup",
+      "category": "atoms",
+      "type": "display",
+      "description": "The product or client mark with its name; each theme supplies its own.",
+      "plannedPath": "components/ui/logo-lockup.tsx",
+      "variants": ["mark", "mark-and-name"],
+      "keywords": ["logo", "brand", "mark"],
+      "meanwhile": "The letter tile in the sidebar.",
+      "status": "core-for-clients"
+    },
+    {
+      "name": "Illustration",
+      "category": "atoms",
+      "type": "display",
+      "description": "Simple line drawings for empty states; Paper & Ink uses none beyond diagrams.",
+      "plannedPath": "components/ui/illustration.tsx",
+      "variants": ["empty-state", "diagram"],
+      "keywords": ["illustration", "drawing", "empty state art"],
+      "meanwhile": "Plain words in Empty state.",
+      "status": "core-for-clients"
     }
   ]
 }

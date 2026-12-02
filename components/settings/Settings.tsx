@@ -1,6 +1,6 @@
 "use client";
 
-import { WarningCircleIcon, XIcon } from "@phosphor-icons/react/dist/ssr";
+import { XIcon } from "@phosphor-icons/react/dist/ssr";
 import { useRouter } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import { toast } from "sonner";
@@ -16,6 +16,8 @@ import { allowEntrySchema, type WorkspaceSettingsInput } from "@/lib/schemas/set
 import type { AllowEntry, MemberRow, UsageRow, WorkspaceSettings } from "@/lib/settings/service";
 import { cn } from "@/lib/utils";
 import { aiStageNames, effortNames, modelNames, settingsCopy as c } from "./copy";
+import { Select } from "@/components/ui/select";
+import { InlineAlert } from "@/components/ui/inline-alert";
 
 export type SettingsActions = {
   updateWorkspaceSettings: (input: WorkspaceSettingsInput) => Promise<ActionResult>;
@@ -42,12 +44,7 @@ const SECTIONS_ADMIN = [
 ] as const;
 
 function Alert({ children }: { children: ReactNode }) {
-  return (
-    <p role="alert" className="flex items-center gap-2 text-small text-bad">
-      <WarningCircleIcon aria-hidden="true" className="size-4 shrink-0" />
-      {children}
-    </p>
-  );
+  return <InlineAlert>{children}</InlineAlert>;
 }
 
 function Section({
@@ -296,9 +293,6 @@ function Members({
   );
 }
 
-const selectClass =
-  "h-9 rounded-sm border border-line-strong bg-surface px-2.5 text-small text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
-
 function Models({ initial, actions }: { initial: StageModels; actions: SettingsActions }) {
   const [models, setModels] = useState(initial);
   const { saving, error, run } = useSave();
@@ -317,9 +311,9 @@ function Models({ initial, actions }: { initial: StageModels; actions: SettingsA
             <tr key={s} className="border-b border-line">
               <td className="py-2 pr-4">{aiStageNames[s]}</td>
               <td className="py-2 pr-4">
-                <select
+                <Select
                   aria-label={`${c.colModel}: ${aiStageNames[s]}`}
-                  className={selectClass}
+                  className="w-auto"
                   value={models[s].model}
                   onChange={(e) =>
                     setModels({
@@ -333,12 +327,12 @@ function Models({ initial, actions }: { initial: StageModels; actions: SettingsA
                       {modelNames[m]}
                     </option>
                   ))}
-                </select>
+                </Select>
               </td>
               <td className="py-2">
-                <select
+                <Select
                   aria-label={`${c.colEffort}: ${aiStageNames[s]}`}
-                  className={selectClass}
+                  className="w-auto"
                   value={models[s].effort}
                   onChange={(e) =>
                     setModels({
@@ -352,7 +346,7 @@ function Models({ initial, actions }: { initial: StageModels; actions: SettingsA
                       {effortNames[x]}
                     </option>
                   ))}
-                </select>
+                </Select>
               </td>
             </tr>
           ))}

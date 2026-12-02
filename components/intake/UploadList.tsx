@@ -78,20 +78,20 @@ export function UploadList({
       <p id={`${id}-label`} className="text-small font-medium">
         {label}
       </p>
-      <p className="text-caption text-muted">{help}</p>
+      <p className="text-caption text-(color:--file-drop-zone-muted)">{help}</p>
       <ul aria-labelledby={`${id}-label`} className="grid gap-1.5">
         {files.map((f) => (
           <li
             key={f.id}
-            className="flex h-10 items-center gap-3 rounded-sm border border-line bg-surface px-3 text-small"
+            className="flex h-10 items-center gap-3 rounded-sm border border-(color:--file-drop-zone-border) bg-(--file-drop-zone-surface) px-3 text-small"
           >
-            <FileIcon aria-hidden="true" className="size-4 text-muted" />
+            <FileIcon aria-hidden="true" className="size-4 text-(color:--file-drop-zone-muted)" />
             <span className="flex-1 truncate">{f.fileName}</span>
             {disabled ? null : (
               <button
                 type="button"
                 aria-label={c.removeFile(f.fileName)}
-                className="grid size-6 place-items-center rounded-xs text-muted hover:bg-soft hover:text-ink"
+                className="grid size-6 place-items-center rounded-xs text-(color:--file-drop-zone-muted) hover:bg-(--file-drop-zone-subtle) hover:text-(color:--file-drop-zone-ink)"
                 onClick={async () => {
                   const res = await removeFile(f.id).catch(() => null);
                   if (res?.ok) onChange(files.filter((x) => x.id !== f.id));
@@ -105,17 +105,17 @@ export function UploadList({
         {pending.map((p) => (
           <li
             key={p.key}
-            className="grid gap-1.5 rounded-sm border border-line bg-surface px-3 py-2 text-small"
+            className="grid gap-1.5 rounded-sm border border-(color:--file-drop-zone-border) bg-(--file-drop-zone-surface) px-3 py-2 text-small"
             role={p.error ? "alert" : "status"}
           >
             <div className="flex items-center gap-3">
-              <FileIcon aria-hidden="true" className="size-4 text-muted" />
+              <FileIcon aria-hidden="true" className="size-4 text-(color:--file-drop-zone-muted)" />
               <span className="flex-1 truncate">{p.error ?? `${p.name} · ${c.uploading}`}</span>
               {p.error ? (
                 <button
                   type="button"
                   aria-label={c.removeFile(p.name)}
-                  className="grid size-6 place-items-center rounded-xs text-muted hover:bg-soft hover:text-ink"
+                  className="grid size-6 place-items-center rounded-xs text-(color:--file-drop-zone-muted) hover:bg-(--file-drop-zone-subtle) hover:text-(color:--file-drop-zone-ink)"
                   onClick={() => setPending((x) => x.filter((y) => y.key !== p.key))}
                 >
                   <XIcon aria-hidden="true" className="size-3.5" />
@@ -123,8 +123,11 @@ export function UploadList({
               ) : null}
             </div>
             {p.error ? null : (
-              <span aria-hidden="true" className="h-1 overflow-hidden rounded-full bg-canvas">
-                <span className="block h-full w-1/3 animate-pulse rounded-full bg-ink/40" />
+              <span
+                aria-hidden="true"
+                className="h-1 overflow-hidden rounded-full bg-(--file-drop-zone-canvas)"
+              >
+                <span className="block h-full w-1/3 animate-pulse rounded-full bg-(--file-drop-zone-ink)/40" />
               </span>
             )}
           </li>

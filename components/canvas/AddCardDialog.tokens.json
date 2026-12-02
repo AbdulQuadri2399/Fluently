@@ -1,0 +1,16 @@
+{
+  "add-card-dialog": {
+    "bad": {
+      "$type": "color",
+      "$value": "{status.bad}"
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "{text.muted}"
+    },
+    "subtle": {
+      "$type": "color",
+      "$value": "{bg.subtle}"
+    }
+  }
+}

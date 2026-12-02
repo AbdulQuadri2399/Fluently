@@ -1,0 +1,24 @@
+{
+  "banner": {
+    "accent": {
+      "$type": "color",
+      "$value": "{accent.default}"
+    },
+    "accent-bg": {
+      "$type": "color",
+      "$value": "{accent.subtle}"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{border.hairline}"
+    },
+    "warn": {
+      "$type": "color",
+      "$value": "{status.warn}"
+    },
+    "warn-bg": {
+      "$type": "color",
+      "$value": "{status.warn-bg}"
+    }
+  }
+}

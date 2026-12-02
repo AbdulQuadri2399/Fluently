@@ -1,0 +1,12 @@
+{
+  "empty-state": {
+    "bad": {
+      "$type": "color",
+      "$value": "{status.bad}"
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "{text.muted}"
+    }
+  }
+}

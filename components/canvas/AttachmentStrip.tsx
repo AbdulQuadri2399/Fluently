@@ -28,28 +28,34 @@ export function AttachmentStrip({
     <div
       data-testid="attachment-strip"
       className={cn(
-        "flex cursor-pointer items-center gap-2.5 border-t border-line pt-2.5 text-caption",
-        selected && "text-ink",
+        "flex cursor-pointer items-center gap-2.5 border-t border-(color:--attachment-strip-border) pt-2.5 text-caption",
+        selected && "text-(color:--attachment-strip-ink)",
       )}
     >
       <span
         aria-hidden="true"
         className={cn(
-          "grid shrink-0 place-items-center border-2 bg-soft text-muted",
+          "grid shrink-0 place-items-center border-2 bg-(--attachment-strip-subtle) text-(color:--attachment-strip-muted)",
           phone ? "h-8 w-[22px] rounded-[5px]" : "size-8 rounded-sm",
-          selected ? "border-ink text-ink" : "border-line-strong",
+          selected
+            ? "border-(color:--attachment-strip-ink) text-(color:--attachment-strip-ink)"
+            : "border-(color:--attachment-strip-border-strong)",
         )}
       >
         <Icon aria-hidden className={phone ? "size-3" : "size-4"} />
       </span>
       <span className="grid min-w-0 flex-1 leading-tight">
         <span className="font-medium">{title}</span>
-        <span className="text-muted">{selected ? c.attachment.showing : hint}</span>
+        <span className="text-(color:--attachment-strip-muted)">
+          {selected ? c.attachment.showing : hint}
+        </span>
       </span>
       <span
         className={cn(
           "inline-flex shrink-0 items-center gap-1 rounded-full border px-2 py-0.5 font-medium",
-          selected ? "border-ink bg-ink text-surface" : "border-line-strong text-muted",
+          selected
+            ? "border-(color:--attachment-strip-ink) bg-(--attachment-strip-ink) text-(color:--attachment-strip-surface)"
+            : "border-(color:--attachment-strip-border-strong) text-(color:--attachment-strip-muted)",
         )}
       >
         {c.attachment.open}

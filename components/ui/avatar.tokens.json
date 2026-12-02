@@ -1,0 +1,16 @@
+{
+  "avatar": {
+    "border": {
+      "$type": "color",
+      "$value": "{border.hairline}"
+    },
+    "canvas": {
+      "$type": "color",
+      "$value": "{bg.canvas}"
+    },
+    "ink": {
+      "$type": "color",
+      "$value": "{text.default}"
+    }
+  }
+}

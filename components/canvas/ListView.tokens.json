@@ -1,0 +1,20 @@
+{
+  "list-view": {
+    "border": {
+      "$type": "color",
+      "$value": "{border.hairline}"
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "{text.muted}"
+    },
+    "subtle": {
+      "$type": "color",
+      "$value": "{bg.subtle}"
+    },
+    "ink": {
+      "$type": "color",
+      "$value": "{text.default}"
+    }
+  }
+}

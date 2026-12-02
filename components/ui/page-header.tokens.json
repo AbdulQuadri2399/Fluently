@@ -1,0 +1,12 @@
+{
+  "page-header": {
+    "ink": {
+      "$type": "color",
+      "$value": "{text.default}"
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "{text.muted}"
+    }
+  }
+}

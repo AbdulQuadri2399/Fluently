@@ -23,6 +23,7 @@ import {
   type SignUpInput,
 } from "@/lib/schemas/auth";
 import { authCopy as c } from "./copy";
+import { InlineAlert } from "@/components/ui/inline-alert";
 
 type Action<I, O = void> = (input: I) => Promise<ActionResult<O>>;
 
@@ -72,9 +73,9 @@ function StatusMessage({ status, online }: { status: Status; online: boolean }) 
   const alert = alertCopy[status];
   if (alert) {
     return (
-      <p role="alert" className="mb-4 rounded-sm border border-bad p-3 text-small text-bad">
+      <InlineAlert boxed className="mb-4">
         {alert}
-      </p>
+      </InlineAlert>
     );
   }
   return null;

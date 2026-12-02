@@ -4,45 +4,9 @@
       "$type": "color",
       "$value": "{accent.default}"
     },
-    "card-bg": {
-      "$type": "color",
-      "$value": "{bg.surface}"
-    },
-    "card-fg": {
-      "$type": "color",
-      "$value": "{text.default}"
-    },
-    "card-muted": {
-      "$type": "color",
-      "$value": "{text.muted}"
-    },
-    "card-border": {
-      "$type": "color",
-      "$value": "{border.hairline}"
-    },
-    "card-shadow": {
-      "$type": "shadow",
-      "$value": "{elevation.float}"
-    },
-    "card-radius": {
-      "$type": "dimension",
-      "$value": "{radius.lg}"
-    },
     "glow": {
       "$type": "color",
       "$value": "{accent.subtle}"
-    },
-    "hover-delay": {
-      "$type": "duration",
-      "$value": "{duration.hover-delay}"
-    },
-    "enter": {
-      "$type": "duration",
-      "$value": "{duration.preview}"
-    },
-    "ease": {
-      "$type": "cubicBezier",
-      "$value": "{ease.out}"
     }
   }
 }

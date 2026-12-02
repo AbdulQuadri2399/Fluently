@@ -1,0 +1,28 @@
+{
+  "menu": {
+    "border": {
+      "$type": "color",
+      "$value": "{border.hairline}"
+    },
+    "duration-fast": {
+      "$type": "duration",
+      "$value": "{duration.fast}"
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "{text.muted}"
+    },
+    "shadow-float": {
+      "$type": "shadow",
+      "$value": "{elevation.float}"
+    },
+    "subtle": {
+      "$type": "color",
+      "$value": "{bg.subtle}"
+    },
+    "surface": {
+      "$type": "color",
+      "$value": "{bg.surface}"
+    }
+  }
+}

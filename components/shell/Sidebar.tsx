@@ -38,8 +38,8 @@ function NavLink({
       aria-current={current ? "page" : undefined}
       title={collapsed ? label : undefined}
       className={cn(
-        "flex h-8 items-center gap-2.5 rounded-sm px-2 text-small font-medium text-muted hover:bg-soft hover:text-ink",
-        "aria-[current=page]:bg-canvas aria-[current=page]:text-ink [&_svg]:size-4",
+        "flex h-8 items-center gap-2.5 rounded-sm px-2 text-small font-medium text-(color:--sidebar-muted) hover:bg-(--sidebar-subtle) hover:text-(color:--sidebar-ink)",
+        "aria-[current=page]:bg-(--sidebar-canvas) aria-[current=page]:text-(color:--sidebar-ink) [&_svg]:size-4",
       )}
     >
       {icon}
@@ -80,7 +80,7 @@ export function Sidebar({
   return (
     <aside
       className={cn(
-        "sticky top-0 flex h-dvh flex-col gap-3.5 border-r border-line bg-paper px-3 py-4 transition-[width] duration-base ease-standard",
+        "sticky top-0 flex h-dvh flex-col gap-3.5 border-r border-(color:--sidebar-border) bg-(--sidebar-page) px-3 py-4 transition-[width] duration-(--sidebar-duration-base) ease-standard",
         collapsed ? "w-[60px]" : "w-[232px]",
       )}
     >
@@ -90,7 +90,7 @@ export function Sidebar({
       >
         <span
           aria-hidden="true"
-          className="grid size-5 place-items-center rounded-[5px] bg-action text-[12px] text-on-action"
+          className="grid size-5 place-items-center rounded-[5px] bg-(--sidebar-action) text-[12px] text-(color:--sidebar-on-action)"
         >
           F
         </span>
@@ -100,7 +100,7 @@ export function Sidebar({
       <form
         role="search"
         className={cn(
-          "flex h-8 items-center gap-2 rounded-sm bg-canvas px-2 text-muted",
+          "flex h-8 items-center gap-2 rounded-sm bg-(--sidebar-canvas) px-2 text-(color:--sidebar-muted)",
           collapsed && "hidden",
         )}
         onSubmit={(e) => {
@@ -120,9 +120,9 @@ export function Sidebar({
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={c.search}
-          className="min-w-0 flex-1 bg-transparent text-small text-ink placeholder:text-muted focus:outline-none"
+          className="min-w-0 flex-1 bg-transparent text-small text-(color:--sidebar-ink) placeholder:text-(color:--sidebar-muted) focus:outline-none"
         />
-        <kbd className="rounded-xs border border-line-strong bg-surface px-1.5 font-mono text-[11px] text-muted">
+        <kbd className="rounded-xs border border-(color:--sidebar-border-strong) bg-(--sidebar-surface) px-1.5 font-mono text-[11px] text-(color:--sidebar-muted)">
           ⌘K
         </kbd>
       </form>
@@ -137,7 +137,7 @@ export function Sidebar({
             collapsed={collapsed}
           />
         </div>
-        <div className="mx-2 h-px bg-line" />
+        <div className="mx-2 h-px bg-(--sidebar-border)" />
         <div className="grid gap-0.5">
           <NavLink href="/toolkit" icon={<BooksIcon />} label={c.toolkit} collapsed={collapsed} />
           <NavLink
@@ -147,21 +147,21 @@ export function Sidebar({
             collapsed={collapsed}
           />
         </div>
-        <div className="mx-2 h-px bg-line" />
+        <div className="mx-2 h-px bg-(--sidebar-border)" />
       </nav>
 
       {!collapsed && projects.length > 0 ? (
         <div className="grid min-h-0 gap-1 overflow-y-auto">
-          <p className="px-2 text-caption font-medium text-muted">{c.projects}</p>
+          <p className="px-2 text-caption font-medium text-(color:--sidebar-muted)">{c.projects}</p>
           {projects.map((p) => (
             <Link
               key={p.id}
               href={`/projects/${p.id}`}
-              className="flex items-center justify-between gap-2 rounded-sm px-2 py-1.5 text-small hover:bg-soft"
+              className="flex items-center justify-between gap-2 rounded-sm px-2 py-1.5 text-small hover:bg-(--sidebar-subtle)"
             >
               <span className="truncate">{p.name}</span>
               {p.status === "waiting" || p.status === "running" ? (
-                <span className="shrink-0 text-caption text-muted">
+                <span className="shrink-0 text-caption text-(color:--sidebar-muted)">
                   {p.status === "waiting" ? c.waitingShort : c.runningShort}
                 </span>
               ) : null}
@@ -175,18 +175,18 @@ export function Sidebar({
           type="button"
           onClick={onHelp}
           title={collapsed ? c.help : undefined}
-          className="flex h-8 items-center gap-2.5 rounded-sm px-2 text-small text-muted hover:bg-soft hover:text-ink [&_svg]:size-4"
+          className="flex h-8 items-center gap-2.5 rounded-sm px-2 text-small text-(color:--sidebar-muted) hover:bg-(--sidebar-subtle) hover:text-(color:--sidebar-ink) [&_svg]:size-4"
         >
           <QuestionIcon aria-hidden="true" />
           <span className={cn(collapsed && "sr-only")}>{c.help}</span>
         </button>
-        <div className="mx-2 h-px bg-line" />
+        <div className="mx-2 h-px bg-(--sidebar-border)" />
         <AccountMenu email={email} signOut={signOut} collapsed={collapsed} />
         <button
           type="button"
           onClick={() => setCollapsed((v) => !v)}
           aria-label={collapsed ? c.expand : c.collapse}
-          className="flex h-8 items-center gap-2.5 rounded-sm px-2 text-small text-muted hover:bg-soft hover:text-ink [&_svg]:size-4"
+          className="flex h-8 items-center gap-2.5 rounded-sm px-2 text-small text-(color:--sidebar-muted) hover:bg-(--sidebar-subtle) hover:text-(color:--sidebar-ink) [&_svg]:size-4"
         >
           {collapsed ? (
             <CaretDoubleRightIcon aria-hidden="true" />

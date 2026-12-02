@@ -68,3 +68,21 @@ export type ComponentMeta = {
     };
   };
 };
+
+/**
+ * A component the system plans but hasn't built (04: "core for clients"). Agents see it in the
+ * index so they don't invent their own; it gets a full ComponentMeta, tokens and code only when a
+ * client or Fluently needs it.
+ */
+export type PlannedComponent = {
+  name: string;
+  category: ComponentMeta["component"]["category"];
+  type: ComponentMeta["component"]["type"];
+  description: string;
+  /** Where it will live when built. */
+  plannedPath: string;
+  variants: string[];
+  keywords: string[];
+  /** What to use today instead. */
+  meanwhile: string;
+};

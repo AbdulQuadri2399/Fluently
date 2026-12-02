@@ -1,0 +1,20 @@
+{
+  "checkbox": {
+    "action": {
+      "$type": "color",
+      "$value": "{action.bg}"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{border.hairline}"
+    },
+    "on-action": {
+      "$type": "color",
+      "$value": "{text.on-action}"
+    },
+    "surface": {
+      "$type": "color",
+      "$value": "{bg.surface}"
+    }
+  }
+}

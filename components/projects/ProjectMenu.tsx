@@ -18,6 +18,7 @@ import type { ActionResult } from "@/lib/actions/result";
 import type { UpdateProjectInput } from "@/lib/schemas/project";
 import { cn } from "@/lib/utils";
 import { projectsCopy as c } from "./copy";
+import { IconButton } from "@/components/ui/icon-button";
 
 export type ProjectMenuActions = {
   update: (input: UpdateProjectInput) => Promise<ActionResult>;
@@ -65,14 +66,11 @@ export function ProjectMenu({
     <>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button
-            variant="ghost"
-            size="icon"
-            aria-label={c.menu(project.name)}
+          <IconButton
+            label={c.menu(project.name)}
+            icon={<DotsThreeIcon aria-hidden="true" weight="bold" />}
             className={cn("size-8", className)}
-          >
-            <DotsThreeIcon aria-hidden="true" weight="bold" />
-          </Button>
+          />
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
           <DropdownMenuItem onSelect={() => setDialog("rename")}>{c.rename}</DropdownMenuItem>

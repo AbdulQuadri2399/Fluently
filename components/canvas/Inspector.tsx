@@ -11,6 +11,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import type { ActionResult } from "@/lib/actions/result";
+import { PropertyList } from "./PropertyList";
 import { canvasCopy as c, typeNames } from "./copy";
 import type { EmailPreviewData } from "@/lib/email/service";
 import { EmailPartsSection, RemoveEmailSection } from "@/components/email/EmailPartsSection";
@@ -72,7 +73,7 @@ function EditForm({
       {state === "conflict" ? (
         <div
           role="alert"
-          className="grid justify-items-start gap-2 rounded-sm bg-warn-bg p-3 text-small text-warn"
+          className="grid justify-items-start gap-2 rounded-sm bg-(--side-panel-warn-bg) p-3 text-small text-(color:--side-panel-warn)"
         >
           {c.edit.conflict(node.updatedByName || "Someone")}
           <Button type="button" size="sm" variant="secondary" onClick={() => onSeeLatest?.()}>
@@ -81,7 +82,7 @@ function EditForm({
         </div>
       ) : null}
       {state === "failed" ? (
-        <p role="alert" className="text-small text-bad">
+        <p role="alert" className="text-small text-(color:--side-panel-bad)">
           {c.edit.saveFailed}
         </p>
       ) : null}
@@ -236,17 +237,17 @@ export function Inspector({
   return (
     <aside
       aria-label={v.typeLabel}
-      className="absolute top-0 right-0 bottom-0 z-20 flex w-[384px] flex-col gap-5 overflow-y-auto border-l border-line bg-surface p-6 shadow-elev-1"
+      className="absolute top-0 right-0 bottom-0 z-20 flex w-[384px] flex-col gap-5 overflow-y-auto border-l border-(color:--side-panel-border) bg-(--side-panel-surface) p-6 shadow-(--side-panel-shadow-float)"
     >
       <div className="flex items-center justify-between">
-        <span className="rounded-xs bg-canvas px-1.5 py-px text-caption font-medium">
+        <span className="rounded-xs bg-(--side-panel-canvas) px-1.5 py-px text-caption font-medium">
           {v.typeLabel}
         </span>
         <button
           type="button"
           aria-label={c.inspector.close}
           onClick={onClose}
-          className="grid size-8 place-items-center rounded-sm text-muted hover:bg-soft hover:text-ink"
+          className="grid size-8 place-items-center rounded-sm text-(color:--side-panel-muted) hover:bg-(--side-panel-subtle) hover:text-(color:--side-panel-ink)"
         >
           <XIcon aria-hidden="true" className="size-4" />
         </button>
@@ -270,7 +271,7 @@ export function Inspector({
       ) : null}
       {!editing && onSave ? (
         node.type === "email" ? null : node.type === "objective" ? (
-          <p className="flex items-center justify-between gap-3 text-small text-muted">
+          <p className="flex items-center justify-between gap-3 text-small text-(color:--side-panel-muted)">
             {c.edit.objectiveHint}
             {projectId ? (
               <Button asChild size="sm" variant="secondary">
@@ -279,9 +280,9 @@ export function Inspector({
             ) : null}
           </p>
         ) : node.type === "ethics" ? (
-          <p className="text-small text-muted">{c.edit.ethicsHint}</p>
+          <p className="text-small text-(color:--side-panel-muted)">{c.edit.ethicsHint}</p>
         ) : node.type === "override" ? (
-          <p className="text-small text-muted">{c.edit.overrideHint}</p>
+          <p className="text-small text-(color:--side-panel-muted)">{c.edit.overrideHint}</p>
         ) : (
           <div>
             <Button
@@ -300,21 +301,27 @@ export function Inspector({
         )
       ) : null}
       {locked ? (
-        <p role="status" className="rounded-sm bg-soft p-3 text-small text-muted">
+        <p
+          role="status"
+          className="rounded-sm bg-(--side-panel-subtle) p-3 text-small text-(color:--side-panel-muted)"
+        >
           {c.lockedWhileRunning(stageNames[runningStage ?? node.stage] ?? node.stage)}
         </p>
       ) : null}
       {v.markers.length ? (
         <p className="flex flex-wrap gap-1.5">
           {v.markers.map((m) => (
-            <span key={m.kind} className="rounded-full bg-canvas px-2 text-caption font-medium">
+            <span
+              key={m.kind}
+              className="rounded-full bg-(--side-panel-canvas) px-2 text-caption font-medium"
+            >
               {m.label}
             </span>
           ))}
         </p>
       ) : null}
       {data.reasons?.length ? (
-        <ul className="grid gap-2 rounded-md bg-warn-bg/60 p-3 text-small">
+        <ul className="grid gap-2 rounded-md bg-(--side-panel-warn-bg)/60 p-3 text-small">
           {data.reasons.map((r, i) => (
             <li key={i}>
               <span className="font-medium">{r.rule}.</span> {r.reason}
@@ -323,11 +330,11 @@ export function Inspector({
         </ul>
       ) : null}
       {data.groups?.length ? (
-        <ul className="grid gap-1.5 rounded-md bg-soft p-3 text-small">
+        <ul className="grid gap-1.5 rounded-md bg-(--side-panel-subtle) p-3 text-small">
           {data.groups.map((g) => (
             <li key={g.key} className="flex justify-between gap-3">
               <span>{g.title}</span>
-              <span className="font-mono text-[12.5px] text-muted">
+              <span className="font-mono text-[12.5px] text-(color:--side-panel-muted)">
                 {g.status === "done" ? g.count : (c.stepStatus[g.status] ?? g.status)}
               </span>
             </li>
@@ -335,26 +342,30 @@ export function Inspector({
         </ul>
       ) : null}
       {(node.type === "opportunity" || node.type === "theme") && node.confidence ? (
-        <p className="grid justify-items-start gap-1 rounded-sm bg-soft px-3 py-2 text-small">
+        <p className="grid justify-items-start gap-1 rounded-sm bg-(--side-panel-subtle) px-3 py-2 text-small">
           <StrengthTag
             level={node.confidence as Level}
             of={node.type === "theme" ? "strength" : "confidence"}
           />
-          <span className="text-muted">
+          <span className="text-(color:--side-panel-muted)">
             {c.labels.confidenceReason[
               (node.data as { confidenceReason?: string }).confidenceReason ?? ""
             ] ?? ""}
           </span>
         </p>
       ) : null}
-      {node.type === "finding" ? <p className="text-small text-muted">{v.status}</p> : null}
+      {node.type === "finding" ? (
+        <p className="text-small text-(color:--side-panel-muted)">{v.status}</p>
+      ) : null}
       {evidence?.sources.length ? (
         <details open className="grid gap-2">
           <summary className="cursor-pointer text-small font-medium">{c.inspector.sources}</summary>
           <ul className="mt-2 grid gap-1.5 text-small">
             {evidence.sources.map((s) => (
               <li key={s.id} className="flex gap-2">
-                <span className="font-mono text-[11px] text-muted">{s.handle}</span>
+                <span className="font-mono text-[11px] text-(color:--side-panel-muted)">
+                  {s.handle}
+                </span>
                 {s.url ? (
                   <a
                     href={s.url}
@@ -375,27 +386,27 @@ export function Inspector({
       {evidence?.external.length ? (
         <ul className="grid gap-1.5 text-small">
           {evidence.external.map((e) => (
-            <li key={e.name} className="grid gap-0.5 rounded-sm border border-line px-3 py-2">
-              <span className="text-caption font-medium text-info">{c.labels.external}</span>
+            <li
+              key={e.name}
+              className="grid gap-0.5 rounded-sm border border-(color:--side-panel-border) px-3 py-2"
+            >
+              <span className="text-caption font-medium text-(color:--side-panel-accent)">
+                {c.labels.external}
+              </span>
               <span>
                 {e.name}
                 {e.mechanism ? ` · ${e.mechanism}` : ""}
               </span>
               {e.sourceTitle ? (
-                <span className="text-caption text-muted">{e.sourceTitle}</span>
+                <span className="text-caption text-(color:--side-panel-muted)">
+                  {e.sourceTitle}
+                </span>
               ) : null}
             </li>
           ))}
         </ul>
       ) : null}
-      <dl className="grid grid-cols-[110px_1fr] gap-x-4 gap-y-2.5 text-small">
-        {props.map(([k, val]) => (
-          <div key={k} className="contents">
-            <dt className="text-muted">{k}</dt>
-            <dd className="min-w-0 break-words">{val}</dd>
-          </div>
-        ))}
-      </dl>
+      <PropertyList items={props} />
       {node.type === "email" && emailDetail ? <EmailPartsSection detail={emailDetail} /> : null}
       {node.type === "email" && emailDetail && emailRender && loadEmailPreview ? (
         <EmailRenderSection
@@ -422,17 +433,21 @@ export function Inspector({
           {tracePath ? (
             <section aria-label={c.trace.title} className="grid gap-2">
               <h3 className="text-small font-medium">{c.trace.title}</h3>
-              <p className="text-caption text-muted">{c.trace.hint}</p>
+              <p className="text-caption text-(color:--side-panel-muted)">{c.trace.hint}</p>
               <ol className="grid gap-1">
                 {tracePath.map((n, i) => (
                   <li key={n.id} className="grid grid-cols-[1.25rem_1fr] items-baseline gap-1">
-                    <span className="font-mono text-caption text-muted">{i + 1}</span>
+                    <span className="font-mono text-caption text-(color:--side-panel-muted)">
+                      {i + 1}
+                    </span>
                     <button
                       type="button"
                       onClick={() => onSelect(n.id)}
-                      className="min-w-0 truncate rounded-sm px-1 py-0.5 text-left text-small hover:bg-soft"
+                      className="min-w-0 truncate rounded-sm px-1 py-0.5 text-left text-small hover:bg-(--side-panel-subtle)"
                     >
-                      <span className="text-muted">{typeNames[n.type] ?? n.type} · </span>
+                      <span className="text-(color:--side-panel-muted)">
+                        {typeNames[n.type] ?? n.type} ·{" "}
+                      </span>
                       {cardView(n, running).title}
                     </button>
                   </li>
@@ -463,7 +478,7 @@ export function Inspector({
                 <button
                   type="button"
                   onClick={() => onSelect(n.id)}
-                  className="w-full truncate rounded-sm px-2 py-1 text-left text-small hover:bg-soft"
+                  className="w-full truncate rounded-sm px-2 py-1 text-left text-small hover:bg-(--side-panel-subtle)"
                 >
                   {cardView(n, running).title}
                 </button>
@@ -474,7 +489,7 @@ export function Inspector({
       ) : null}
       <details className="grid gap-2">
         <summary className="cursor-pointer text-small font-medium">{c.inspector.history}</summary>
-        <ul className="mt-2 grid gap-1.5 text-small text-muted">
+        <ul className="mt-2 grid gap-1.5 text-small text-(color:--side-panel-muted)">
           {(history ?? []).map((h, i) => (
             <li key={i}>
               {c.inspector.historyNames[h.change] ?? h.change} · {h.at}

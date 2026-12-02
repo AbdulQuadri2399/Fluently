@@ -1,0 +1,20 @@
+{
+  "tooltip": {
+    "duration-fast": {
+      "$type": "duration",
+      "$value": "{duration.fast}"
+    },
+    "ink": {
+      "$type": "color",
+      "$value": "{text.default}"
+    },
+    "page": {
+      "$type": "color",
+      "$value": "{bg.page}"
+    },
+    "shadow-float": {
+      "$type": "shadow",
+      "$value": "{elevation.float}"
+    }
+  }
+}

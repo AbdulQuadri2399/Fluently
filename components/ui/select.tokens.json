@@ -1,0 +1,24 @@
+{
+  "select": {
+    "bad": {
+      "$type": "color",
+      "$value": "{status.bad}"
+    },
+    "field": {
+      "$type": "color",
+      "$value": "{border.field}"
+    },
+    "ink": {
+      "$type": "color",
+      "$value": "{text.default}"
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "{text.muted}"
+    },
+    "surface": {
+      "$type": "color",
+      "$value": "{bg.surface}"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "skeleton": {
+    "subtle": {
+      "$type": "color",
+      "$value": "{bg.subtle}"
+    }
+  }
+}

@@ -134,6 +134,12 @@ export const canvasCopy = {
     questions: "Research questions",
     questionsHint: "Written from your objectives. Each search step uses them.",
     log: "Activity",
+    steps: "Steps",
+    counts: (found: number | null, kept: number | null) =>
+      [found !== null ? `${found} found` : null, kept !== null ? `${kept} kept` : null]
+        .filter(Boolean)
+        .join(" · "),
+    took: (time: string) => `took ${time}`,
     empty: "Nothing yet. Steps appear here as they start.",
     close: "Close",
     events: {
@@ -151,9 +157,11 @@ export const canvasCopy = {
   fit: "Fit to screen",
   zoomIn: "Zoom in",
   zoomOut: "Zoom out",
+  viewLabel: "View",
   listView: "List view",
   canvasView: "Canvas view",
   addCard: (lane: string) => `Add a card to ${lane}`,
+  laneCount: (n: number) => `${n} ${n === 1 ? "card" : "cards"}`,
   sourcesSummary: (n: number, kinds: number) =>
     `${n} ${n === 1 ? "source" : "sources"} across ${kinds} ${kinds === 1 ? "kind" : "kinds"}`,
   sourcesCollecting: (done: number, of: number) => `Collecting sources · ${done} of ${of} kinds`,

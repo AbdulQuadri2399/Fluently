@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen, within, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { activityLine, ActivityPanel } from "@/components/canvas/ActivityPanel";
@@ -107,6 +107,7 @@ describe("See what it's doing (AC11.9, AC11.10)", () => {
     );
     expect(await screen.findByText("Where do people stop?")).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: c.activity.questions })).toBeInTheDocument();
+    const log = screen.getByRole("heading", { name: c.activity.log }).parentElement!;
     for (const line of [
       "Wrote 3 research questions",
       "Academic papers started",
@@ -114,8 +115,15 @@ describe("See what it's doing (AC11.9, AC11.10)", () => {
       "2 citations dropped: not in the search results",
       "Web and market didn't work",
     ])
-      expect(screen.getByText(line)).toBeInTheDocument();
+      expect(within(log).getByText(line)).toBeInTheDocument();
     expect(load).toHaveBeenCalledWith("r1");
+    // DS14: run progress above the log, one row per step: papers running with its count, web failed in words, no circle.
+    const steps = screen.getByRole("list", { name: c.activity.steps });
+    const rows = within(steps).getAllByRole("listitem");
+    expect(rows.map((r) => r.dataset.state)).toEqual(["running", "failed"]);
+    expect(within(rows[0]!).getByText("12 found")).toBeInTheDocument();
+    expect(within(rows[0]!).getByRole("img", { name: "Running" })).toBeInTheDocument();
+    expect(within(rows[1]!).queryByRole("img")).toBeNull();
   });
 
   it("empty before anything starts", async () => {

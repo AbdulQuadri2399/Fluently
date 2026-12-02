@@ -1,0 +1,16 @@
+{
+  "label": {
+    "ink": {
+      "$type": "color",
+      "$value": "{text.default}"
+    },
+    "bad": {
+      "$type": "color",
+      "$value": "{status.bad}"
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "{text.muted}"
+    }
+  }
+}

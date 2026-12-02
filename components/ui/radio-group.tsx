@@ -12,12 +12,12 @@ export function RadioGroupItem({ className, ...props }: ComponentProps<typeof R.
   return (
     <R.Item
       className={cn(
-        "grid size-5 place-items-center rounded-full border border-line bg-surface data-[state=checked]:border-action",
+        "grid size-5 place-items-center rounded-full border border-(color:--radio-group-border) bg-(--radio-group-surface) data-[state=checked]:border-(color:--radio-group-action)",
         className,
       )}
       {...props}
     >
-      <R.Indicator className="size-2.5 rounded-full bg-action" />
+      <R.Indicator className="size-2.5 rounded-full bg-(--radio-group-action)" />
     </R.Item>
   );
 }

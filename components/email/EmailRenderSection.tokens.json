@@ -1,0 +1,20 @@
+{
+  "measured-facts": {
+    "bad": {
+      "$type": "color",
+      "$value": "{status.bad}"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{border.hairline}"
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "{text.muted}"
+    },
+    "warn": {
+      "$type": "color",
+      "$value": "{status.warn}"
+    }
+  }
+}

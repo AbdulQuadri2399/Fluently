@@ -37,10 +37,10 @@ describe("SCR5 list view (NFR3)", () => {
       n("s1", "source", "Academic papers · 12 found", { stale: true }),
     ];
     render(<ListView nodes={nodes} running={false} selectedId={null} onSelect={onSelect} />);
-    expect(screen.getByRole("heading", { name: "Objectives" })).toBeInTheDocument();
-    const evidence = screen.getByRole("region", { name: "Evidence" });
+    expect(screen.getByRole("heading", { name: "1 Objectives" })).toBeInTheDocument();
+    const evidence = screen.getByRole("region", { name: "2 Evidence" });
     const item = within(evidence).getByRole("button", { name: /Academic papers · 12 found/ });
-    expect(item).toHaveTextContent("Source");
+    expect(item).toHaveTextContent("2 · Source");
     expect(item).toHaveTextContent(c.markers.stale);
     expect(screen.getByRole("button", { name: /Raise ID checks by 15%/ })).toHaveTextContent(
       c.markers.lowSpecificity,

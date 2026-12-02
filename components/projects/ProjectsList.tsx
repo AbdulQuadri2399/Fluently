@@ -9,7 +9,8 @@ import { Button } from "@/components/ui/button";
 import type { ActionResult } from "@/lib/actions/result";
 import type { ProjectRow } from "@/lib/projects/service";
 import type { ListProjectsInput } from "@/lib/schemas/project";
-import { cn } from "@/lib/utils";
+import { SearchField } from "@/components/ui/search-field";
+import { SegmentedControl } from "@/components/ui/segmented-control";
 import { useNow } from "@/hooks/useNow";
 import {
   channelNames,
@@ -105,31 +106,23 @@ export function ProjectsList({
           <label htmlFor="projects-search" className="sr-only">
             {c.search}
           </label>
-          <input
+          <SearchField
             id="projects-search"
-            type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={c.search}
-            className="h-9 w-72 rounded-sm border border-line-strong bg-surface px-3 text-small placeholder:text-muted"
+            className="w-72"
           />
         </form>
-        <div role="group" className="flex rounded-sm bg-canvas p-0.5">
-          {(["active", "archived"] as const).map((f) => (
-            <button
-              key={f}
-              type="button"
-              aria-pressed={filter === f}
-              onClick={() => go({ filter: f })}
-              className={cn(
-                "h-8 rounded-[5px] px-3 text-small text-muted",
-                filter === f && "bg-surface font-medium text-ink shadow-[0_0_0_1px_var(--line)]",
-              )}
-            >
-              {f === "active" ? c.filterActive : c.filterArchived}
-            </button>
-          ))}
-        </div>
+        <SegmentedControl
+          label={c.filterLabel}
+          value={filter}
+          onChange={(f) => go({ filter: f })}
+          options={[
+            { value: "active", label: c.filterActive },
+            { value: "archived", label: c.filterArchived },
+          ]}
+        />
       </div>
 
       {rows.length === 0 ? (

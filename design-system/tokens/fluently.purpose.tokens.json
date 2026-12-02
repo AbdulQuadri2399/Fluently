@@ -276,6 +276,14 @@
       "$type": "duration",
       "$value": "150ms",
       "$description": "Hover previews appearing (citation card)"
+    },
+    "slow": {
+      "$type": "duration",
+      "$value": "300ms",
+      "$description": "Large moves (06-motion.md)",
+      "$extensions": {
+        "fluently.css": "--duration-slow"
+      }
     }
   },
   "ease": {
@@ -348,6 +356,10 @@
     }
   },
   "space": {
+    "2": {
+      "$type": "dimension",
+      "$value": "8px"
+    },
     "3": {
       "$type": "dimension",
       "$value": "12px"
@@ -355,10 +367,6 @@
     "4": {
       "$type": "dimension",
       "$value": "16px"
-    },
-    "2": {
-      "$type": "dimension",
-      "$value": "8px"
     },
     "6": {
       "$type": "dimension",
@@ -425,6 +433,97 @@
       "$value": "0 16px 48px rgba(29,27,23,.12)",
       "$extensions": {
         "fluently.css": "--shadow-2"
+      }
+    }
+  },
+  "device": {
+    "$description": "The iPhone mail app around an email preview (D45). Fixed: a real phone looks the same in light and dark, so these never change with the theme.",
+    "body": {
+      "$type": "color",
+      "$value": "#1d1b17",
+      "$description": "Phone body",
+      "$extensions": {
+        "fluently.css": "--device-body"
+      }
+    },
+    "edge": {
+      "$type": "color",
+      "$value": "rgba(255,255,255,0.12)",
+      "$description": "Highlight on the phone's edge",
+      "$extensions": {
+        "fluently.css": "--device-edge"
+      }
+    },
+    "screen": {
+      "$type": "color",
+      "$value": "#ffffff",
+      "$description": "Mail app background",
+      "$extensions": {
+        "fluently.css": "--device-screen"
+      }
+    },
+    "text": {
+      "$type": "color",
+      "$value": "#1c1c1e",
+      "$description": "Mail app text",
+      "$extensions": {
+        "fluently.css": "--device-text"
+      }
+    },
+    "tint": {
+      "$type": "color",
+      "$value": "#0a7aff",
+      "$description": "Mail app buttons (iOS blue)",
+      "$extensions": {
+        "fluently.css": "--device-tint"
+      }
+    },
+    "separator": {
+      "$type": "color",
+      "$value": "#e5e5ea",
+      "$description": "Mail app hairlines",
+      "$extensions": {
+        "fluently.css": "--device-separator"
+      }
+    },
+    "avatar": {
+      "$type": "color",
+      "$value": "#c7c7cc",
+      "$description": "Sender circle",
+      "$extensions": {
+        "fluently.css": "--device-avatar"
+      }
+    },
+    "on-avatar": {
+      "$type": "color",
+      "$value": "#ffffff",
+      "$description": "Initial in the sender circle",
+      "$extensions": {
+        "fluently.css": "--device-on-avatar"
+      }
+    },
+    "secondary": {
+      "$type": "color",
+      "$value": "#8e8e93",
+      "$description": "Mail app secondary text",
+      "$extensions": {
+        "fluently.css": "--device-secondary"
+      }
+    },
+    "bar": {
+      "$type": "color",
+      "$value": "#f9f9f9",
+      "$description": "Mail app toolbars",
+      "$extensions": {
+        "fluently.css": "--device-bar"
+      }
+    },
+    "notch": {
+      "$type": "color",
+      "$value": "#000000",
+      "$description": "Dynamic island and home bar",
+      "$extensions": {
+        "fluently.css": "--device-notch"
       }
     }
   }

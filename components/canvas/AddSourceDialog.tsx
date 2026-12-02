@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import type { ActionResult } from "@/lib/actions/result";
 import { canvasCopy as c } from "./copy";
+import { InlineAlert } from "@/components/ui/inline-alert";
 
 export type AddSourceFns = {
   addLink: (url: string, title: string) => Promise<ActionResult<{ sourceId: string }>>;
@@ -78,11 +79,7 @@ export function AddSourceDialog({
               onChange={(e) => setTitle(e.target.value)}
             />
           </div>
-          {error ? (
-            <p role="alert" className="text-small text-bad">
-              {error}
-            </p>
-          ) : null}
+          {error ? <InlineAlert>{error}</InlineAlert> : null}
           <div className="flex items-center gap-3">
             <Button type="submit" loading={busy} loadingLabel={c.addSource.adding}>
               {c.addSource.addLink}

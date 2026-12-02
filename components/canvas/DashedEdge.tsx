@@ -2,7 +2,12 @@
 
 import { BaseEdge, getBezierPath, type EdgeProps } from "@xyflow/react";
 
-/** Connecting line (03b, note T9): dashed 5/4 in wire, small circle at the receiving end. */
+/**
+ * Connector: the line between two tree cards, with a small circle at the receiving end. Solid for
+ * links people have (DS10); dashed only when the link is AI-suggested, or while a stage is running
+ * along it, when the dashes flow toward the card being built (MI15). Ink and slightly thicker on a
+ * traced path. Uses only its own tokens (DashedEdge.tokens.json); see DashedEdge.meta.ts.
+ */
 export function DashedEdge({
   id,
   sourceX,
@@ -21,27 +26,27 @@ export function DashedEdge({
     sourcePosition,
     targetPosition,
   });
-  const traced = Boolean((data as { traced?: boolean } | undefined)?.traced);
-  // MI15: while a stage works on the card this line feeds, the dashes flow toward it.
-  const running = Boolean((data as { running?: boolean } | undefined)?.running);
+  const d = (data ?? {}) as { traced?: boolean; running?: boolean; suggested?: boolean };
+  const dashed = Boolean(d.running || d.suggested);
   return (
     <>
       <BaseEdge
         id={id}
         path={path}
-        className={running ? "dash-flow" : undefined}
+        className={d.running ? "dash-flow" : undefined}
+        data-style={dashed ? "dashed" : "solid"}
         style={{
-          stroke: traced || running ? "var(--ink)" : "var(--wire)",
-          strokeWidth: traced ? 1.75 : 1.5,
-          strokeDasharray: "5 4",
+          stroke: d.traced || d.running ? "var(--connector-traced)" : "var(--connector-line)",
+          strokeWidth: d.traced ? 1.75 : 1.5,
+          strokeDasharray: dashed ? "5 4" : undefined,
         }}
       />
       <circle
         cx={targetX}
         cy={targetY}
         r={3.5}
-        fill="var(--surface)"
-        stroke="var(--wire)"
+        fill="var(--connector-end-fill)"
+        stroke="var(--connector-line)"
         strokeWidth={1.5}
       />
     </>

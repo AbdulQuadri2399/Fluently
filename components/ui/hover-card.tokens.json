@@ -1,0 +1,36 @@
+{
+  "hover-card": {
+    "border": {
+      "$type": "color",
+      "$value": "{border.hairline}"
+    },
+    "ink": {
+      "$type": "color",
+      "$value": "{text.default}"
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "{text.muted}"
+    },
+    "shadow-float": {
+      "$type": "shadow",
+      "$value": "{elevation.float}"
+    },
+    "surface": {
+      "$type": "color",
+      "$value": "{bg.surface}"
+    },
+    "delay": {
+      "$type": "duration",
+      "$value": "{duration.hover-delay}"
+    },
+    "enter": {
+      "$type": "duration",
+      "$value": "{duration.preview}"
+    },
+    "ease": {
+      "$type": "cubicBezier",
+      "$value": "{ease.out}"
+    }
+  }
+}

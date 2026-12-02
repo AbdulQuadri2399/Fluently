@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { StrengthTag } from "@/components/canvas/StrengthTag";
 import { Badge } from "@/components/ui/badge";
 import type { Citation, Report, ReportGap } from "@/lib/report/model";
-import { cn } from "@/lib/utils";
+import { ReferenceList } from "./ReferenceList";
 import { CitationMarker } from "./CitationMarker";
 import { reportCopy as c } from "./copy";
 
@@ -39,7 +39,10 @@ function Cites({ nums, citations }: { nums: number[]; citations: Citation[] }) {
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <section aria-labelledby={id} className="grid gap-4 border-t border-line pt-8">
+    <section
+      aria-labelledby={id}
+      className="grid gap-4 border-t border-(color:--report-layout-border) pt-8"
+    >
       <h2 id={id} className="text-panel font-semibold tracking-tight">
         {title}
       </h2>
@@ -61,13 +64,19 @@ function GapList({ kind, gaps }: { kind: "discovery" | "generative"; gaps: Repor
   return (
     <div className="grid gap-2">
       <h3 className="text-body font-semibold">
-        {c.gapKind[kind]} <span className="font-normal text-muted">· {c.gapKindHint[kind]}</span>
+        {c.gapKind[kind]}{" "}
+        <span className="font-normal text-(color:--report-layout-muted)">
+          · {c.gapKindHint[kind]}
+        </span>
       </h3>
       <ul className="grid gap-2">
         {gaps.map((g) => (
-          <li key={g.id} className="grid gap-0.5 rounded-sm bg-soft px-3 py-2 text-small">
+          <li
+            key={g.id}
+            className="grid gap-0.5 rounded-sm bg-(--report-layout-subtle) px-3 py-2 text-small"
+          >
             <span className="font-medium">{g.question}</span>
-            <span className="text-muted">
+            <span className="text-(color:--report-layout-muted)">
               {g.method}
               {g.opportunity ? ` · ${c.affects(g.opportunity)}` : ""}
             </span>
@@ -98,14 +107,17 @@ export function CitationCheck({ report, backHref }: { report: Report; backHref: 
     <div className="grid gap-4">
       <div className="flex items-baseline justify-between gap-4">
         <h1 className="text-page font-semibold tracking-tight">{c.citationCheck}</h1>
-        <Link href={backHref} className="text-small text-muted underline-offset-2 hover:underline">
+        <Link
+          href={backHref}
+          className="text-small text-(color:--report-layout-muted) underline-offset-2 hover:underline"
+        >
           {c.backToReport}
         </Link>
       </div>
-      <p className="text-body text-muted">{c.citationCheckHint}</p>
+      <p className="text-body text-(color:--report-layout-muted)">{c.citationCheckHint}</p>
       <table className="w-full border-collapse text-small">
         <thead>
-          <tr className="border-b border-line text-left text-muted">
+          <tr className="border-b border-(color:--report-layout-border) text-left text-(color:--report-layout-muted)">
             <th scope="col" className="py-2 pr-3 font-medium">
               {c.citationCols.n}
             </th>
@@ -125,8 +137,8 @@ export function CitationCheck({ report, backHref }: { report: Report; backHref: 
         </thead>
         <tbody>
           {report.citations.map((r) => (
-            <tr key={r.id} className="border-b border-line align-top">
-              <td className="py-2 pr-3 font-mono text-muted">{r.n}</td>
+            <tr key={r.id} className="border-b border-(color:--report-layout-border) align-top">
+              <td className="py-2 pr-3 font-mono text-(color:--report-layout-muted)">{r.n}</td>
               <td className="py-2 pr-3">
                 {r.url ? (
                   <a
@@ -141,9 +153,13 @@ export function CitationCheck({ report, backHref }: { report: Report; backHref: 
                   r.title
                 )}
               </td>
-              <td className="py-2 pr-3 text-muted">{c.sourceKinds[r.type] ?? r.type}</td>
-              <td className="py-2 pr-3 text-muted">{details(r)}</td>
-              <td className="py-2 whitespace-nowrap text-muted">{date(r.retrievedAt)}</td>
+              <td className="py-2 pr-3 text-(color:--report-layout-muted)">
+                {c.sourceKinds[r.type] ?? r.type}
+              </td>
+              <td className="py-2 pr-3 text-(color:--report-layout-muted)">{details(r)}</td>
+              <td className="py-2 whitespace-nowrap text-(color:--report-layout-muted)">
+                {date(r.retrievedAt)}
+              </td>
             </tr>
           ))}
         </tbody>
@@ -173,21 +189,21 @@ export function ReportView({
           <div className="flex items-center gap-2">
             <Link
               href={citationsHref}
-              className="text-small text-muted underline-offset-2 hover:underline"
+              className="text-small text-(color:--report-layout-muted) underline-offset-2 hover:underline"
             >
               {c.citationCheck}
             </Link>
             {actions}
           </div>
         </div>
-        <p className="text-small text-muted">
+        <p className="text-small text-(color:--report-layout-muted)">
           {report.project.name}
           {report.toolkitVersion ? ` · ${c.toolkit(report.toolkitVersion)}` : ""}
         </p>
         {report.hasStale ? (
           <p
             role="status"
-            className="flex items-center justify-between gap-3 rounded-sm bg-warn-bg px-3 py-2 text-small text-warn"
+            className="flex items-center justify-between gap-3 rounded-sm bg-(--report-layout-warn-bg) px-3 py-2 text-small text-(color:--report-layout-warn)"
           >
             {c.hasStale}
             <Link href={canvasHref} className="font-medium underline underline-offset-2">
@@ -216,7 +232,7 @@ export function ReportView({
         <dl className="grid gap-3">
           {report.objectives.map((o) => (
             <div key={o.id} className="grid gap-0.5">
-              <dt className="text-small text-muted">
+              <dt className="text-small text-(color:--report-layout-muted)">
                 {o.label}
                 {o.lowSpecificity ? (
                   <Badge kind="status" tone="warn" className="ml-2">
@@ -233,9 +249,12 @@ export function ReportView({
       <Section id="r-sources" title={c.sections.sources}>
         <ul className="grid gap-1 text-body">
           {report.sourceGroups.map((g) => (
-            <li key={g.type} className="flex justify-between border-b border-line py-1.5">
+            <li
+              key={g.type}
+              className="flex justify-between border-b border-(color:--report-layout-border) py-1.5"
+            >
               <span>{c.sourceKinds[g.type] ?? g.type}</span>
-              <span className="font-mono text-muted">{g.count}</span>
+              <span className="font-mono text-(color:--report-layout-muted)">{g.count}</span>
             </li>
           ))}
         </ul>
@@ -252,14 +271,16 @@ export function ReportView({
                 ) : null}
                 <Stale show={t.stale} />
               </h3>
-              {t.summary ? <p className="text-body text-muted">{t.summary}</p> : null}
+              {t.summary ? (
+                <p className="text-body text-(color:--report-layout-muted)">{t.summary}</p>
+              ) : null}
               <ul className="grid list-disc gap-1 pl-5 text-body">
                 {t.findings.map((f) => (
                   <li key={f.id}>
                     {f.text}
                     <Cites nums={f.citations} citations={report.citations} />
                     {f.qualitative && f.qualitative === f.citations.length ? (
-                      <span className="ml-1 text-caption text-muted">
+                      <span className="ml-1 text-caption text-(color:--report-layout-muted)">
                         {c.qualitative(f.qualitative)}
                       </span>
                     ) : null}
@@ -287,18 +308,20 @@ export function ReportView({
                 <Cites nums={o.citations} citations={report.citations} />
               </p>
               {o.reason ? (
-                <p className="text-small text-muted">{c.confidenceReason[o.reason] ?? ""}</p>
+                <p className="text-small text-(color:--report-layout-muted)">
+                  {c.confidenceReason[o.reason] ?? ""}
+                </p>
               ) : null}
               <dl className="grid gap-1 text-small">
                 {o.themes.length ? (
                   <div className="flex gap-2">
-                    <dt className="text-muted">{c.builtFrom}</dt>
+                    <dt className="text-(color:--report-layout-muted)">{c.builtFrom}</dt>
                     <dd>{o.themes.join(", ")}</dd>
                   </div>
                 ) : null}
                 {o.principles.length ? (
                   <div className="flex gap-2">
-                    <dt className="text-muted">{c.principles}</dt>
+                    <dt className="text-(color:--report-layout-muted)">{c.principles}</dt>
                     <dd className="font-mono">{o.principles.join(", ")}</dd>
                   </div>
                 ) : null}
@@ -324,7 +347,7 @@ export function ReportView({
 
       <Section id="r-ethics" title={c.sections.ethics}>
         {!report.ethics || report.ethics.status === "failed" ? (
-          <p className="text-body text-muted">{c.ethicsNotRun}</p>
+          <p className="text-body text-(color:--report-layout-muted)">{c.ethicsNotRun}</p>
         ) : report.ethics.status === "ok" ? (
           <p className="text-body">{c.ethicsPassed}</p>
         ) : (
@@ -338,7 +361,7 @@ export function ReportView({
               ))}
             </ul>
             {report.ethics.overrides.map((o) => (
-              <p key={o.at} className="text-small text-muted">
+              <p key={o.at} className="text-small text-(color:--report-layout-muted)">
                 {c.override(o.by, date(o.at), o.reason)}
               </p>
             ))}
@@ -347,38 +370,16 @@ export function ReportView({
       </Section>
 
       <Section id="r-references" title={c.sections.references}>
-        <ol className="grid gap-2 text-small">
-          {report.citations.map((r) => (
-            <li
-              key={r.id}
-              id={`ref-${r.n}`}
-              className={cn(
-                "grid scroll-mt-20 grid-cols-[2rem_1fr] rounded-xs target:animate-[citation-glow_1.5s_cubic-bezier(0.23,1,0.32,1)]",
-              )}
-            >
-              <span className="font-mono text-muted">[{r.n}]</span>
-              <span>
-                {r.url ? (
-                  <a
-                    href={r.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="underline-offset-2 hover:underline"
-                  >
-                    {r.title}
-                  </a>
-                ) : (
-                  r.title
-                )}
-                <span className="text-muted">
-                  {" "}
-                  · {c.sourceKinds[r.type] ?? r.type}
-                  {details(r) ? ` · ${details(r)}` : ""}
-                </span>
-              </span>
-            </li>
-          ))}
-        </ol>
+        <ReferenceList
+          items={report.citations.map((r) => ({
+            id: r.id,
+            n: r.n,
+            title: r.title,
+            url: r.url,
+            kind: c.sourceKinds[r.type] ?? r.type,
+            detail: details(r) || undefined,
+          }))}
+        />
       </Section>
     </article>
   );
@@ -388,7 +389,7 @@ export function ReportView({
 export function ReportNotYet({ canvasHref }: { canvasHref: string }) {
   return (
     <div className="grid justify-items-start gap-3">
-      <p className="text-body text-muted">{c.notYet}</p>
+      <p className="text-body text-(color:--report-layout-muted)">{c.notYet}</p>
       <Link href={canvasHref} className="text-small font-medium underline underline-offset-2">
         {c.goToCanvas}
       </Link>

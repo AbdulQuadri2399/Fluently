@@ -1,3 +1,4 @@
+import { PageHeader } from "@/components/ui/page-header";
 import { redirect } from "next/navigation";
 import { NewProjectDialog } from "@/components/projects/NewProjectDialog";
 import { ProjectsList } from "@/components/projects/ProjectsList";
@@ -37,10 +38,10 @@ export default async function ProjectsPage({ searchParams }: PageProps<"/project
 
   return (
     <main className="mx-auto grid w-full max-w-[1040px] gap-6 px-14 py-11">
-      <div className="flex items-center justify-between">
-        <h1 className="text-page font-semibold tracking-[-0.03em]">{c.title}</h1>
-        {firstUse ? null : <NewProjectDialog action={createProject} />}
-      </div>
+      <PageHeader
+        title={c.title}
+        actions={firstUse ? undefined : <NewProjectDialog action={createProject} />}
+      />
       {ctx.hasToolkit ? null : <ToolkitBanner isAdmin={ctx.isAdmin} />}
       {!res.ok ? (
         <PageLoadError />

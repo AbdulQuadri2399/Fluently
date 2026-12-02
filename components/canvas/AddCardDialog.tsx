@@ -127,7 +127,7 @@ export function AddCardDialog({
                   return (
                     <li
                       key={n.id}
-                      className="flex items-start gap-2 rounded-sm px-1 py-1 hover:bg-soft"
+                      className="flex items-start gap-2 rounded-sm px-1 py-1 hover:bg-(--add-card-dialog-subtle)"
                     >
                       <Checkbox
                         id={id}
@@ -149,11 +149,13 @@ export function AddCardDialog({
                 })}
               </ul>
             ) : (
-              <p className="text-small text-muted">{c.editing.noneToLink(requiredName)}</p>
+              <p className="text-small text-(color:--add-card-dialog-muted)">
+                {c.editing.noneToLink(requiredName)}
+              </p>
             )}
           </fieldset>
           {error ? (
-            <p role="alert" className="text-small text-bad">
+            <p role="alert" className="text-small text-(color:--add-card-dialog-bad)">
               {error}
             </p>
           ) : null}
@@ -197,12 +199,12 @@ export function MergeDialog({
         <DialogTitle className="text-panel font-semibold tracking-tight">
           {c.editing.mergeTitle}
         </DialogTitle>
-        <DialogDescription className="text-body text-muted">
+        <DialogDescription className="text-body text-(color:--add-card-dialog-muted)">
           {c.editing.mergeHint}
         </DialogDescription>
         <ul className="grid gap-1 text-small">
           {nodes.map((n) => (
-            <li key={n.id} className="truncate rounded-sm bg-soft px-2 py-1">
+            <li key={n.id} className="truncate rounded-sm bg-(--add-card-dialog-subtle) px-2 py-1">
               {cardView(n, false).title}
             </li>
           ))}
@@ -231,7 +233,7 @@ export function MergeDialog({
               onChange={(e) => setTitle(e.target.value)}
             />
             {error ? (
-              <p role="alert" className="text-caption text-bad">
+              <p role="alert" className="text-caption text-(color:--add-card-dialog-bad)">
                 {error}
               </p>
             ) : null}

@@ -5,6 +5,7 @@ import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/
 import type { RunActivity } from "@/lib/canvas/service";
 import { createClient } from "@/lib/supabase/client";
 import { canvasCopy as c } from "./copy";
+import { RunProgress } from "./RunProgress";
 
 const time = (iso: string) =>
   new Date(iso).toLocaleTimeString("en-GB", {
@@ -122,6 +123,12 @@ export function ActivityPanel({
               ))}
             </ol>
           ) : null}
+        </section>
+        <section aria-labelledby="activity-steps" className="grid gap-1">
+          <h3 id="activity-steps" className="text-small font-semibold">
+            {c.activity.steps}
+          </h3>
+          <RunProgress events={data?.events ?? []} live={active} />
         </section>
         <section aria-labelledby="activity-log" className="grid gap-2">
           <h3 id="activity-log" className="text-small font-semibold">

@@ -10,6 +10,7 @@ import type { ActionResult } from "@/lib/actions/result";
 import { checkFile, extensionOf } from "@/lib/uploads/rules";
 import { cn } from "@/lib/utils";
 import { emailCopy as c } from "./copy";
+import { InlineAlert } from "@/components/ui/inline-alert";
 
 export type AddEmailFns = {
   addPaste: (subject: string, html: string) => Promise<ActionResult<{ id: string }>>;
@@ -156,11 +157,7 @@ export function AddEmailDialog({
               <p className="text-caption text-muted">{c.fileHelp}</p>
             </div>
           )}
-          {error ? (
-            <p role="alert" className="text-small text-bad">
-              {error}
-            </p>
-          ) : null}
+          {error ? <InlineAlert>{error}</InlineAlert> : null}
           <div className="flex justify-end gap-2">
             <Button
               type="button"

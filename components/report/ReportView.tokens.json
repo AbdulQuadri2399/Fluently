@@ -1,0 +1,24 @@
+{
+  "report-layout": {
+    "border": {
+      "$type": "color",
+      "$value": "{border.hairline}"
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "{text.muted}"
+    },
+    "subtle": {
+      "$type": "color",
+      "$value": "{bg.subtle}"
+    },
+    "warn": {
+      "$type": "color",
+      "$value": "{status.warn}"
+    },
+    "warn-bg": {
+      "$type": "color",
+      "$value": "{status.warn-bg}"
+    }
+  }
+}

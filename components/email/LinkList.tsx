@@ -7,10 +7,10 @@ import { emailCopy as c } from "./copy";
 const Tag = ({ children, tone }: { children: React.ReactNode; tone?: "ok" | "info" | "warn" }) => (
   <span
     className={cn(
-      "rounded-full bg-canvas px-1.5 text-caption whitespace-nowrap text-muted",
-      tone === "ok" && "bg-ok-bg text-ok",
-      tone === "info" && "bg-info-bg text-info",
-      tone === "warn" && "bg-warn-bg text-warn",
+      "rounded-full bg-(--link-list-canvas) px-1.5 text-caption whitespace-nowrap text-(color:--link-list-muted)",
+      tone === "ok" && "bg-(--link-list-ok-bg) text-(color:--link-list-ok)",
+      tone === "info" && "bg-(--link-list-accent-bg) text-(color:--link-list-accent)",
+      tone === "warn" && "bg-(--link-list-warn-bg) text-(color:--link-list-warn)",
     )}
   >
     {children}
@@ -36,7 +36,8 @@ export function LinkList({
     ...parts.ctas.map((l) => ({ ...l, kind: l.kind ?? "button", primary: l.primary })),
     ...(parts.links ?? []).map((l) => ({ ...l, kind: "link" as const, primary: false })),
   ];
-  if (!rows.length) return <span className="text-muted">{c.parts.noButtons}</span>;
+  if (!rows.length)
+    return <span className="text-(color:--link-list-muted)">{c.parts.noButtons}</span>;
   return (
     <ul className="grid gap-1.5">
       {rows.map((l) => {

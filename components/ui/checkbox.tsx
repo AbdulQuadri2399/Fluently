@@ -9,7 +9,7 @@ export function Checkbox({ className, ...props }: ComponentProps<typeof C.Root>)
   return (
     <C.Root
       className={cn(
-        "grid size-5 place-items-center rounded-sm border border-line bg-surface data-[state=checked]:border-action data-[state=checked]:bg-action data-[state=checked]:text-on-action",
+        "grid size-5 place-items-center rounded-sm border border-(color:--checkbox-border) bg-(--checkbox-surface) data-[state=checked]:border-(color:--checkbox-action) data-[state=checked]:bg-(--checkbox-action) data-[state=checked]:text-(color:--checkbox-on-action)",
         className,
       )}
       {...props}

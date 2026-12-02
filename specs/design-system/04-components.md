@@ -7,7 +7,7 @@
 
 Date: 2026-11-30 · Status: draft for review · Tokens: 03-tokens.md · Decisions: decisions.md
 
-Counts: **67 components**: 48 built, 5 Fluently soon, 14 core for clients. ("Built" includes pieces that exist only as one-off code and need turning into a proper component.)
+Counts: **67 components**: 48 built, 5 Fluently soon, 14 core for clients. **Update 2026-12-02 (DS24): all 53 that Fluently uses are built and agent-ready; the 14 core for clients are described in `lib/design-system/planned.ts` and built when needed.** ("Built" includes pieces that exist only as one-off code and need turning into a proper component.)
 
 ## Ground rules for every component (core)
 - Built only from purpose-named tokens (03 section 2 onwards), so themes change the look without touching the component.

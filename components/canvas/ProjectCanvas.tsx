@@ -1,6 +1,7 @@
 "use client";
 
 import { ListIcon, TreeStructureIcon } from "@phosphor-icons/react/dist/ssr";
+import { SegmentedControl } from "@/components/ui/segmented-control";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
@@ -226,26 +227,21 @@ export function ProjectCanvas({
   return (
     <div className="relative h-full min-h-[560px]">
       <div
-        className={`absolute top-[52px] z-20 flex rounded-md border border-line bg-surface p-0.5 shadow-elev-1 ${selected ? "right-[400px]" : "right-4"}`}
+        className={`absolute top-[52px] z-20 rounded-md shadow-elev-1 ${selected ? "right-[400px]" : "right-4"}`}
       >
-        <button
-          type="button"
-          aria-pressed={view === "canvas"}
-          onClick={() => setParam("view", null)}
-          className="flex h-8 items-center gap-1.5 rounded-sm px-2.5 text-small text-muted aria-pressed:bg-canvas aria-pressed:text-ink [&_svg]:size-4"
-        >
-          <TreeStructureIcon aria-hidden="true" />
-          {c.canvasView}
-        </button>
-        <button
-          type="button"
-          aria-pressed={view === "list"}
-          onClick={() => setParam("view", "list")}
-          className="flex h-8 items-center gap-1.5 rounded-sm px-2.5 text-small text-muted aria-pressed:bg-canvas aria-pressed:text-ink [&_svg]:size-4"
-        >
-          <ListIcon aria-hidden="true" />
-          {c.listView}
-        </button>
+        <SegmentedControl
+          label={c.viewLabel}
+          value={view === "list" ? "list" : "canvas"}
+          onChange={(v) => setParam("view", v === "list" ? "list" : null)}
+          options={[
+            {
+              value: "canvas",
+              label: c.canvasView,
+              icon: <TreeStructureIcon aria-hidden="true" />,
+            },
+            { value: "list", label: c.listView, icon: <ListIcon aria-hidden="true" /> },
+          ]}
+        />
       </div>
       {view === "list" ? (
         <div className="h-full overflow-y-auto pt-12 pb-32">

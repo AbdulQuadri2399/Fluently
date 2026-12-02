@@ -14,17 +14,23 @@ const badgeVariants = cva(
     variants: {
       kind: {
         status: "rounded-full py-px pr-2 pl-1.5",
-        type: "rounded-xs bg-canvas px-1.5 py-px text-ink",
+        type: "rounded-xs bg-(--badge-canvas) px-1.5 py-px text-(color:--badge-ink)",
       },
       tone: {
         neutral: "",
-        ok: "bg-ok-bg text-ok",
-        warn: "bg-warn-bg text-warn",
-        bad: "bg-bad-bg text-bad",
-        info: "bg-info-bg text-info",
+        ok: "bg-(--badge-ok-bg) text-(color:--badge-ok)",
+        warn: "bg-(--badge-warn-bg) text-(color:--badge-warn)",
+        bad: "bg-(--badge-bad-bg) text-(color:--badge-bad)",
+        info: "bg-(--badge-accent-bg) text-(color:--badge-accent)",
       },
     },
-    compoundVariants: [{ kind: "status", tone: "neutral", className: "bg-canvas text-ink" }],
+    compoundVariants: [
+      {
+        kind: "status",
+        tone: "neutral",
+        className: "bg-(--badge-canvas) text-(color:--badge-ink)",
+      },
+    ],
     defaultVariants: { kind: "type", tone: "neutral" },
   },
 );

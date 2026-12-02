@@ -1,0 +1,16 @@
+{
+  "text-link": {
+    "border-strong": {
+      "$type": "color",
+      "$value": "{border.strong}"
+    },
+    "ink": {
+      "$type": "color",
+      "$value": "{text.default}"
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "{text.muted}"
+    }
+  }
+}

@@ -1,0 +1,89 @@
+import type { ComponentMeta } from "@/lib/design-system/schema";
+import { describeTokens } from "@/lib/design-system/describeTokens";
+import tokens from "./Lane.tokens.json";
+
+/** Lane's description for AI agents (specs/design-system/04 and 05). Generated from scripts/ds-metas.py. */
+export const laneMeta = {
+  component: {
+    name: "Lane",
+    category: "molecules",
+    type: "display",
+    description:
+      'One stage of the tree. LaneHeader is pinned above the canvas and numbered so the stage reads without colour (DS12): "3 Themes · 4", then an add (+) button. LaneBody is the pale column the cards sit in.',
+    path: "components/canvas/Lane.tsx",
+    status: "built",
+  },
+  props: {
+    number: {
+      type: "number",
+      description: "The stage number, 1 to 7.",
+      required: true,
+    },
+    name: {
+      type: "string",
+      description: "The lane name, from 03.",
+      required: true,
+    },
+    count: {
+      type: "number",
+      description: "Cards in the lane; hidden when 0.",
+      required: true,
+    },
+    countLabel: {
+      type: "string",
+      description: 'Spoken count, e.g. "4 cards".',
+      required: true,
+    },
+    addLabel: {
+      type: "string",
+      description: 'Spoken name of +, e.g. "Add a card to Themes".',
+      required: true,
+    },
+  },
+  variants: {
+    axes: {
+      state: ["empty", "filled"],
+    },
+    purpose: {
+      "state.empty": "No cards yet: number and name only.",
+      "state.filled": "With the card count after a dot.",
+    },
+  },
+  relationships: {
+    mustBeParentOf: ["Tree card (in LaneBody)"],
+    commonPartners: ["Tree card", "Add card dialog", "Canvas controls"],
+    role: "none; the + is a button",
+    keyboardSupport: "Tab reaches the + button; Enter opens Add card.",
+    screenReader: "Reads the number, name and count in words; + by its label.",
+  },
+  tokens: describeTokens(tokens),
+  aiHints: {
+    priority: "medium",
+    keywords: ["lane", "column", "stage", "swimlane", "header"],
+    selectionCriteria: {
+      "state.empty": "Stages not reached.",
+      "state.filled": "Stages with cards.",
+    },
+    usage: {
+      useCases: ["The seven stages of the tree"],
+      commonPatterns: [
+        {
+          name: "Canvas",
+          composition: "Lane strip: LaneHeader × 7; canvas: LaneBody × 7 with Tree cards",
+        },
+      ],
+      antiPatterns: [
+        {
+          scenario: "Showing the stage by colour",
+          reason: "Colour alone isn't read by everyone (DS12).",
+          alternative: 'Number the lane; spell "3 · Theme" outside the canvas.',
+        },
+        {
+          scenario: "Repeating the lane number on every card",
+          reason: "Noise; the lane already says it.",
+          alternative: "Number only the header.",
+        },
+      ],
+    },
+  },
+} satisfies ComponentMeta;

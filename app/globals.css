@@ -235,16 +235,379 @@
 /* Citation marker (components/report/CitationMarker.tokens.json) */
 :root {
   --citation-marker-fg: var(--info);
-  --citation-marker-card-bg: var(--surface);
-  --citation-marker-card-fg: var(--ink);
-  --citation-marker-card-muted: var(--muted);
-  --citation-marker-card-border: var(--line);
-  --citation-marker-card-shadow: var(--shadow-1);
-  --citation-marker-card-radius: 10px;
   --citation-marker-glow: var(--info-bg);
-  --citation-marker-hover-delay: 300ms;
-  --citation-marker-enter: 150ms;
-  --citation-marker-ease: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Menu (components/ui/dropdown-menu.tokens.json) */
+:root {
+  --menu-border: var(--line);
+  --menu-duration-fast: var(--duration-fast);
+  --menu-muted: var(--muted);
+  --menu-shadow-float: var(--shadow-1);
+  --menu-subtle: var(--soft);
+  --menu-surface: var(--surface);
+}
+
+/* Label (components/ui/label.tokens.json) */
+:root {
+  --label-ink: var(--ink);
+  --label-bad: var(--bad);
+  --label-muted: var(--muted);
+}
+
+/* Checkbox (components/ui/checkbox.tokens.json) */
+:root {
+  --checkbox-action: var(--action);
+  --checkbox-border: var(--line);
+  --checkbox-on-action: var(--on-action);
+  --checkbox-surface: var(--surface);
+}
+
+/* RadioGroup (components/ui/radio-group.tokens.json) */
+:root {
+  --radio-group-action: var(--action);
+  --radio-group-border: var(--line);
+  --radio-group-surface: var(--surface);
+}
+
+/* Badge (components/ui/badge.tokens.json) */
+:root {
+  --badge-accent: var(--info);
+  --badge-accent-bg: var(--info-bg);
+  --badge-bad: var(--bad);
+  --badge-bad-bg: var(--bad-bg);
+  --badge-canvas: var(--canvas);
+  --badge-ink: var(--ink);
+  --badge-ok: var(--ok);
+  --badge-ok-bg: var(--ok-bg);
+  --badge-warn: var(--warn);
+  --badge-warn-bg: var(--warn-bg);
+}
+
+/* Skeleton (components/ui/skeleton.tokens.json) */
+:root {
+  --skeleton-subtle: var(--soft);
+}
+
+/* Tooltip (components/ui/tooltip.tokens.json) */
+:root {
+  --tooltip-duration-fast: var(--duration-fast);
+  --tooltip-ink: var(--ink);
+  --tooltip-page: var(--paper);
+  --tooltip-shadow-float: var(--shadow-1);
+}
+
+/* Tabs (components/ui/tabs.tokens.json) */
+:root {
+  --tabs-border: var(--line);
+  --tabs-duration-fast: var(--duration-fast);
+  --tabs-ink: var(--ink);
+  --tabs-muted: var(--muted);
+}
+
+/* Sheet (components/ui/sheet.tokens.json) */
+:root {
+  --sheet-border: var(--line);
+  --sheet-duration-base: var(--duration-base);
+  --sheet-ink: var(--ink);
+  --sheet-muted: var(--muted);
+  --sheet-surface: var(--surface);
+}
+
+/* CoachedField (components/intake/CoachedField.tokens.json) */
+:root {
+  --coached-field-border-strong: var(--line-strong);
+  --coached-field-ink: var(--ink);
+  --coached-field-muted: var(--muted);
+  --coached-field-subtle: var(--soft);
+}
+
+/* FileDropZone (components/intake/UploadList.tokens.json) */
+:root {
+  --file-drop-zone-border: var(--line);
+  --file-drop-zone-canvas: var(--canvas);
+  --file-drop-zone-ink: var(--ink);
+  --file-drop-zone-muted: var(--muted);
+  --file-drop-zone-subtle: var(--soft);
+  --file-drop-zone-surface: var(--surface);
+}
+
+/* LinkList (components/email/LinkList.tokens.json) */
+:root {
+  --link-list-accent: var(--info);
+  --link-list-accent-bg: var(--info-bg);
+  --link-list-canvas: var(--canvas);
+  --link-list-muted: var(--muted);
+  --link-list-ok: var(--ok);
+  --link-list-ok-bg: var(--ok-bg);
+  --link-list-warn: var(--warn);
+  --link-list-warn-bg: var(--warn-bg);
+}
+
+/* DecisionBar (components/canvas/CheckpointBar.tokens.json) */
+:root {
+  --decision-bar-bad: var(--bad);
+  --decision-bar-border: var(--line);
+  --decision-bar-border-strong: var(--line-strong);
+  --decision-bar-duration-base: var(--duration-base);
+  --decision-bar-ink: var(--ink);
+  --decision-bar-muted: var(--muted);
+  --decision-bar-ok: var(--ok);
+  --decision-bar-shadow-float: var(--shadow-1);
+  --decision-bar-subtle: var(--soft);
+  --decision-bar-surface: var(--surface);
+  --decision-bar-warn: var(--warn);
+  --decision-bar-warn-bg: var(--warn-bg);
+}
+
+/* Sidebar (components/shell/Sidebar.tokens.json) */
+:root {
+  --sidebar-action: var(--action);
+  --sidebar-border: var(--line);
+  --sidebar-border-strong: var(--line-strong);
+  --sidebar-canvas: var(--canvas);
+  --sidebar-duration-base: var(--duration-base);
+  --sidebar-ink: var(--ink);
+  --sidebar-muted: var(--muted);
+  --sidebar-on-action: var(--on-action);
+  --sidebar-page: var(--paper);
+  --sidebar-subtle: var(--soft);
+  --sidebar-surface: var(--surface);
+}
+
+/* ProjectHeader (components/canvas/ProjectShell.tokens.json) */
+:root {
+  --project-header-bad: var(--bad);
+  --project-header-border: var(--line);
+  --project-header-ink: var(--ink);
+  --project-header-muted: var(--muted);
+  --project-header-page: var(--paper);
+  --project-header-warn: var(--warn);
+  --project-header-warn-bg: var(--warn-bg);
+}
+
+/* SidePanel (components/canvas/Inspector.tokens.json) */
+:root {
+  --side-panel-accent: var(--info);
+  --side-panel-bad: var(--bad);
+  --side-panel-border: var(--line);
+  --side-panel-canvas: var(--canvas);
+  --side-panel-ink: var(--ink);
+  --side-panel-muted: var(--muted);
+  --side-panel-shadow-float: var(--shadow-1);
+  --side-panel-subtle: var(--soft);
+  --side-panel-surface: var(--surface);
+  --side-panel-warn: var(--warn);
+  --side-panel-warn-bg: var(--warn-bg);
+}
+
+/* AttachmentStrip (components/canvas/AttachmentStrip.tokens.json) */
+:root {
+  --attachment-strip-border: var(--line);
+  --attachment-strip-border-strong: var(--line-strong);
+  --attachment-strip-ink: var(--ink);
+  --attachment-strip-muted: var(--muted);
+  --attachment-strip-subtle: var(--soft);
+  --attachment-strip-surface: var(--surface);
+}
+
+/* Connector (components/canvas/DashedEdge.tokens.json) */
+:root {
+  --connector-line: var(--wire);
+  --connector-traced: var(--ink);
+  --connector-end-fill: var(--surface);
+}
+
+/* ListView (components/canvas/ListView.tokens.json) */
+:root {
+  --list-view-border: var(--line);
+  --list-view-muted: var(--muted);
+  --list-view-ink: var(--ink);
+  --list-view-subtle: var(--soft);
+}
+
+/* AddCardDialog (components/canvas/AddCardDialog.tokens.json) */
+:root {
+  --add-card-dialog-bad: var(--bad);
+  --add-card-dialog-muted: var(--muted);
+  --add-card-dialog-subtle: var(--soft);
+}
+
+/* ReportLayout (components/report/ReportView.tokens.json) */
+:root {
+  --report-layout-border: var(--line);
+  --report-layout-muted: var(--muted);
+  --report-layout-subtle: var(--soft);
+  --report-layout-warn: var(--warn);
+  --report-layout-warn-bg: var(--warn-bg);
+}
+
+/* EmailPreview (components/email/EmailPreview.tokens.json) */
+:root {
+  --email-preview-bad: var(--bad);
+  --email-preview-border: var(--line);
+  --email-preview-ink: var(--ink);
+  --email-preview-muted: var(--muted);
+}
+
+/* MeasuredFacts (components/email/EmailRenderSection.tokens.json) */
+:root {
+  --measured-facts-bad: var(--bad);
+  --measured-facts-border: var(--line);
+  --measured-facts-muted: var(--muted);
+  --measured-facts-warn: var(--warn);
+}
+
+/* EmptyState (components/ui/empty-state.tokens.json) */
+:root {
+  --empty-state-bad: var(--bad);
+  --empty-state-muted: var(--muted);
+}
+
+/* Banner (components/ui/banner.tokens.json) */
+:root {
+  --banner-accent: var(--info);
+  --banner-accent-bg: var(--info-bg);
+  --banner-border: var(--line);
+  --banner-warn: var(--warn);
+  --banner-warn-bg: var(--warn-bg);
+}
+
+/* InlineAlert (components/ui/inline-alert.tokens.json) */
+:root {
+  --inline-alert-accent: var(--info);
+  --inline-alert-accent-bg: var(--info-bg);
+  --inline-alert-bad: var(--bad);
+  --inline-alert-bad-bg: var(--bad-bg);
+  --inline-alert-warn: var(--warn);
+  --inline-alert-warn-bg: var(--warn-bg);
+}
+
+/* PageHeader (components/ui/page-header.tokens.json) */
+:root {
+  --page-header-ink: var(--ink);
+  --page-header-muted: var(--muted);
+}
+
+/* TextLink (components/ui/text-link.tokens.json) */
+:root {
+  --text-link-border-strong: var(--line-strong);
+  --text-link-ink: var(--ink);
+  --text-link-muted: var(--muted);
+}
+
+/* Select (components/ui/select.tokens.json) */
+:root {
+  --select-bad: var(--bad);
+  --select-field: var(--field);
+  --select-ink: var(--ink);
+  --select-muted: var(--muted);
+  --select-surface: var(--surface);
+}
+
+/* SegmentedControl (components/ui/segmented-control.tokens.json) */
+:root {
+  --segmented-control-canvas: var(--canvas);
+  --segmented-control-ink: var(--ink);
+  --segmented-control-muted: var(--muted);
+  --segmented-control-shadow-float: var(--shadow-1);
+  --segmented-control-surface: var(--surface);
+}
+
+/* SearchField (components/ui/search-field.tokens.json) */
+:root {
+  --search-field-border: var(--line);
+  --search-field-field: var(--field);
+  --search-field-ink: var(--ink);
+  --search-field-muted: var(--muted);
+  --search-field-surface: var(--surface);
+}
+
+/* Avatar (components/ui/avatar.tokens.json) */
+:root {
+  --avatar-border: var(--line);
+  --avatar-canvas: var(--canvas);
+  --avatar-ink: var(--ink);
+}
+
+/* HoverCard (components/ui/hover-card.tokens.json) */
+:root {
+  --hover-card-border: var(--line);
+  --hover-card-ink: var(--ink);
+  --hover-card-muted: var(--muted);
+  --hover-card-shadow-float: var(--shadow-1);
+  --hover-card-delay: 300ms;
+  --hover-card-enter: 150ms;
+  --hover-card-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --hover-card-surface: var(--surface);
+}
+
+/* RunProgress (components/canvas/RunProgress.tokens.json) */
+:root {
+  --run-progress-bad: var(--bad);
+  --run-progress-border: var(--line);
+  --run-progress-ink: var(--ink);
+  --run-progress-muted: var(--muted);
+}
+
+/* Lane (components/canvas/Lane.tokens.json) */
+:root {
+  --lane-canvas: var(--canvas);
+  --lane-ink: var(--ink);
+  --lane-muted: var(--muted);
+  --lane-subtle: var(--soft);
+}
+
+/* CanvasControls (components/canvas/CanvasControls.tokens.json) */
+:root {
+  --canvas-controls-border: var(--line);
+  --canvas-controls-ink: var(--ink);
+  --canvas-controls-muted: var(--muted);
+  --canvas-controls-shadow-float: var(--shadow-1);
+  --canvas-controls-subtle: var(--soft);
+  --canvas-controls-surface: var(--surface);
+}
+
+/* PropertyList (components/canvas/PropertyList.tokens.json) */
+:root {
+  --property-list-ink: var(--ink);
+  --property-list-muted: var(--muted);
+}
+
+/* ReferenceList (components/report/ReferenceList.tokens.json) */
+:root {
+  --reference-list-ink: var(--ink);
+  --reference-list-muted: var(--muted);
+}
+
+/* Device colours (purpose group device.*, D45): fixed, the same in light and dark. */
+:root {
+  --device-body: #1d1b17;
+  --device-edge: rgba(255, 255, 255, 0.12);
+  --device-screen: #ffffff;
+  --device-text: #1c1c1e;
+  --device-tint: #0a7aff;
+  --device-separator: #e5e5ea;
+  --device-avatar: #c7c7cc;
+  --device-on-avatar: #ffffff;
+  --device-secondary: #8e8e93;
+  --device-bar: #f9f9f9;
+  --device-notch: #000000;
+}
+
+/* PhoneFrame (components/email/PhoneFrame.tokens.json) */
+:root {
+  --phone-frame-body: var(--device-body);
+  --phone-frame-edge: var(--device-edge);
+  --phone-frame-screen: var(--device-screen);
+  --phone-frame-text: var(--device-text);
+  --phone-frame-tint: var(--device-tint);
+  --phone-frame-separator: var(--device-separator);
+  --phone-frame-avatar: var(--device-avatar);
+  --phone-frame-on-avatar: var(--device-on-avatar);
+  --phone-frame-secondary: var(--device-secondary);
+  --phone-frame-bar: var(--device-bar);
+  --phone-frame-notch: var(--device-notch);
 }
 
 @theme inline {

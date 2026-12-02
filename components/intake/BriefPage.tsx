@@ -32,6 +32,8 @@ import { emailCopy } from "@/components/email/copy";
 import { EmailPreviewDialog } from "@/components/email/EmailPreview";
 import type { EmailPreviewData, EmailRow } from "@/lib/email/service";
 import { competitorLines, MAX_COMPETITORS } from "@/lib/schemas/intake";
+import { Select } from "@/components/ui/select";
+import { InlineAlert } from "@/components/ui/inline-alert";
 
 export type BriefActions = {
   saveField: (input: {
@@ -394,14 +396,14 @@ export function BriefPage({ data, actions }: { data: BriefData; actions: BriefAc
 
           <div className="grid gap-1.5">
             <Label htmlFor="intake-sector">{c.sectorLabel}</Label>
-            <select
+            <Select
               id="intake-sector"
               value={values.sector}
               onChange={(e) => {
                 setValues((v) => ({ ...v, sector: e.target.value }));
                 void save("sector", e.target.value);
               }}
-              className="h-9 w-72 rounded-sm border border-line-strong bg-surface px-2.5 text-small"
+              className="w-72"
             >
               <option value="">{c.sectorPlaceholder}</option>
               {SECTORS.map((s) => (
@@ -409,7 +411,7 @@ export function BriefPage({ data, actions }: { data: BriefData; actions: BriefAc
                   {s}
                 </option>
               ))}
-            </select>
+            </Select>
             {values.sector === "Other" ? (
               <div className="mt-2 grid w-72 gap-1.5">
                 <Label htmlFor="intake-sector-other">{c.sectorOther}</Label>
@@ -588,11 +590,7 @@ export function BriefPage({ data, actions }: { data: BriefData; actions: BriefAc
                 {m}
               </p>
             ))}
-            {actionError ? (
-              <p role="alert" className="text-small text-bad">
-                {actionError}
-              </p>
-            ) : null}
+            {actionError ? <InlineAlert>{actionError}</InlineAlert> : null}
             <div>
               <Button
                 loading={approving}

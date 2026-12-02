@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { planned } from "@/lib/design-system/planned";
 import { buildIndex, registry } from "@/lib/design-system/registry";
 import type { ComponentMeta } from "@/lib/design-system/schema";
 import { validateMeta } from "@/lib/design-system/validate";
@@ -43,6 +44,20 @@ describe("design system metadata", () => {
   it("the agent index is up to date (run: pnpm tsx scripts/build-ds-index.ts)", () => {
     const file = JSON.parse(readFileSync("design-system/metadata/index.json", "utf8"));
     expect(file.components).toEqual(buildIndex());
+    expect(file.planned.map((p: { name: string }) => p.name)).toEqual(planned.map((p) => p.name));
+  });
+
+  it("planned components are complete, unbuilt and don't clash with built ones", () => {
+    const built = new Set(registry.map((m) => m.component.name));
+    expect(planned).toHaveLength(14);
+    for (const p of planned) {
+      expect(built.has(p.name), p.name).toBe(false);
+      expect(
+        p.description && p.meanwhile && p.keywords.length && p.variants.length,
+        p.name,
+      ).toBeTruthy();
+      expect(statSync(p.plannedPath, { throwIfNoEntry: false }), p.plannedPath).toBeUndefined();
+    }
   });
 });
 

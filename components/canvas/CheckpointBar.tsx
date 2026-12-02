@@ -325,7 +325,7 @@ export function CheckpointBar({
       <button
         type="button"
         onClick={onOpenActivity}
-        className="mr-auto inline-flex items-center gap-1 rounded-xs px-1.5 py-1 text-caption text-muted hover:bg-soft hover:text-ink"
+        className="mr-auto inline-flex items-center gap-1 rounded-xs px-1.5 py-1 text-caption text-(color:--decision-bar-muted) hover:bg-(--decision-bar-subtle) hover:text-(color:--decision-bar-ink)"
       >
         <PulseIcon aria-hidden="true" className="size-3.5" />
         {c.activity.open}
@@ -348,7 +348,7 @@ export function CheckpointBar({
         key={to}
         type="button"
         onClick={() => setSize(to)}
-        className="inline-flex shrink-0 items-center gap-1 rounded-xs px-1.5 py-1 text-caption whitespace-nowrap text-muted hover:bg-soft hover:text-ink"
+        className="inline-flex shrink-0 items-center gap-1 rounded-xs px-1.5 py-1 text-caption whitespace-nowrap text-(color:--decision-bar-muted) hover:bg-(--decision-bar-subtle) hover:text-(color:--decision-bar-ink)"
       >
         <Icon aria-hidden="true" className="size-3.5" />
         {label}
@@ -362,7 +362,7 @@ export function CheckpointBar({
       aria-label={c.checkpoint.panelName}
       data-size={size}
       className={cn(
-        "absolute left-1/2 z-10 grid -translate-x-1/2 gap-3 rounded-[10px] border border-line bg-surface p-4 shadow-elev-1 duration-base animate-in fade-in-0",
+        "absolute left-1/2 z-10 grid -translate-x-1/2 gap-3 rounded-[10px] border border-(color:--decision-bar-border) bg-(--decision-bar-surface) p-4 shadow-(--decision-bar-shadow-float) duration-(--decision-bar-duration-base) animate-in fade-in-0",
         expanded
           ? "top-14 bottom-4 w-[960px] max-w-[calc(100%-2rem)] content-start overflow-y-auto"
           : "bottom-4 w-[780px] max-w-[calc(100%-2rem)]",
@@ -399,7 +399,7 @@ export function CheckpointBar({
             opportunities={opportunities}
             note={
               state.partial ? (
-                <div className="flex items-center gap-3 rounded-sm bg-warn-bg px-3 py-2 text-small text-warn">
+                <div className="flex items-center gap-3 rounded-sm bg-(--decision-bar-warn-bg) px-3 py-2 text-small text-(color:--decision-bar-warn)">
                   <span className="flex-1">
                     {c.checkpoint.partialFail(
                       state.run.steps
@@ -423,7 +423,7 @@ export function CheckpointBar({
             {state.kind === "ethicsRunning" || state.kind === "running" ? (
               <span
                 aria-hidden="true"
-                className="mr-2 inline-block size-3 animate-spin rounded-full border-2 border-line-strong border-t-ink align-[-1px]"
+                className="mr-2 inline-block size-3 animate-spin rounded-full border-2 border-(color:--decision-bar-border-strong) border-t-(color:--decision-bar-ink) align-[-1px]"
               />
             ) : null}
             {message}
@@ -433,24 +433,38 @@ export function CheckpointBar({
         {steps?.length ? (
           <ol
             aria-live="polite"
-            className="flex flex-wrap gap-x-5 gap-y-1.5 border-t border-line pt-3 text-caption"
+            className="flex flex-wrap gap-x-5 gap-y-1.5 border-t border-(color:--decision-bar-border) pt-3 text-caption"
           >
             {steps.map((s) => (
               <li
                 key={s.key}
-                className={cn("flex items-center gap-1.5", s.status === "waiting" && "text-muted")}
+                className={cn(
+                  "flex items-center gap-1.5",
+                  s.status === "waiting" && "text-(color:--decision-bar-muted)",
+                )}
               >
                 {s.status === "done" ? (
-                  <CheckIcon aria-hidden="true" weight="bold" className="size-3 text-ok" />
+                  <CheckIcon
+                    aria-hidden="true"
+                    weight="bold"
+                    className="size-3 text-(color:--decision-bar-ok)"
+                  />
                 ) : s.status === "failed" ? (
-                  <XIcon aria-hidden="true" weight="bold" className="size-3 text-bad" />
+                  <XIcon
+                    aria-hidden="true"
+                    weight="bold"
+                    className="size-3 text-(color:--decision-bar-bad)"
+                  />
                 ) : s.status === "running" ? (
                   <span
                     aria-hidden="true"
-                    className="size-2.5 animate-spin rounded-full border-2 border-line-strong border-t-ink"
+                    className="size-2.5 animate-spin rounded-full border-2 border-(color:--decision-bar-border-strong) border-t-(color:--decision-bar-ink)"
                   />
                 ) : (
-                  <span aria-hidden="true" className="size-2 rounded-full bg-line-strong" />
+                  <span
+                    aria-hidden="true"
+                    className="size-2 rounded-full bg-(--decision-bar-border-strong)"
+                  />
                 )}
                 <span>
                   {c.researchSteps[s.key] ?? s.key}: {c.stepStatus[s.status]}

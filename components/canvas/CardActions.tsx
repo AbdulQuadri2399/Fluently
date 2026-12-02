@@ -7,6 +7,7 @@ import { canConnect, DELETABLE, downstreamIds } from "@/lib/canvas/connect";
 import { cardView } from "@/lib/canvas/card";
 import type { TreeEdge, TreeNode } from "@/lib/canvas/load";
 import { canvasCopy as c, typeNames } from "./copy";
+import { Select } from "@/components/ui/select";
 
 /** Delete a card (AC24.5, AC24.8): a confirm that says how many cards depend on it. */
 export function DeleteCardSection({
@@ -151,11 +152,12 @@ export function ConnectionsSection({
             if (done) setChoice("");
           }}
         >
-          <select
+          <Select
+            size="sm"
             aria-label={c.editing.addConnection}
             value={choice}
             onChange={(e) => setChoice(e.target.value)}
-            className="h-8 min-w-0 flex-1 rounded-sm border border-line-strong bg-surface px-2 text-small"
+            className="min-w-0 flex-1"
           >
             <option value="">{c.editing.chooseCard}</option>
             {upstream.length ? (
@@ -176,7 +178,7 @@ export function ConnectionsSection({
                 ))}
               </optgroup>
             ) : null}
-          </select>
+          </Select>
           <Button
             type="submit"
             size="sm"

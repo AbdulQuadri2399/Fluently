@@ -5,7 +5,10 @@ import type { TreeNode } from "@/lib/canvas/load";
 import { cardView } from "@/lib/canvas/card";
 import { laneNames } from "./copy";
 
-/** Accessible alternative to the canvas (NFR3, AC22.4): every card as a list item, by lane. */
+/**
+ * Accessible alternative to the canvas (NFR3, AC22.4): every card as a list item, under numbered
+ * lane headings, each card's stage spelled out as "3 · Theme" (DS12). Uses only its own tokens.
+ */
 export function ListView({
   nodes,
   running,
@@ -19,7 +22,7 @@ export function ListView({
 }) {
   return (
     <div className="mx-auto grid w-full max-w-[880px] gap-8 overflow-y-auto px-14 py-11">
-      {LANES.map((lane) => {
+      {LANES.map((lane, i) => {
         const items = nodes
           .filter((n) => laneOf(n.type) === lane)
           .sort((a, b) => a.sortOrder - b.sortOrder);
@@ -28,24 +31,30 @@ export function ListView({
           <section key={lane} aria-labelledby={`list-${lane}`} className="grid gap-2">
             <h2
               id={`list-${lane}`}
-              className="font-mono text-[11px] tracking-wide text-muted uppercase"
+              className="flex gap-1.5 text-[13px] font-medium tracking-[0.05em] text-(color:--list-view-muted) [font-variant-caps:all-small-caps]"
             >
+              <span className="font-mono text-[12px] tabular-nums text-(color:--list-view-ink) [font-variant-caps:normal]">
+                {i + 1}
+              </span>{" "}
               {laneNames[lane]}
             </h2>
-            <ul className="border-t border-line">
+            <ul className="border-t border-(color:--list-view-border)">
               {items.map((n) => {
                 const v = cardView(n, running);
                 return (
-                  <li key={n.id} className="border-b border-line">
+                  <li key={n.id} className="border-b border-(color:--list-view-border)">
                     <button
                       type="button"
                       aria-current={n.id === selectedId || undefined}
                       onClick={() => onSelect(n.id)}
-                      className="grid w-full gap-0.5 px-2 py-3 text-left hover:bg-soft aria-[current=true]:bg-soft"
+                      className="grid w-full gap-0.5 px-2 py-3 text-left hover:bg-(--list-view-subtle) aria-[current=true]:bg-(--list-view-subtle)"
                     >
-                      <span className="text-caption text-muted">{v.typeLabel}</span>
+                      <span className="text-caption text-(color:--list-view-muted)">
+                        {/* DS12: outside the canvas the stage is spelled out, "3 · Theme". */}
+                        {i + 1} · {v.typeLabel}
+                      </span>
                       <span className="text-small font-medium">{v.title}</span>
-                      <span className="text-caption text-muted">
+                      <span className="text-caption text-(color:--list-view-muted)">
                         {v.status}
                         {v.markers.map((m) => ` · ${m.label}`).join("")}
                       </span>

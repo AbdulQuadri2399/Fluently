@@ -1,0 +1,20 @@
+{
+  "coached-field": {
+    "border-strong": {
+      "$type": "color",
+      "$value": "{border.strong}"
+    },
+    "ink": {
+      "$type": "color",
+      "$value": "{text.default}"
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "{text.muted}"
+    },
+    "subtle": {
+      "$type": "color",
+      "$value": "{bg.subtle}"
+    }
+  }
+}

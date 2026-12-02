@@ -1,0 +1,52 @@
+{
+  "decision-bar": {
+    "bad": {
+      "$type": "color",
+      "$value": "{status.bad}"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{border.hairline}"
+    },
+    "border-strong": {
+      "$type": "color",
+      "$value": "{border.strong}"
+    },
+    "duration-base": {
+      "$type": "duration",
+      "$value": "{duration.base}"
+    },
+    "ink": {
+      "$type": "color",
+      "$value": "{text.default}"
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "{text.muted}"
+    },
+    "ok": {
+      "$type": "color",
+      "$value": "{status.ok}"
+    },
+    "shadow-float": {
+      "$type": "shadow",
+      "$value": "{elevation.float}"
+    },
+    "subtle": {
+      "$type": "color",
+      "$value": "{bg.subtle}"
+    },
+    "surface": {
+      "$type": "color",
+      "$value": "{bg.surface}"
+    },
+    "warn": {
+      "$type": "color",
+      "$value": "{status.warn}"
+    },
+    "warn-bg": {
+      "$type": "color",
+      "$value": "{status.warn-bg}"
+    }
+  }
+}

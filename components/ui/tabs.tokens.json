@@ -1,0 +1,20 @@
+{
+  "tabs": {
+    "border": {
+      "$type": "color",
+      "$value": "{border.hairline}"
+    },
+    "duration-fast": {
+      "$type": "duration",
+      "$value": "{duration.fast}"
+    },
+    "ink": {
+      "$type": "color",
+      "$value": "{text.default}"
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "{text.muted}"
+    }
+  }
+}

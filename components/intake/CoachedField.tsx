@@ -72,20 +72,26 @@ export function CoachedField({
         onChange={(e) => onChange(e.target.value)}
         onBlur={onBlur}
       />
-      <p id={`${id}-help`} className="text-caption text-muted">
+      <p id={`${id}-help`} className="text-caption text-(color:--coached-field-muted)">
         {lowSpecificity ? c.lowSpecificityNote : copy.help}
       </p>
       {coach.status === "loading" ? (
-        <p role="status" className="flex items-center gap-2 text-small text-muted">
+        <p
+          role="status"
+          className="flex items-center gap-2 text-small text-(color:--coached-field-muted)"
+        >
           <span
             aria-hidden="true"
-            className="size-3 animate-spin rounded-full border-2 border-line-strong border-t-ink"
+            className="size-3 animate-spin rounded-full border-2 border-(color:--coached-field-border-strong) border-t-(color:--coached-field-ink)"
           />
           {c.coachLoading}
         </p>
       ) : null}
       {coach.status === "unavailable" ? (
-        <p role="status" className="flex items-center gap-2 text-small text-muted">
+        <p
+          role="status"
+          className="flex items-center gap-2 text-small text-(color:--coached-field-muted)"
+        >
           <WarningCircleIcon aria-hidden="true" className="size-4" />
           {c.coachUnavailable}
         </p>
@@ -95,16 +101,18 @@ export function CoachedField({
           aria-label={`${c.suggested}: ${copy.label}`}
           data-testid={`suggestion-${field}`}
           className={cn(
-            "grid gap-2 rounded-md bg-soft p-4",
+            "grid gap-2 rounded-md bg-(--coached-field-subtle) p-4",
             reduced ? mi.suggestionInReduced : mi.suggestionIn,
           )}
         >
-          <p className="flex items-center gap-1.5 text-caption font-medium text-muted">
+          <p className="flex items-center gap-1.5 text-caption font-medium text-(color:--coached-field-muted)">
             <SparkleIcon aria-hidden="true" weight="bold" className="size-3.5" />
             {c.suggested}
           </p>
           <p className="text-body">{coach.output.suggestion}</p>
-          <p className="text-small text-muted">{c.why(coach.output.reason)}</p>
+          <p className="text-small text-(color:--coached-field-muted)">
+            {c.why(coach.output.reason)}
+          </p>
           <div className="mt-1 flex gap-2">
             <Button size="sm" onClick={onUse}>
               {c.useSuggestion}

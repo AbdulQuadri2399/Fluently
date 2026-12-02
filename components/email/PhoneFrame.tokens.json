@@ -1,0 +1,48 @@
+{
+  "phone-frame": {
+    "body": {
+      "$type": "color",
+      "$value": "{device.body}"
+    },
+    "edge": {
+      "$type": "color",
+      "$value": "{device.edge}"
+    },
+    "screen": {
+      "$type": "color",
+      "$value": "{device.screen}"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{device.text}"
+    },
+    "tint": {
+      "$type": "color",
+      "$value": "{device.tint}"
+    },
+    "separator": {
+      "$type": "color",
+      "$value": "{device.separator}"
+    },
+    "avatar": {
+      "$type": "color",
+      "$value": "{device.avatar}"
+    },
+    "on-avatar": {
+      "$type": "color",
+      "$value": "{device.on-avatar}"
+    },
+    "secondary": {
+      "$type": "color",
+      "$value": "{device.secondary}"
+    },
+    "bar": {
+      "$type": "color",
+      "$value": "{device.bar}"
+    },
+    "notch": {
+      "$type": "color",
+      "$value": "{device.notch}"
+    }
+  }
+}

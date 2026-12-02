@@ -48,7 +48,7 @@ export const citationMarkerMeta = {
   },
   relationships: {
     mustBeChildOf: ["Report paragraph or list item"],
-    requires: ["Reference list with matching ids (ref-n)"],
+    requires: ["HoverCard", "Reference list with matching ids (ref-n)"],
     commonPartners: ["Reference list"],
     triggers: ["Scroll to the reference"],
     role: "link",
@@ -59,22 +59,7 @@ export const citationMarkerMeta = {
   tokens: {
     color: {
       fg: "citation-marker.fg",
-      "card-bg": "citation-marker.card-bg",
-      "card-fg": "citation-marker.card-fg",
-      "card-muted": "citation-marker.card-muted",
-      "card-border": "citation-marker.card-border",
       glow: "citation-marker.glow",
-    },
-    border: {
-      "card-radius": "citation-marker.card-radius",
-    },
-    motion: {
-      "hover-delay": "citation-marker.hover-delay",
-      enter: "citation-marker.enter",
-      ease: "citation-marker.ease",
-    },
-    elevation: {
-      "card-shadow": "citation-marker.card-shadow",
     },
   },
   aiHints: {

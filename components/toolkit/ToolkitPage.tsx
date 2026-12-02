@@ -1,5 +1,6 @@
 "use client";
 
+import { PageHeader } from "@/components/ui/page-header";
 import { UploadSimpleIcon, WarningCircleIcon, WarningIcon } from "@phosphor-icons/react/dist/ssr";
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
@@ -17,6 +18,7 @@ import {
 } from "@/lib/toolkit/parse";
 import type { SaveToolkitInput, ToolkitVersionRow } from "@/lib/toolkit/service";
 import { toolkitCopy as c } from "./copy";
+import { InlineAlert } from "@/components/ui/inline-alert";
 
 type Save = (
   input: SaveToolkitInput,
@@ -246,15 +248,17 @@ export function ToolkitPage({
 
   return (
     <main className="mx-auto grid w-full max-w-[1040px] gap-6 px-14 py-11">
-      <div className="flex items-center justify-between">
-        <h1 className="text-page font-semibold tracking-[-0.03em]">{c.title}</h1>
-        {isAdmin && versions.length > 0 && upload.state === "idle" ? (
-          <Button variant="secondary" onClick={chooseFile}>
-            <UploadSimpleIcon aria-hidden="true" />
-            {c.uploadNew}
-          </Button>
-        ) : null}
-      </div>
+      <PageHeader
+        title={c.title}
+        actions={
+          isAdmin && versions.length > 0 && upload.state === "idle" ? (
+            <Button variant="secondary" onClick={chooseFile}>
+              <UploadSimpleIcon aria-hidden="true" />
+              {c.uploadNew}
+            </Button>
+          ) : undefined
+        }
+      />
       {isAdmin ? (
         <input
           ref={input}
@@ -277,12 +281,7 @@ export function ToolkitPage({
       ) : null}
       {upload.state === "preview" || upload.state === "saving" ? (
         <>
-          {failed ? (
-            <p role="alert" className="flex items-center gap-2 text-small text-bad">
-              <WarningCircleIcon aria-hidden="true" className="size-4" />
-              {c.saveFailed}
-            </p>
-          ) : null}
+          {failed ? <InlineAlert>{c.saveFailed}</InlineAlert> : null}
           <Preview
             upload={upload}
             nextNumber={nextNumber}

@@ -1,0 +1,7 @@
+{
+  "connector": {
+    "line": { "$type": "color", "$value": "{line.connector}" },
+    "traced": { "$type": "color", "$value": "{text.default}" },
+    "end-fill": { "$type": "color", "$value": "{bg.surface}" }
+  }
+}

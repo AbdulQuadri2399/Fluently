@@ -1,0 +1,28 @@
+{
+  "inline-alert": {
+    "accent": {
+      "$type": "color",
+      "$value": "{accent.default}"
+    },
+    "accent-bg": {
+      "$type": "color",
+      "$value": "{accent.subtle}"
+    },
+    "bad": {
+      "$type": "color",
+      "$value": "{status.bad}"
+    },
+    "bad-bg": {
+      "$type": "color",
+      "$value": "{status.bad-bg}"
+    },
+    "warn": {
+      "$type": "color",
+      "$value": "{status.warn}"
+    },
+    "warn-bg": {
+      "$type": "color",
+      "$value": "{status.warn-bg}"
+    }
+  }
+}

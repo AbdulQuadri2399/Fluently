@@ -14,6 +14,7 @@ import { createProjectSchema, type CreateProjectInput } from "@/lib/schemas/proj
 import { cn } from "@/lib/utils";
 import { RadioGroup as R } from "radix-ui";
 import { projectsCopy as c } from "./copy";
+import { InlineAlert } from "@/components/ui/inline-alert";
 
 type Action = (input: CreateProjectInput) => Promise<ActionResult<{ id: string }>>;
 
@@ -109,9 +110,9 @@ export function NewProjectDialog({
       <DialogContent aria-describedby={undefined}>
         <DialogTitle className="mb-5 text-lead font-semibold">{c.newProject}</DialogTitle>
         {status === "error" ? (
-          <p role="alert" className="mb-4 rounded-sm bg-bad-bg px-3 py-2 text-small text-bad">
+          <InlineAlert boxed className="mb-4">
             {c.saveFailed}
-          </p>
+          </InlineAlert>
         ) : null}
         <form noValidate onSubmit={form.handleSubmit(submit)} className="grid gap-5">
           <div className="grid gap-1.5">

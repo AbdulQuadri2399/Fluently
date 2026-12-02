@@ -26,7 +26,7 @@ function MeasuredList({ view, parts }: { view: EmailRenderView; parts: EmailPart
       <h4 className="text-small font-medium">{c.render.measured}</h4>
       <ul className="grid gap-1.5 text-caption">
         <li>{m.responsive ? c.render.fits : c.render.shrunk(m.layoutWidth)}</li>
-        <li className={m.textContrast.failing ? "text-warn" : undefined}>
+        <li className={m.textContrast.failing ? "text-(color:--measured-facts-warn)" : undefined}>
           {m.textContrast.failing && lowest
             ? c.render.contrastBad(
                 m.textContrast.failing,
@@ -45,14 +45,14 @@ function MeasuredList({ view, parts }: { view: EmailRenderView; parts: EmailPart
         <li>{c.parts.imagesCount(m.images.count, m.images.withoutAlt)}</li>
       </ul>
       <div className="grid gap-1">
-        <p className="text-caption text-muted">{c.parts.buttons}</p>
+        <p className="text-caption text-(color:--measured-facts-muted)">{c.parts.buttons}</p>
         <div className="text-caption">
           <LinkList parts={parts} measured={m.links} />
         </div>
       </div>
       {m.colours.text.length || m.colours.background.length ? (
         <div className="grid gap-1">
-          <p className="text-caption text-muted">{c.render.colours}</p>
+          <p className="text-caption text-(color:--measured-facts-muted)">{c.render.colours}</p>
           {(
             [
               [c.render.colourText, m.colours.text],
@@ -60,12 +60,12 @@ function MeasuredList({ view, parts }: { view: EmailRenderView; parts: EmailPart
             ] as const
           ).map(([label, list]) => (
             <div key={label} className="flex flex-wrap items-center gap-1.5 text-caption">
-              <span className="w-20 text-muted">{label}</span>
+              <span className="w-20 text-(color:--measured-facts-muted)">{label}</span>
               {list.map((hex) => (
                 <span key={hex} className="inline-flex items-center gap-1">
                   <span
                     aria-hidden="true"
-                    className="size-3.5 rounded-xs border border-line"
+                    className="size-3.5 rounded-xs border border-(color:--measured-facts-border)"
                     style={{ background: hex }}
                   />
                   <span className="font-mono">{hex}</span>
@@ -159,12 +159,14 @@ export function EmailRenderSection({
         />
         <span className="grid gap-0.5">
           <span>{c.render.imagesLabel}</span>
-          <span className="text-muted">{images ? c.render.imagesOn : c.render.imagesOff}</span>
+          <span className="text-(color:--measured-facts-muted)">
+            {images ? c.render.imagesOn : c.render.imagesOff}
+          </span>
         </span>
       </label>
       {/* The one phone: the live email, which scrolls all the way down. */}
       {preview === undefined ? (
-        <p className="text-caption text-muted">{c.preview.loading}</p>
+        <p className="text-caption text-(color:--measured-facts-muted)">{c.preview.loading}</p>
       ) : preview ? (
         <EmailPreviewFrame
           html={preview.html}
@@ -173,19 +175,21 @@ export function EmailRenderSection({
           images={images}
         />
       ) : (
-        <p className="text-caption text-bad">{c.preview.failed}</p>
+        <p className="text-caption text-(color:--measured-facts-bad)">{c.preview.failed}</p>
       )}
       {!view && current && !busy ? (
-        <p className="text-caption text-muted">{c.render.none}</p>
+        <p className="text-caption text-(color:--measured-facts-muted)">{c.render.none}</p>
       ) : null}
-      {view && !busy ? <p className="text-caption text-muted">{c.render.rendered}</p> : null}
+      {view && !busy ? (
+        <p className="text-caption text-(color:--measured-facts-muted)">{c.render.rendered}</p>
+      ) : null}
       {busy ? (
-        <p role="status" className="text-caption text-muted">
+        <p role="status" className="text-caption text-(color:--measured-facts-muted)">
           {c.render.rendering}
         </p>
       ) : null}
       {error ? (
-        <p role="alert" className="text-caption text-bad">
+        <p role="alert" className="text-caption text-(color:--measured-facts-bad)">
           {c.render.failed}
         </p>
       ) : null}

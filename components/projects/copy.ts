@@ -11,6 +11,7 @@ export const projectsCopy = {
   clearSearch: "Clear search",
   title: "Projects",
   search: "Search projects",
+  filterLabel: "Projects to show",
   filterActive: "Active",
   filterArchived: "Archived",
   archive: "Archive",

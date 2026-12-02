@@ -1,67 +1,71 @@
 "use client";
 
-import { WarningCircleIcon } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { Banner } from "@/components/ui/banner";
 import { Button } from "@/components/ui/button";
+import { EmptyState } from "@/components/ui/empty-state";
 import { Skeleton } from "@/components/ui/skeleton";
 import { projectsCopy as c } from "./copy";
 
 /** SCR3 empty (first use). */
 export function EmptyProjects({ action }: { action: ReactNode }) {
   return (
-    <div className="grid max-w-[440px] gap-3 py-16">
-      <h2 className="text-panel font-semibold tracking-tight">{c.emptyTitle}</h2>
-      <p className="text-body text-muted">{c.emptyBody}</p>
-      <div className="mt-2">{action}</div>
-    </div>
+    <EmptyState title={c.emptyTitle} action={action}>
+      {c.emptyBody}
+    </EmptyState>
   );
 }
 
 /** SCR3 empty (no results). */
 export function NoResults({ onClear }: { onClear?: () => void }) {
   return (
-    <div className="grid justify-items-start gap-3 py-12">
-      <p className="text-body">{c.noResults}</p>
-      {onClear ? (
-        <Button variant="secondary" onClick={onClear}>
-          {c.clearSearch}
-        </Button>
-      ) : null}
-    </div>
+    <EmptyState
+      kind="no-results"
+      action={
+        onClear ? (
+          <Button variant="secondary" onClick={onClear}>
+            {c.clearSearch}
+          </Button>
+        ) : undefined
+      }
+    >
+      {c.noResults}
+    </EmptyState>
   );
 }
 
 /** SCR3 error. */
 export function LoadError({ onRetry }: { onRetry: () => void }) {
   return (
-    <div role="alert" className="grid justify-items-start gap-3 py-12">
-      <p className="flex items-center gap-2 text-body text-bad">
-        <WarningCircleIcon aria-hidden="true" className="size-4" />
-        {c.loadFailed}
-      </p>
-      <Button variant="secondary" onClick={onRetry}>
-        {c.tryAgain}
-      </Button>
-    </div>
+    <EmptyState
+      kind="error"
+      action={
+        <Button variant="secondary" onClick={onRetry}>
+          {c.tryAgain}
+        </Button>
+      }
+    >
+      {c.loadFailed}
+    </EmptyState>
   );
 }
 
 /** SCR3 no toolkit yet: admins can upload, members are told who to ask. */
 export function ToolkitBanner({ isAdmin }: { isAdmin: boolean }) {
   return (
-    <div
-      role="status"
-      className="flex items-center gap-4 rounded-md border border-line bg-warn-bg px-4 py-3 text-small text-warn"
+    <Banner
+      tone="warning"
+      action={
+        isAdmin ? (
+          <Button asChild variant="secondary" size="sm">
+            <Link href="/toolkit">{c.toolkitUpload}</Link>
+          </Button>
+        ) : undefined
+      }
     >
-      <WarningCircleIcon aria-hidden="true" className="size-4 shrink-0" />
-      <p className="flex-1">{isAdmin ? c.toolkitNoneYet : c.toolkitNoneYetMember}</p>
-      {isAdmin ? (
-        <Button asChild variant="secondary" size="sm">
-          <Link href="/toolkit">{c.toolkitUpload}</Link>
-        </Button>
-      ) : null}
-    </div>
+      <p>{isAdmin ? c.toolkitNoneYet : c.toolkitNoneYetMember}</p>
+    </Banner>
   );
 }
 

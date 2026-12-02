@@ -33,7 +33,7 @@ export function tokenPaths(tree: TokenTree, prefix = ""): Map<string, unknown> {
 
 /** Purpose-token utility classes and CSS variables that a component must not use directly. */
 const PURPOSE_CLASS =
-  /\b(?:bg|text|border|outline|ring|fill|stroke)-(?:paper|canvas|surface|soft|line|line-strong|wire|ink|muted|action|on-action|ok|warn|bad|info)(?:-bg)?\b/g;
+  /(?<![\w-])(?:(?:bg|text|border(?:-[trblxyse])?|outline|ring|ring-offset|fill|stroke|divide|decoration|caret|accent|from|via|to|placeholder)-(?:paper|canvas|surface|soft|line-strong|line|field|wire|ink|muted|action-hover|action|on-action|ok-bg|ok|warn-bg|warn|bad-bg|bad-hover|bad|info-bg|info)|shadow-elev-[12])(?![\w-])/g;
 const RAW_COLOUR = /#[0-9a-f]{3,8}\b|rgba?\(/gi;
 
 export function validateMeta(meta: ComponentMeta, ctx: ValidationContext): string[] {

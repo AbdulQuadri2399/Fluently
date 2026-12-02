@@ -96,8 +96,35 @@ describe("SCR5 trace", () => {
       </ReactFlowProvider>,
     );
     const path = container.querySelector("path")!;
-    expect(path.getAttribute("style")).toContain("var(--ink)");
+    expect(path.getAttribute("style")).toContain("var(--connector-traced)");
     expect(path.getAttribute("style")).toContain("1.75");
+  });
+
+  it("DS10: connectors are solid; dashed only while running or when AI-suggested", () => {
+    const props = {
+      id: "e2",
+      sourceX: 0,
+      sourceY: 0,
+      targetX: 100,
+      targetY: 50,
+      sourcePosition: Position.Right,
+      targetPosition: Position.Left,
+    } as unknown as EdgeProps;
+    const style = (data: Record<string, boolean>) => {
+      const { container, unmount } = render(
+        <ReactFlowProvider>
+          <svg>
+            <DashedEdge {...props} data={data} />
+          </svg>
+        </ReactFlowProvider>,
+      );
+      const s = container.querySelector("path")!.getAttribute("style") ?? "";
+      unmount();
+      return s;
+    };
+    expect(style({})).not.toContain("dasharray");
+    expect(style({ running: true })).toContain("dasharray");
+    expect(style({ suggested: true })).toContain("dasharray");
   });
 
   it("MI5: with reduced motion the fade has no transition", () => {
