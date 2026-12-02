@@ -43,7 +43,7 @@ function Section({ id, title, children }: { id: string; title: string; children:
       aria-labelledby={id}
       className="grid gap-4 border-t border-(color:--report-layout-border) pt-8"
     >
-      <h2 id={id} className="text-panel font-semibold tracking-tight">
+      <h2 id={id} className="font-reading text-reading-h2 font-semibold">
         {title}
       </h2>
       {children}
@@ -63,7 +63,7 @@ function GapList({ kind, gaps }: { kind: "discovery" | "generative"; gaps: Repor
   if (!gaps.length) return null;
   return (
     <div className="grid gap-2">
-      <h3 className="text-body font-semibold">
+      <h3 className="font-sans text-[17px] leading-[26px] font-semibold">
         {c.gapKind[kind]}{" "}
         <span className="font-normal text-(color:--report-layout-muted)">
           · {c.gapKindHint[kind]}
@@ -106,7 +106,7 @@ export function CitationCheck({ report, backHref }: { report: Report; backHref: 
   return (
     <div className="grid gap-4">
       <div className="flex items-baseline justify-between gap-4">
-        <h1 className="text-page font-semibold tracking-tight">{c.citationCheck}</h1>
+        <h1 className="font-reading text-page font-medium tracking-[-0.02em]">{c.citationCheck}</h1>
         <Link
           href={backHref}
           className="text-small text-(color:--report-layout-muted) underline-offset-2 hover:underline"
@@ -185,7 +185,7 @@ export function ReportView({
     <article className="grid gap-8">
       <header className="grid gap-3">
         <div className="flex items-center justify-between gap-4">
-          <h1 className="text-page font-semibold tracking-tight">{c.title}</h1>
+          <h1 className="font-reading text-page font-medium tracking-[-0.02em]">{c.title}</h1>
           <div className="flex items-center gap-2">
             <Link
               href={citationsHref}
@@ -214,7 +214,7 @@ export function ReportView({
       </header>
 
       <Section id="r-summary" title={c.sections.summary}>
-        <p className="text-body">
+        <p className="font-reading text-reading">
           {c.summaryText({
             sources: s.sources,
             kinds: s.kinds,
@@ -240,14 +240,14 @@ export function ReportView({
                   </Badge>
                 ) : null}
               </dt>
-              <dd className="text-body">{o.text}</dd>
+              <dd className="font-reading text-reading">{o.text}</dd>
             </div>
           ))}
         </dl>
       </Section>
 
       <Section id="r-sources" title={c.sections.sources}>
-        <ul className="grid gap-1 text-body">
+        <ul className="grid gap-1 font-reading text-reading">
           {report.sourceGroups.map((g) => (
             <li
               key={g.type}
@@ -264,7 +264,7 @@ export function ReportView({
         <div className="grid gap-6">
           {report.themes.map((t) => (
             <div key={t.id} className="grid gap-2">
-              <h3 className="text-body font-semibold">
+              <h3 className="font-sans text-[17px] leading-[26px] font-semibold">
                 {t.title}
                 {t.strength ? (
                   <StrengthTag level={t.strength} of="strength" className="ml-2 align-middle" />
@@ -272,9 +272,11 @@ export function ReportView({
                 <Stale show={t.stale} />
               </h3>
               {t.summary ? (
-                <p className="text-body text-(color:--report-layout-muted)">{t.summary}</p>
+                <p className="font-reading text-reading text-(color:--report-layout-muted)">
+                  {t.summary}
+                </p>
               ) : null}
-              <ul className="grid list-disc gap-1 pl-5 text-body">
+              <ul className="grid list-disc gap-1 pl-5 font-reading text-reading">
                 {t.findings.map((f) => (
                   <li key={f.id}>
                     {f.text}
@@ -296,14 +298,14 @@ export function ReportView({
         <div className="grid gap-6">
           {report.opportunities.map((o) => (
             <div key={o.id} className="grid gap-2">
-              <h3 className="text-body font-semibold">
+              <h3 className="font-sans text-[17px] leading-[26px] font-semibold">
                 {o.title}
                 {o.confidence ? (
                   <StrengthTag level={o.confidence} of="confidence" className="ml-2 align-middle" />
                 ) : null}
                 <Stale show={o.stale} />
               </h3>
-              <p className="text-body">
+              <p className="font-reading text-reading">
                 {o.summary}
                 <Cites nums={o.citations} citations={report.citations} />
               </p>
@@ -332,7 +334,7 @@ export function ReportView({
       </Section>
 
       <Section id="r-gaps" title={c.sections.gaps}>
-        <p className="text-body">
+        <p className="font-reading text-reading">
           {report.gaps.total
             ? c.gapsSummary(
                 report.gaps.total,
@@ -347,13 +349,15 @@ export function ReportView({
 
       <Section id="r-ethics" title={c.sections.ethics}>
         {!report.ethics || report.ethics.status === "failed" ? (
-          <p className="text-body text-(color:--report-layout-muted)">{c.ethicsNotRun}</p>
+          <p className="font-reading text-reading text-(color:--report-layout-muted)">
+            {c.ethicsNotRun}
+          </p>
         ) : report.ethics.status === "ok" ? (
-          <p className="text-body">{c.ethicsPassed}</p>
+          <p className="font-reading text-reading">{c.ethicsPassed}</p>
         ) : (
           <div className="grid gap-2">
-            <p className="text-body font-medium">{c.ethicsFlagged}</p>
-            <ul className="grid list-disc gap-1 pl-5 text-body">
+            <p className="font-reading text-reading font-medium">{c.ethicsFlagged}</p>
+            <ul className="grid list-disc gap-1 pl-5 font-reading text-reading">
               {report.ethics.reasons.map((r) => (
                 <li key={r.rule}>
                   <span className="font-medium">{r.rule}:</span> {r.reason}
@@ -389,7 +393,7 @@ export function ReportView({
 export function ReportNotYet({ canvasHref }: { canvasHref: string }) {
   return (
     <div className="grid justify-items-start gap-3">
-      <p className="text-body text-(color:--report-layout-muted)">{c.notYet}</p>
+      <p className="font-reading text-reading text-(color:--report-layout-muted)">{c.notYet}</p>
       <Link href={canvasHref} className="text-small font-medium underline underline-offset-2">
         {c.goToCanvas}
       </Link>

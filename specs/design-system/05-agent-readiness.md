@@ -66,4 +66,6 @@ The maps are written for people. An agent could read them, but it would still gu
 - Descriptions for the later 33 are generated from `scripts/ds-metas.py`; their `tokens` section is read from the token file (`describeTokens`).
 - The checker was tightened (side borders, dividers, field and hover colours, old shadow classes); all 53 still pass.
 
-**Next:** switch the purpose values to Paper & Ink (owner's four steps), then finish the Figma library when the connection allows.
+**2026-12-02: Paper & Ink switched in code (DS25)**; the bridge is gone: `app/globals.css` purpose values now match the master token file. Deploy waits for the owner's approval.
+
+**Next:** deploy once approved, then finish the Figma library when the connection allows.

@@ -555,7 +555,7 @@ export function SettingsPage({
   return (
     <div className="mx-auto flex w-full max-w-[1040px] gap-14 px-14 py-11">
       <nav aria-label={c.title} className="sticky top-11 h-fit w-44 shrink-0">
-        <h1 className="mb-5 text-page font-semibold tracking-[-0.03em]">{c.title}</h1>
+        <h1 className="mb-5 font-reading text-page font-medium tracking-[-0.02em]">{c.title}</h1>
         <ul className="grid gap-0.5">
           {sections.map(([id, label]) => (
             <li key={id}>

@@ -20,7 +20,7 @@ export function PageHeader({
   return (
     <header className={cn("flex flex-wrap items-end justify-between gap-4", className)}>
       <div className="grid min-w-0 gap-1">
-        <h1 className="text-page font-semibold tracking-tight text-(color:--page-header-ink)">
+        <h1 className="font-reading text-page font-medium tracking-[-0.02em] text-(color:--page-header-ink)">
           {title}
         </h1>
         {meta ? <p className="text-small text-(color:--page-header-muted)">{meta}</p> : null}

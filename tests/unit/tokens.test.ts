@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
-// Contrast checks for every 03b colour pair (03b section 3, NFR3).
+// Contrast checks for every Paper & Ink colour pair, light and dark (DS10, NFR3).
 const css = readFileSync("app/globals.css", "utf8");
 
 function block(selector: RegExp): Record<string, string> {
@@ -61,12 +61,12 @@ describe.each([
   });
 });
 
-describe("motion tokens (03b §3)", () => {
+describe("motion tokens (06-motion.md, DS18 to DS21)", () => {
   it.each([
     ["duration-fast", "120ms"],
     ["duration-base", "200ms"],
-    ["duration-slow", "320ms"],
-    ["ease-standard", "cubic-bezier(0.2, 0, 0, 1)"],
+    ["duration-slow", "300ms"],
+    ["ease-standard", "cubic-bezier(0.23, 1, 0.32, 1)"],
     ["ease-exit", "cubic-bezier(0.3, 0, 1, 1)"],
     ["ease-emphasis", "cubic-bezier(0.16, 1, 0.3, 1)"],
   ])("--%s is %s", (name, value) => {

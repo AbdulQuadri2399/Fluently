@@ -1,67 +1,67 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-/* Design tokens from specs/fluently-mvp/03b-design-direction.md section 3 (calm direction, v2).
+/* Purpose colours: Paper & Ink (DS10), from design-system/tokens/fluently.purpose.tokens.json.
    Text pairs are checked >= 4.5:1 and lines >= 3:1 by tests/unit/tokens.test.ts. */
 
 :root {
-  --paper: #fbfbfa;
-  --canvas: #f3f3f1;
+  --paper: #faf8f3;
+  --canvas: #f2efe7;
   --surface: #ffffff;
-  --soft: #f7f6f3;
-  --line: #eaeaea;
-  --line-strong: #dedcd8;
+  --soft: #f7f5ef;
+  --line: #e6e1d6;
+  --line-strong: #d6cfc0;
   --field: #8f8778;
-  --wire: #8e8c86;
-  --ink: #1f2123;
-  --muted: #6f6e6a;
-  --action: #111111;
+  --wire: #8a8274;
+  --ink: #1d1b17;
+  --muted: #6b655a;
+  --action: #1d1b17;
   --on-action: #ffffff;
-  --ok: #346538;
-  --ok-bg: #edf3ec;
-  --warn: #8a5d00;
-  --warn-bg: #fbf3db;
-  --bad: #9f2f2d;
-  --bad-bg: #fdebec;
-  --info: #1f6c9f;
-  --info-bg: #e1f3fe;
+  --ok: #2f6b3a;
+  --ok-bg: #e9f1e6;
+  --warn: #85600d;
+  --warn-bg: #f8efd6;
+  --bad: #9a3324;
+  --bad-bg: #f9e7e3;
+  --info: #2f4f7a;
+  --info-bg: #e8eef6;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #141413;
-    --canvas: #1b1b19;
-    --surface: #222220;
-    --soft: #2a2926;
-    --line: #33322f;
-    --line-strong: #45443f;
+    --paper: #161512;
+    --canvas: #1a1915;
+    --surface: #1f1d19;
+    --soft: #24221d;
+    --line: #34312b;
+    --line-strong: #47433b;
     --field: #78715f;
-    --wire: #8b8983;
-    --ink: #eeede9;
-    --muted: #a8a6a0;
-    --action: #eeede9;
-    --on-action: #141413;
-    --ok: #8fcf9a;
-    --ok-bg: #1f2d22;
-    --warn: #e6c06b;
-    --warn-bg: #332a12;
-    --bad: #f0a19c;
-    --bad-bg: #3a1f1f;
-    --info: #8cc4ef;
-    --info-bg: #16283a;
+    --wire: #8d8678;
+    --ink: #ece8df;
+    --muted: #a8a193;
+    --action: #ece8df;
+    --on-action: #161512;
+    --ok: #93c89c;
+    --ok-bg: #1e2a20;
+    --warn: #e0bd6a;
+    --warn-bg: #312812;
+    --bad: #ee9f92;
+    --bad-bg: #3a1f1a;
+    --info: #9db8de;
+    --info-bg: #1c2633;
   }
 }
 
 :root {
   /* Elevation (03b §3). Dark mode relies on borders and surface lightness instead. */
-  --shadow-1: 0 8px 28px rgba(31, 33, 35, 0.06);
-  --shadow-2: 0 16px 48px rgba(31, 33, 35, 0.12);
+  --shadow-1: 0 1px 0 rgba(29, 27, 23, 0.04), 0 10px 30px rgba(29, 27, 23, 0.07);
+  --shadow-2: 0 16px 48px rgba(29, 27, 23, 0.12);
 
   /* Motion (03b §3). No springs. */
   --duration-fast: 120ms;
   --duration-base: 200ms;
-  --duration-slow: 320ms;
-  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --duration-slow: 300ms;
+  --ease-standard: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-exit: cubic-bezier(0.3, 0, 1, 1);
   --ease-emphasis: cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -73,11 +73,16 @@
   }
 }
 
-/* Hover colours for filled buttons (03-tokens.md: action.bg-hover, status.bad-hover). Mixed from the
-   current colours so they follow light and dark until the Paper & Ink values replace them. */
+/* Hover colours for filled buttons (03-tokens.md: action.bg-hover, status.bad-hover). */
 :root {
-  --action-hover: color-mix(in oklab, var(--action) 86%, var(--surface));
-  --bad-hover: color-mix(in oklab, var(--bad) 86%, var(--ink));
+  --action-hover: #33302a;
+  --bad-hover: #82291c;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --action-hover: #d9d4c9;
+    --bad-hover: #f3b3a8;
+  }
 }
 
 /* Button's component-scoped tokens (components/ui/button.tokens.json). The Button reads only these;
@@ -103,7 +108,7 @@
   --button-padding-x: 16px;
   --button-padding-x-sm: 12px;
   --button-gap: 8px;
-  --button-font-size: 13.5px;
+  --button-font-size: 13px;
   --button-duration: var(--duration-fast);
   --button-ease: cubic-bezier(0.23, 1, 0.32, 1);
   --button-spinner-duration: 1200ms;
@@ -633,20 +638,25 @@
 
   --font-sans: var(--font-geist), "Helvetica Neue", Arial, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", monospace;
+  --font-reading: var(--font-newsreader), Georgia, serif;
 
   /* Type scale (px / line-height) */
   --text-caption: 12px;
   --text-caption--line-height: 16px;
-  --text-small: 13.5px;
+  --text-small: 13px;
   --text-small--line-height: 20px;
   --text-body: 14px;
   --text-body--line-height: 21px;
   --text-lead: 16px;
   --text-lead--line-height: 24px;
-  --text-panel: 19px;
-  --text-panel--line-height: 26px;
-  --text-page: 30px;
-  --text-page--line-height: 36px;
+  --text-panel: 20px;
+  --text-panel--line-height: 28px;
+  --text-reading: 17px;
+  --text-reading--line-height: 28px;
+  --text-reading-h2: 22px;
+  --text-reading-h2--line-height: 30px;
+  --text-page: 28px;
+  --text-page--line-height: 34px;
 
   --radius-xs: 4px;
   --radius-sm: 6px;

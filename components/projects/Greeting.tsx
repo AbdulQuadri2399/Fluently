@@ -13,7 +13,7 @@ export function Greeting({ name }: { name: string }) {
           ? now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })
           : null}
       </p>
-      <h1 className="h-9 text-page font-semibold tracking-[-0.03em]">
+      <h1 className="h-9 font-reading text-page font-medium tracking-[-0.02em]">
         {now ? greeting(now, name) : null}
       </h1>
     </div>
