@@ -63,7 +63,7 @@ type Props = {
   loadEmailPreview?: (nodeId: string) => Promise<EmailPreviewData | null>;
 };
 
-/** Lane names stay pinned at the top while the canvas pans (AC22.12), numbered (DS12). */
+/** Lane names stay pinned at the top while the canvas pans (AC22.12), with card counts (DS27). */
 function LaneStrip({
   viewport,
   counts,
@@ -78,10 +78,9 @@ function LaneStrip({
       data-testid="lane-strip"
       className="pointer-events-none absolute inset-x-0 top-0 z-10 h-11 overflow-hidden border-b border-line bg-paper"
     >
-      {LANES.map((lane, i) => (
+      {LANES.map((lane) => (
         <LaneHeader
           key={lane}
-          number={i + 1}
           name={laneNames[lane]!}
           count={counts.get(lane) ?? 0}
           countLabel={c.laneCount(counts.get(lane) ?? 0)}

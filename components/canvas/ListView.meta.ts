@@ -9,7 +9,7 @@ export const listViewMeta = {
     category: "organisms",
     type: "navigation",
     description:
-      'The accessible alternative to the canvas: every card as a list item under numbered lane headings, each card\'s stage spelled out as "3 · Theme" (DS12).',
+      "The accessible alternative to the canvas: every card as a list item under lane headings with a card count badge (DS27).",
     path: "components/canvas/ListView.tsx",
     status: "built",
   },
@@ -43,7 +43,7 @@ export const listViewMeta = {
     exposesState: ["aria-current"],
     role: "regions with headings, lists of buttons",
     keyboardSupport: "Tab through cards; Enter opens one.",
-    screenReader: "Each lane is a region named by number and name.",
+    screenReader: "Each lane is a region named by its name and card count.",
   },
   tokens: describeTokens(tokens),
   aiHints: {

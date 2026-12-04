@@ -791,11 +791,11 @@ Format: user action → system response → resulting state (ACs).
 
 **Turning things off and undoing:** deactivating a member, removing an allowlist entry, cancelling a stage, and undoing a delete all use `[common.saveFailed]` if they fail, and leave the previous state unchanged.
 
-**Added with the design system (2026-12-02): please confirm this wording.** Lane headers, list view, run progress (DS12, DS14) and two group names.
+**Added with the design system (2026-12-02): please confirm this wording.** Lane headers, list view, run progress (DS27, DS14) and two group names.
 
 | Key | Copy |
 |---|---|
-| canvas.laneCount | "{n} card" / "{n} cards" (spoken after the lane name; the header shows "3 Themes · 4") |
+| canvas.laneCount | "{n} card" / "{n} cards" (spoken after the lane name; the header shows the number in a badge: "Themes [4]") |
 | canvas.viewLabel | "View" (spoken name of the Canvas / List switch) |
 | projects.filterLabel | "Projects to show" (spoken name of the Active / Archived switch) |
 | activity.steps | "Steps" (heading above the run's steps in *See what it's doing*) |

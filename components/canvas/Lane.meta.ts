@@ -9,16 +9,11 @@ export const laneMeta = {
     category: "molecules",
     type: "display",
     description:
-      'One stage of the tree. LaneHeader is pinned above the canvas and numbered so the stage reads without colour (DS12): "3 Themes · 4", then an add (+) button. LaneBody is the pale column the cards sit in.',
+      "One stage of the tree. LaneHeader is pinned above the canvas: the lane name, its card count in a small outlined badge, then an add (+) button. Stages aren't numbered; left-to-right order shows the sequence (DS27). LaneBody is the pale column the cards sit in.",
     path: "components/canvas/Lane.tsx",
     status: "built",
   },
   props: {
-    number: {
-      type: "number",
-      description: "The stage number, 1 to 7.",
-      required: true,
-    },
     name: {
       type: "string",
       description: "The lane name, from 03.",
@@ -45,8 +40,8 @@ export const laneMeta = {
       state: ["empty", "filled"],
     },
     purpose: {
-      "state.empty": "No cards yet: number and name only.",
-      "state.filled": "With the card count after a dot.",
+      "state.empty": "No cards yet: the name only.",
+      "state.filled": "With the card count in a badge after the name.",
     },
   },
   relationships: {
@@ -54,7 +49,7 @@ export const laneMeta = {
     commonPartners: ["Tree card", "Add card dialog", "Canvas controls"],
     role: "none; the + is a button",
     keyboardSupport: "Tab reaches the + button; Enter opens Add card.",
-    screenReader: "Reads the number, name and count in words; + by its label.",
+    screenReader: "Reads the name and the count in words; + by its label.",
   },
   tokens: describeTokens(tokens),
   aiHints: {
@@ -75,13 +70,13 @@ export const laneMeta = {
       antiPatterns: [
         {
           scenario: "Showing the stage by colour",
-          reason: "Colour alone isn't read by everyone (DS12).",
-          alternative: 'Number the lane; spell "3 · Theme" outside the canvas.',
+          reason: "Colour alone isn't read by everyone.",
+          alternative: "The lane name and its left-to-right position say the stage.",
         },
         {
-          scenario: "Repeating the lane number on every card",
-          reason: "Noise; the lane already says it.",
-          alternative: "Number only the header.",
+          scenario: "Numbering the lanes next to a count",
+          reason: "A stage number is easily read as a count (DS27).",
+          alternative: "Name plus count badge only.",
         },
       ],
     },

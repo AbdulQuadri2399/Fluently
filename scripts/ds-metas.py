@@ -226,20 +226,20 @@ C("referenceListMeta", "components/report/ReferenceList.tsx", "ReferenceList", "
   [("Numbering sources in a different order from the text", "Readers can't find them.", "Number in order of first citation.")])
 
 C("laneMeta", "components/canvas/Lane.tsx", "Lane", "molecules", "display",
-  "One stage of the tree. LaneHeader is pinned above the canvas and numbered so the stage reads without colour (DS12): \"3 Themes · 4\", then an add (+) button. LaneBody is the pale column the cards sit in.",
-  {"number": P("number", "The stage number, 1 to 7.", required=True), "name": P("string", "The lane name, from 03.", required=True),
+  "One stage of the tree. LaneHeader is pinned above the canvas: the lane name, its card count in a small outlined badge, then an add (+) button. Stages aren't numbered; left-to-right order shows the sequence (DS27). LaneBody is the pale column the cards sit in.",
+  {"name": P("string", "The lane name, from 03.", required=True),
    "count": P("number", "Cards in the lane; hidden when 0.", required=True), "countLabel": P("string", "Spoken count, e.g. \"4 cards\".", required=True),
    "addLabel": P("string", "Spoken name of +, e.g. \"Add a card to Themes\".", required=True)},
   {"state": ["empty", "filled"]},
-  {"state.empty": "No cards yet: number and name only.", "state.filled": "With the card count after a dot."},
+  {"state.empty": "No cards yet: the name only.", "state.filled": "With the card count in a badge after the name."},
   {"state.empty": "Stages not reached.", "state.filled": "Stages with cards."},
   {"mustBeParentOf": ["Tree card (in LaneBody)"], "commonPartners": ["Tree card", "Add card dialog", "Canvas controls"], "role": "none; the + is a button",
-   "keyboardSupport": "Tab reaches the + button; Enter opens Add card.", "screenReader": "Reads the number, name and count in words; + by its label."},
+   "keyboardSupport": "Tab reaches the + button; Enter opens Add card.", "screenReader": "Reads the name and the count in words; + by its label."},
   "medium", ["lane", "column", "stage", "swimlane", "header"],
   ["The seven stages of the tree"],
   [("Canvas", "Lane strip: LaneHeader × 7; canvas: LaneBody × 7 with Tree cards")],
-  [("Showing the stage by colour", "Colour alone isn't read by everyone (DS12).", "Number the lane; spell \"3 · Theme\" outside the canvas."),
-   ("Repeating the lane number on every card", "Noise; the lane already says it.", "Number only the header.")])
+  [("Showing the stage by colour", "Colour alone isn't read by everyone.", "The lane name and its left-to-right position say the stage."),
+   ("Numbering the lanes next to a count", "A stage number is easily read as a count (DS27).", "Name plus count badge only.")])
 
 C("canvasControlsMeta", "components/canvas/CanvasControls.tsx", "CanvasControls", "molecules", "interactive",
   "Zoom out, zoom in and fit, floating bottom-right of the canvas. Fit animates over 300 ms; zoom steps don't. Each button has its name as a tooltip.",
@@ -429,13 +429,13 @@ C("connectorMeta", "components/canvas/DashedEdge.tsx", "Connector", "atoms", "di
   [("Dashed lines for every link", "Dashes mean suggested (DS10).", "Solid unless suggested or running.")])
 
 C("listViewMeta", "components/canvas/ListView.tsx", "ListView", "organisms", "navigation",
-  "The accessible alternative to the canvas: every card as a list item under numbered lane headings, each card's stage spelled out as \"3 · Theme\" (DS12).",
+  "The accessible alternative to the canvas: every card as a list item under lane headings with a card count badge (DS27).",
   {"nodes": P("TreeNode[]", "All cards.", required=True), "selectedId": P("string | null", "The open card."), "onSelect": P("(id) => void", "Opens a card.", required=True)},
   {"item": ["default", "current"]},
   {"item.default": "A card.", "item.current": "The card open in the side panel."},
   {"item.default": "Default.", "item.current": "When selected."},
   {"commonPartners": ["Side panel", "Segmented control (Canvas / List)"], "exposesState": ["aria-current"], "role": "regions with headings, lists of buttons",
-   "keyboardSupport": "Tab through cards; Enter opens one.", "screenReader": "Each lane is a region named by number and name."},
+   "keyboardSupport": "Tab through cards; Enter opens one.", "screenReader": "Each lane is a region named by its name and card count."},
   "medium", ["list view", "accessible", "outline", "tree list"],
   ["Use the tree without the canvas"],
   [("Toggle", "SegmentedControl(Canvas / List) > ListView")],
