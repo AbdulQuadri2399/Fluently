@@ -428,7 +428,7 @@ Format: user action → system response → resulting state (ACs).
 | nav.settings | "Settings" |
 | nav.account | "Account" (accessible name of the account menu button) |
 | nav.main | "Main" (accessible name of the top navigation) |
-| lane.objectives / lane.evidence / lane.themes / lane.opportunities / lane.solutions / lane.wireframes / lane.tests | "Objectives" / "Evidence" / "Themes" / "Opportunities" / "Solutions" / "Wireframes" / "Tests" |
+| lane.objectives / lane.evidence / lane.themes / lane.opportunities / lane.solutions / lane.wireframes / lane.tests | "Objectives" / "Findings" *(was "Evidence", changed 2026-12-04, AC33.7)* / "Themes" / "Opportunities" / "Solutions" / "Wireframes" / "Tests" |
 | evidence.groups | "Client uploads" / "Academic papers" / "Web and market" / "Competitors" / "Reviews and forums" |
 | evidence.addSource | "Add source" |
 | evidence.addHint | "Upload a file or paste a link" |
@@ -802,6 +802,17 @@ Format: user action → system response → resulting state (ACs).
 | activity.counts | "{n} found · {m} kept" (each part only when known) |
 | activity.took | "took {m:ss}" (a finished step's time; a running step shows the time counting up) |
 | link.newTab | "(opens in a new tab)" (spoken after an external link's words) |
+
+**Added 2026-12-04 (AC33.7 to AC33.9): please confirm this wording.**
+
+| Key | Copy |
+|---|---|
+| lane.divider.researchFindings | "Research findings" |
+| lane.divider.frictionFindings | "Friction findings" |
+| lane.divider.report | "Audit Report" |
+| card.report.title | "Audit Report" |
+| card.report.summary | "{t} themes · {f} findings" |
+| card.report.open | "Open the report" |
 
 ## 8. Behavioural design notes (for Fluently's own interface)
 
