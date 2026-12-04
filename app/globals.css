@@ -560,6 +560,7 @@
   --lane-canvas: var(--canvas);
   --lane-ink: var(--ink);
   --lane-muted: var(--muted);
+  --lane-border: var(--line-strong);
   --lane-subtle: var(--soft);
 }
 

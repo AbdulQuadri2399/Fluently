@@ -30,7 +30,8 @@ export function LaneHeader({
       className="absolute top-0 flex h-11 items-center gap-1.5 px-4 text-[13px] font-medium tracking-[0.05em] text-(color:--lane-muted) [font-variant-caps:all-small-caps]"
       style={style}
     >
-      <span className="font-mono text-[12px] tabular-nums text-(color:--lane-ink) [font-variant-caps:normal]">
+      {/* The stage number sits in its own box, set apart from the name, so it isn't read as a count. */}
+      <span className="mr-1 grid h-5 min-w-5 shrink-0 place-items-center rounded-xs border px-1 font-mono text-[11px] leading-none tabular-nums [font-variant-caps:normal] border-(color:--lane-border) text-(color:--lane-ink)">
         {number}
       </span>
       <span className="truncate">{name}</span>

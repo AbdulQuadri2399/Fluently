@@ -31,9 +31,9 @@ export function ListView({
           <section key={lane} aria-labelledby={`list-${lane}`} className="grid gap-2">
             <h2
               id={`list-${lane}`}
-              className="flex gap-1.5 text-[13px] font-medium tracking-[0.05em] text-(color:--list-view-muted) [font-variant-caps:all-small-caps]"
+              className="flex items-center gap-1.5 text-[13px] font-medium tracking-[0.05em] text-(color:--list-view-muted) [font-variant-caps:all-small-caps]"
             >
-              <span className="font-mono text-[12px] tabular-nums text-(color:--list-view-ink) [font-variant-caps:normal]">
+              <span className="mr-1 grid h-5 min-w-5 shrink-0 place-items-center rounded-xs border px-1 font-mono text-[11px] leading-none tabular-nums [font-variant-caps:normal] border-(color:--list-view-border) text-(color:--list-view-ink)">
                 {i + 1}
               </span>{" "}
               {laneNames[lane]}
