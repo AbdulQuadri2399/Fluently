@@ -38,6 +38,16 @@ export function cardView(n: TreeNode, running: boolean) {
     status = data.reason ?? status;
   } else if (n.type === "opportunity") {
     status = (n.data as { summary?: string }).summary || status;
+  } else if (n.type === "finding" && (n.data as { origin?: string }).origin === "friction") {
+    const d = n.data as { part?: string; proofKind?: string; emailSubject?: string };
+    const parts = emailCopy.audit.parts as Record<string, string>;
+    const proof =
+      d.proofKind === "measured"
+        ? emailCopy.audit.proofMeasured
+        : d.proofKind === "image"
+          ? emailCopy.audit.proofImage
+          : emailCopy.audit.proofQuote;
+    status = [d.emailSubject, parts[d.part ?? ""], proof].filter(Boolean).join(" · ");
   } else if (n.type === "finding") {
     const d = n.data as { aiInference?: boolean; sources?: string[]; socialCount?: number };
     status = d.aiInference
@@ -79,7 +89,7 @@ export function cardView(n: TreeNode, running: boolean) {
     ? null
     : n.type === "opportunity"
       ? { level, of: "confidence" as const }
-      : n.type === "theme"
+      : n.type === "theme" || n.type === "finding"
         ? { level, of: "strength" as const }
         : null;
   if (n.confidence === "Low" && !tag)

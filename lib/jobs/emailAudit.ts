@@ -356,6 +356,7 @@ export async function runEmailAudit(
       .insert(kept.map((k, i) => ({ ...k, position: i })));
     if (error) return fail("crashed");
   }
+  await saveFrictionCards(db, email, kept);
   await finish({
     status: "done",
     shortlist: [
@@ -368,4 +369,77 @@ export async function runEmailAudit(
     used_measured: Boolean(render.measured),
   });
   return { status: "done", findings: kept.length, dropped: dropped.length };
+}
+
+type FindingRow = Database["public"]["Tables"]["email_findings"]["Insert"];
+
+/**
+ * AC33.7, P1.6b: each friction point becomes a card in the Findings lane, under *Friction
+ * findings*, linked from its email so themes can be built from it. A re-run replaces this email's
+ * earlier friction cards. Quotes and points read from the picture are qualitative; measured facts
+ * are quantitative (DS28).
+ */
+async function saveFrictionCards(
+  db: Db,
+  email: {
+    id: string;
+    workspace_id: string;
+    project_id: string;
+    node_id: string | null;
+    subject: string | null;
+  },
+  kept: FindingRow[],
+) {
+  const { data: old } = await db
+    .from("nodes")
+    .select("id, data")
+    .eq("project_id", email.project_id)
+    .eq("type", "finding")
+    .is("deleted_at", null);
+  const mine = (old ?? []).filter(
+    (n) => (n.data as { origin?: string; emailId?: string }).emailId === email.id,
+  );
+  if (mine.length)
+    await db
+      .from("nodes")
+      .update({ deleted_at: new Date().toISOString() })
+      .in(
+        "id",
+        mine.map((n) => n.id),
+      );
+  const friction = kept.filter((k) => k.verdict === "friction");
+  for (const [i, f] of friction.entries()) {
+    const { data: node } = await db
+      .from("nodes")
+      .insert({
+        workspace_id: email.workspace_id,
+        project_id: email.project_id,
+        type: "finding",
+        stage: "research",
+        title: f.explanation.length > 200 ? `${f.explanation.slice(0, 197)}…` : f.explanation,
+        data: {
+          origin: "friction",
+          emailId: email.id,
+          emailSubject: email.subject ?? "",
+          part: f.part,
+          lens: f.lens,
+          proofKind: f.proof_kind,
+          proofText: f.proof_text,
+          principleName: f.principle_name ?? null,
+          evidenceKind: f.proof_kind === "measured" ? "quantitative" : "qualitative",
+        },
+        confidence: f.strength ?? null,
+        provenance: "ai",
+        sort_order: 1000 + i,
+      })
+      .select("id")
+      .single();
+    if (node && email.node_id)
+      await db.from("edges").insert({
+        workspace_id: email.workspace_id,
+        project_id: email.project_id,
+        from_id: email.node_id,
+        to_id: node.id,
+      });
+  }
 }

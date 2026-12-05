@@ -1,4 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { combineKinds, defaultKind, type EvidenceKind } from "@/lib/research/evidenceKind";
 import { AiError, type AiClient } from "@/lib/ai/client";
 import { FakeAiClient } from "@/lib/ai/fake";
 import {
@@ -548,6 +549,7 @@ export async function runResearch(
     handles: string[];
     aiInference: boolean;
     stance: string;
+    evidenceKind?: EvidenceKind;
   }[] = [];
   if (findStep && findStep.status !== "done") {
     const stop = await checkpoint();
@@ -565,7 +567,7 @@ export async function runResearch(
         stage: "research",
         step: "findings",
         system:
-          "Extract findings from the sources. Each finding cites the handles (like S3) of the sources it rests on. If a finding rests on no source, mark aiInference true. Never cite anything not listed.",
+          "Extract findings from the sources. Each finding cites the handles (like S3) of the sources it rests on. If a finding rests on no source, mark aiInference true. Never cite anything not listed. For each cited source, add a sourceNote: one plain line on what that source says about the finding, and its kind: qualitative (what people say, observe or report in their own words) or quantitative (what was measured or counted).",
         prompt: `Brief: ${brief}\n\nResearch questions:\n${questions.join("\n")}\n\nSources:\n${usable.map((s) => `${s.handle} [${s.source_type}] ${s.title}: ${s.excerpt ?? ""}`).join("\n")}`,
         schema: findingsSchema,
         settings,
@@ -599,8 +601,11 @@ export async function runResearch(
       .eq("project_id", projectId)
       .in("type", ["finding", "theme", "opportunity", "gap"])
       .in("provenance", run.replace_human ? ["ai", "ai_edited", "human"] : ["ai"])
+      // Friction findings belong to the email audits (P1.6b); research doesn't replace them.
+      .or("data->>origin.is.null,data->>origin.neq.friction")
       .is("deleted_at", null);
     const stanceOf = new Map(out.findings.map((f) => [f.text, f.stance]));
+    const findingNotes = new Map(out.findings.map((f) => [f.text, f.sourceNotes ?? []]));
     const byHandle = new Map((allSources ?? []).map((s) => [s.handle, s]));
     for (const [i, f] of checked.kept.entries()) {
       const types = [
@@ -609,6 +614,19 @@ export async function runResearch(
       const social = f.sourceHandles.filter(
         (h) => byHandle.get(h)?.source_type === "social",
       ).length;
+      // AC33.8, DS28: what each source says and its kind; the finding's kind comes from them.
+      const noteOf = new Map((findingNotes.get(f.text) ?? []).map((n) => [n.handle, n]));
+      const sourceNotes = f.sourceHandles.map((h) => {
+        const src = byHandle.get(h);
+        const note = noteOf.get(h);
+        return {
+          handle: h,
+          title: src?.title ?? h,
+          says: note?.says ?? "",
+          kind: note?.kind ?? defaultKind(src?.source_type ?? "desk"),
+        };
+      });
+      const evidenceKind = f.aiInference ? undefined : combineKinds(sourceNotes.map((n) => n.kind));
       const { data: node } = await db
         .from("nodes")
         .insert({
@@ -623,6 +641,8 @@ export async function runResearch(
             aiInference: f.aiInference,
             stance: stanceOf.get(f.text) ?? "neutral",
             socialCount: social,
+            sourceNotes,
+            ...(evidenceKind ? { evidenceKind } : {}),
           },
           provenance: "ai",
           stage_run_id: runId,
@@ -639,6 +659,7 @@ export async function runResearch(
           handles: f.sourceHandles,
           aiInference: f.aiInference,
           stance: stanceOf.get(f.text) ?? "neutral",
+          evidenceKind,
         });
         if (cardId && f.sourceHandles.length) {
           await db.from("edges").insert({
@@ -664,15 +685,45 @@ export async function runResearch(
       .is("deleted_at", null)
       .order("sort_order");
     findingNodes = (existing ?? []).map((n) => {
-      const d = n.data as { sources?: string[]; aiInference?: boolean; stance?: string };
+      const d = n.data as {
+        sources?: string[];
+        aiInference?: boolean;
+        stance?: string;
+        evidenceKind?: EvidenceKind;
+      };
       return {
         id: n.id,
         text: n.title,
         handles: d.sources ?? [],
         aiInference: Boolean(d.aiInference),
         stance: d.stance ?? "neutral",
+        evidenceKind: d.evidenceKind,
       };
     });
+  }
+
+  // AC33.3 (changed 2026-12-04): themes are drawn from research findings and the emails'
+  // friction findings together, so friction cards join the list the synthesis step reads.
+  {
+    const { data: friction } = await db
+      .from("nodes")
+      .select("id, title, data")
+      .eq("project_id", projectId)
+      .eq("type", "finding")
+      .eq("data->>origin", "friction")
+      .is("deleted_at", null)
+      .order("sort_order");
+    const have = new Set(findingNodes.map((f) => f.id));
+    for (const n of friction ?? [])
+      if (!have.has(n.id))
+        findingNodes.push({
+          id: n.id,
+          text: n.title,
+          handles: [],
+          aiInference: false,
+          stance: "contradicts",
+          evidenceKind: (n.data as { evidenceKind?: EvidenceKind }).evidenceKind,
+        });
   }
 
   // ---- Themes, opportunities, gaps, external principles (AC12.5, AC12.6, AC12.9, AC13.x). ----
@@ -750,6 +801,9 @@ export async function runResearch(
             summary: t.summary,
             confidenceReason: strength.reason,
             sourceCount: themeHandles.length,
+            ...(combineKinds(linked.map((f) => f.evidenceKind))
+              ? { evidenceKind: combineKinds(linked.map((f) => f.evidenceKind)) }
+              : {}),
           },
           confidence: strength.level,
           provenance: "ai",

@@ -20,6 +20,7 @@ import {
   StackIcon,
   TargetIcon,
   WarningCircleIcon,
+  WarningIcon,
 } from "@phosphor-icons/react/dist/ssr";
 import { Handle, Position, type NodeProps, type Node } from "@xyflow/react";
 import type { ComponentType, ReactNode } from "react";
@@ -146,6 +147,40 @@ function Expanded({
   if (node.type === "source" && evidence?.some((g) => Array.isArray(g.items))) {
     return <EvidenceExpanded groups={evidence} onAddSource={onAddSource} />;
   }
+  if (node.type === "finding") {
+    const f = node.data as {
+      origin?: string;
+      sourceNotes?: { handle: string; title: string; says: string }[];
+      proofKind?: string;
+      proofText?: string;
+      principleName?: string | null;
+    };
+    // AC33.8: what each source says about this finding.
+    if (f.sourceNotes?.length)
+      return (
+        <ul className="grid gap-2 border-t border-(color:--tree-card-border) pt-2.5 text-caption">
+          {f.sourceNotes.map((sn) => (
+            <li key={sn.handle} className="grid grid-cols-[auto_1fr] gap-x-2 gap-y-0.5">
+              <span className="row-span-2 h-fit rounded-xs bg-(--tree-card-info-bg) px-1 font-mono text-[10.5px] text-(color:--tree-card-info)">
+                {sn.handle}
+              </span>
+              <span className="font-medium text-(color:--tree-card-fg)">{sn.title}</span>
+              {sn.says ? <span className="text-(color:--tree-card-muted)">{sn.says}</span> : null}
+            </li>
+          ))}
+        </ul>
+      );
+    // A friction finding: its proof (a quote, a part read from the picture, or a measured fact).
+    if (f.origin === "friction" && f.proofText)
+      return (
+        <div className="grid gap-1 border-t border-(color:--tree-card-border) pt-2.5 text-caption">
+          {f.principleName ? (
+            <span className="font-medium text-(color:--tree-card-fg)">{f.principleName}</span>
+          ) : null}
+          <span className="text-(color:--tree-card-muted)">“{f.proofText}”</span>
+        </div>
+      );
+  }
   const d = node.data as {
     reasons?: { rule: string; reason: string }[];
     reason?: string;
@@ -235,7 +270,10 @@ export function CardBody({
   loadEmail?: (nodeId: string) => Promise<EmailPreviewData | null>;
 }) {
   const v = cardView(node, running);
-  const Icon = ICONS[node.type] ?? BookOpenIcon;
+  const Icon =
+    (node.data as { origin?: string }).origin === "friction"
+      ? WarningIcon
+      : (ICONS[node.type] ?? BookOpenIcon);
   const attached = attachment(node);
   const rs = runState(node, running);
   const stale = v.markers.find((m) => m.kind === "stale");

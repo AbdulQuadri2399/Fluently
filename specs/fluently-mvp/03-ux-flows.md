@@ -813,6 +813,8 @@ Format: user action → system response → resulting state (ACs).
 | card.report.title | "Audit Report" |
 | card.report.summary | "{t} themes · {f} findings" |
 | card.report.open | "Open the report" |
+| card.type.friction | "Friction" (type label on a friction finding) |
+| evidence.kind | "Qualitative" / "Quantitative" / "Mixed" (AC33.10) |
 
 ## 8. Behavioural design notes (for Fluently's own interface)
 

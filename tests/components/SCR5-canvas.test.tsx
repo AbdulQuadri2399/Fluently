@@ -97,7 +97,7 @@ describe("SCR5 canvas", () => {
     const strip = screen.getByTestId("lane-strip");
     for (const name of [
       "Objectives",
-      "Evidence",
+      "Findings",
       "Themes",
       "Opportunities",
       "Solutions",
@@ -205,7 +205,7 @@ describe("SCR5 canvas", () => {
     );
     for (const lane of [
       "Objectives",
-      "Evidence",
+      "Findings",
       "Themes",
       "Opportunities",
       "Solutions",

@@ -226,7 +226,7 @@ C("referenceListMeta", "components/report/ReferenceList.tsx", "ReferenceList", "
   [("Numbering sources in a different order from the text", "Readers can't find them.", "Number in order of first citation.")])
 
 C("laneMeta", "components/canvas/Lane.tsx", "Lane", "molecules", "display",
-  "One stage of the tree. LaneHeader is pinned above the canvas: the lane name, its card count in a small outlined badge, then an add (+) button. Stages aren't numbered; left-to-right order shows the sequence (DS27). LaneBody is the pale column the cards sit in.",
+  "One stage of the tree. LaneHeader is pinned above the canvas: the lane name, its card count in a small outlined badge, then an add (+) button. Stages aren't numbered; left-to-right order shows the sequence (DS27). LaneBody is the pale column the cards sit in. LaneDivider is a dotted line with a small-caps name that splits a lane into parts (Research findings, Friction findings, Audit Report; AC33.7).",
   {"name": P("string", "The lane name, from 03.", required=True),
    "count": P("number", "Cards in the lane; hidden when 0.", required=True), "countLabel": P("string", "Spoken count, e.g. \"4 cards\".", required=True),
    "addLabel": P("string", "Spoken name of +, e.g. \"Add a card to Themes\".", required=True)},
@@ -523,4 +523,16 @@ C("evidenceKindMeta", "components/canvas/EvidenceKind.tsx", "EvidenceKind", "ato
   [("Card tags", "EvidenceKind + StrengthTag in the tags row")],
   [("A filled pill for the evidence kind", "It competes with strength and status, which are the judgements.", "Keep it outline only."),
    ("Showing kind for AI-only inference", "There are no sources to classify.", "Leave the label off.")])
+C("reportCardMeta", "components/canvas/ReportCard.tsx", "ReportCard", "molecules", "navigation",
+  "The Audit Report on the canvas (AC33.9): one solid ink card at the bottom of the Themes lane, under a dotted divider, below the themes it is built from. Opening it goes to the Report tab. Not a stored card: it can't be edited, moved or deleted.",
+  {"data": P("{ href, title, summary, open }", "Where it goes and its words, from 03 (canvasCopy.reportCard).", required=True)},
+  {"state": ["ready"]},
+  {"state.ready": "Shown once the project has themes."},
+  {"state.ready": "Automatic: the canvas adds it when there are themes."},
+  {"mustBeChildOf": ["Lane (Themes)"], "commonPartners": ["Lane divider", "Tree card (theme)"], "role": "group with a link",
+   "keyboardSupport": "Tab reaches Open the report; Enter follows it.", "screenReader": "Reads the title, the counts and the link."},
+  "low", ["report", "output", "audit report", "summary card"],
+  ["Show on the tree that the report is built from the themes"],
+  [("Themes lane", "Tree cards (themes), then LaneDivider(Audit Report), then ReportCard")],
+  [("More than one report card", "There is one report per project.", "One card; the Report tab has the rest.")])
 print("written")

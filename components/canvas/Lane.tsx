@@ -53,6 +53,24 @@ export function LaneHeader({
   );
 }
 
+/** A dotted divider naming a part of a lane: Research findings, Friction findings, Audit Report (AC33.7). */
+export function LaneDivider({ label, width }: { label: string; width: number }) {
+  return (
+    <div
+      role="separator"
+      aria-label={label}
+      className="flex h-6 items-center gap-2 text-[12px] font-semibold tracking-[0.05em] text-(color:--lane-muted) [font-variant-caps:all-small-caps]"
+      style={{ width }}
+    >
+      <span aria-hidden="true">{label}</span>
+      <span
+        aria-hidden="true"
+        className="flex-1 border-t-[1.5px] border-dashed border-(color:--lane-border)"
+      />
+    </div>
+  );
+}
+
 /** The column behind a lane's cards. */
 export function LaneBody({ width, height }: { width: number; height: number }) {
   return (

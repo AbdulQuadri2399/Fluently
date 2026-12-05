@@ -273,6 +273,7 @@ export function ProjectCanvas({
             actions.getEmailPreview ? (nodeId) => actions.getEmailPreview!({ nodeId }) : undefined
           }
           onAddSource={actions.addSource ? () => setAdding(true) : undefined}
+          reportHref={`/projects/${tree.project.id}/report`}
           onMoveAssets={
             actions.moveAssets
               ? (ids, to) =>

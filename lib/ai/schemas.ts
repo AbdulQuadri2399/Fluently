@@ -37,6 +37,18 @@ export const findingsSchema = z.object({
         sourceHandles: z.array(z.string().max(12)).max(10),
         aiInference: z.boolean(),
         stance: z.enum(["supports", "contradicts", "neutral"]),
+        // AC33.8, DS28: for each cited source, one line on what it says about this finding and
+        // whether it is qualitative (what people say) or quantitative (what was measured).
+        sourceNotes: z
+          .array(
+            z.object({
+              handle: z.string().max(12),
+              says: z.string().max(200),
+              kind: z.enum(["qualitative", "quantitative"]),
+            }),
+          )
+          .max(10)
+          .optional(),
       }),
     )
     .max(30),

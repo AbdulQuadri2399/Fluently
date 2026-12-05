@@ -14,6 +14,9 @@ import {
 import { useCallback, useMemo, useState, type KeyboardEvent } from "react";
 import {
   CARD_H,
+  CARD_W,
+  DIVIDER_H,
+  REPORT_CARD_ID,
   LANE_PAD,
   LANE_W,
   LANES,
@@ -26,13 +29,22 @@ import {
 import type { TreeEdge, TreeNode } from "@/lib/canvas/load";
 import { CanvasControls } from "./CanvasControls";
 import { canvasCopy as c, laneNames } from "./copy";
-import { LaneBody, LaneHeader } from "./Lane";
+import { LaneBody, LaneDivider, LaneHeader } from "./Lane";
+import { ReportCard, type ReportCardData } from "./ReportCard";
 import { canConnect } from "@/lib/canvas/connect";
 import type { EmailPreviewData } from "@/lib/email/service";
 import { DashedEdge } from "./DashedEdge";
 import { NodeCard, type CardData } from "./NodeCard";
 
-const nodeTypes = { card: NodeCard, lane: LaneBackground };
+function DividerNode({ data }: { data: { label: string } }) {
+  return <LaneDivider label={data.label} width={CARD_W} />;
+}
+const nodeTypes = {
+  card: NodeCard,
+  lane: LaneBackground,
+  divider: DividerNode,
+  report: ReportCard,
+};
 const edgeTypes = { dashed: DashedEdge };
 
 function LaneBackground({ data }: { data: { height: number } }) {
@@ -61,6 +73,8 @@ type Props = {
   onConnectRefused?: () => void;
   /** Email cards load their preview when expanded (phase 1). */
   loadEmailPreview?: (nodeId: string) => Promise<EmailPreviewData | null>;
+  /** Where the Audit Report card goes (AC33.9); no card without it, or before there are themes. */
+  reportHref?: string;
 };
 
 /** Lane names stay pinned at the top while the canvas pans (AC22.12), with card counts (DS27). */
@@ -110,6 +124,7 @@ function Canvas({
   onConnectNodes,
   onConnectRefused,
   loadEmailPreview,
+  reportHref,
 }: Props) {
   const rf = useReactFlow();
   // While a line is being dragged, cards that can't accept it fade (AC30.2).
@@ -133,22 +148,44 @@ function Canvas({
   );
 
   // Cards below an expanded card move down: the layout uses each card's measured height.
+  const themeIds = useMemo(() => nodes.filter((n) => n.type === "theme").map((n) => n.id), [nodes]);
   const placed = useMemo(
     () =>
-      layoutTree(
-        nodes.map((n) => ({
+      layoutTree([
+        ...nodes.map((n) => ({
           id: n.id,
           type: n.type,
           sortOrder: n.sortOrder,
           createdAt: n.createdAt,
           height: sizes[n.id]?.height,
+          // AC33.7: findings split into research and friction parts of the Findings lane.
+          ...(n.type === "finding"
+            ? {
+                group:
+                  (n.data as { origin?: string }).origin === "friction"
+                    ? ("friction" as const)
+                    : ("research" as const),
+              }
+            : {}),
         })),
-      ),
-    [nodes, sizes],
+        ...(reportHref && themeIds.length
+          ? [
+              {
+                id: REPORT_CARD_ID,
+                type: "report",
+                sortOrder: 0,
+                createdAt: "",
+                height: sizes[REPORT_CARD_ID]?.height,
+                group: "report" as const,
+              },
+            ]
+          : []),
+      ]),
+    [nodes, sizes, reportHref, themeIds],
   );
   const laneCounts = useMemo(() => {
     const m = new Map<string, number>();
-    for (const p of placed) m.set(p.lane, (m.get(p.lane) ?? 0) + 1);
+    for (const p of placed) if (p.id !== REPORT_CARD_ID) m.set(p.lane, (m.get(p.lane) ?? 0) + 1);
     return m;
   }, [placed]);
 
@@ -177,36 +214,70 @@ function Canvas({
       ...(sizes[`lane-${lane}`] ? { measured: sizes[`lane-${lane}`] } : {}),
     }));
     const byId = new Map(nodes.map((n) => [n.id, n]));
-    const cards: Node<CardData>[] = placed.map((p) => {
-      const added = fresh.added.indexOf(p.id);
-      return {
+    const dividers: Node[] = placed
+      .filter((p) => p.divider)
+      .map((p) => ({
+        id: `divider-${p.id}`,
+        type: "divider",
+        position: { x: p.x, y: p.y - DIVIDER_H + 4 },
+        data: { label: c.dividers[p.divider!] },
+        draggable: false,
+        selectable: false,
+        focusable: false,
+        // React Flow shows a node once its measured size is passed back in.
+        ...(sizes[`divider-${p.id}`] ? { measured: sizes[`divider-${p.id}`] } : {}),
+      }));
+    const findingCount = nodes.filter((n) => n.type === "finding").length;
+    const report: Node<ReportCardData>[] = placed
+      .filter((p) => p.id === REPORT_CARD_ID)
+      .map((p) => ({
         id: p.id,
-        type: "card",
-        position: { x: p.x, y: dragged[p.id] ?? p.y },
+        type: "report",
+        position: { x: p.x, y: p.y },
         data: {
-          node: byId.get(p.id)!,
-          running,
-          isNew: added >= 0,
-          delayMs: Math.min(Math.max(added, 0), 4) * 40,
-          dimmed:
-            (tracePath ? !tracePath.has(p.id) : false) ||
-            (connecting !== null &&
-              p.id !== connecting &&
-              !canConnect(typeOfNode.get(connecting) ?? "", typeOfNode.get(p.id) ?? "")),
-          canConnect: Boolean(onConnectNodes),
-          loadEmail: byId.get(p.id)!.type === "email" ? loadEmailPreview : undefined,
-          expanded: expanded.has(p.id),
-          onToggle: toggle,
-          onAddSource: byId.get(p.id)!.type === "source" ? onAddSource : undefined,
-          onMoveAssets: byId.get(p.id)!.type === "asset_set" ? onMoveAssets : undefined,
+          href: reportHref ?? "",
+          title: c.reportCard.title,
+          summary: c.reportCard.summary(themeIds.length, findingCount),
+          open: c.reportCard.open,
         },
-        selected: p.id === selectedId || Boolean(multiIds?.has(p.id)),
-        ariaLabel: byId.get(p.id)!.title,
+        draggable: false,
+        selectable: false,
         ...(sizes[p.id] ? { measured: sizes[p.id] } : {}),
-      };
-    });
-    return [...lanes, ...cards];
+      }));
+    const cards: Node<CardData>[] = placed
+      .filter((p) => p.id !== REPORT_CARD_ID)
+      .map((p) => {
+        const added = fresh.added.indexOf(p.id);
+        return {
+          id: p.id,
+          type: "card",
+          position: { x: p.x, y: dragged[p.id] ?? p.y },
+          data: {
+            node: byId.get(p.id)!,
+            running,
+            isNew: added >= 0,
+            delayMs: Math.min(Math.max(added, 0), 4) * 40,
+            dimmed:
+              (tracePath ? !tracePath.has(p.id) : false) ||
+              (connecting !== null &&
+                p.id !== connecting &&
+                !canConnect(typeOfNode.get(connecting) ?? "", typeOfNode.get(p.id) ?? "")),
+            canConnect: Boolean(onConnectNodes),
+            loadEmail: byId.get(p.id)!.type === "email" ? loadEmailPreview : undefined,
+            expanded: expanded.has(p.id),
+            onToggle: toggle,
+            onAddSource: byId.get(p.id)!.type === "source" ? onAddSource : undefined,
+            onMoveAssets: byId.get(p.id)!.type === "asset_set" ? onMoveAssets : undefined,
+          },
+          selected: p.id === selectedId || Boolean(multiIds?.has(p.id)),
+          ariaLabel: byId.get(p.id)!.title,
+          ...(sizes[p.id] ? { measured: sizes[p.id] } : {}),
+        };
+      });
+    return [...lanes, ...dividers, ...cards, ...report];
   }, [
+    reportHref,
+    themeIds,
     placed,
     nodes,
     running,
@@ -252,7 +323,13 @@ function Canvas({
     const next: Record<string, number> = {};
     const measured: Record<string, { width: number; height: number }> = {};
     for (const ch of changes.toArray()) {
-      if (ch.type === "position" && ch.position && !ch.id.startsWith("lane-"))
+      if (
+        ch.type === "position" &&
+        ch.position &&
+        !ch.id.startsWith("lane-") &&
+        !ch.id.startsWith("divider-") &&
+        ch.id !== REPORT_CARD_ID
+      )
         next[ch.id] = Math.max(TOP, ch.position.y);
       if (ch.type === "dimensions" && ch.dimensions) measured[ch.id] = ch.dimensions;
     }
@@ -279,7 +356,7 @@ function Canvas({
   function onKeyDown(e: KeyboardEvent<HTMLDivElement>) {
     const el = (e.target as HTMLElement).closest<HTMLElement>(".react-flow__node");
     const id = el?.dataset.id;
-    if (!id || id.startsWith("lane-")) return;
+    if (!id || id.startsWith("lane-") || id.startsWith("divider-") || id === REPORT_CARD_ID) return;
     if (e.key === "Enter") {
       e.preventDefault();
       onSelect(id);
@@ -315,7 +392,8 @@ function Canvas({
         onNodesChange={onNodesChange}
         onNodeDragStop={onDragStop}
         onNodeClick={(e, n) => {
-          if (n.id.startsWith("lane-")) return;
+          if (n.id.startsWith("lane-") || n.id.startsWith("divider-") || n.id === REPORT_CARD_ID)
+            return;
           if ((e.shiftKey || e.metaKey || e.ctrlKey) && onToggleMulti) onToggleMulti(n.id);
           else onSelect(n.id);
         }}

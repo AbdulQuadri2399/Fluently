@@ -2,7 +2,7 @@
 // specs/fluently-mvp/03-ux-flows.md section 7.
 export const laneNames: Record<string, string> = {
   objectives: "Objectives",
-  evidence: "Evidence",
+  evidence: "Findings",
   themes: "Themes",
   opportunities: "Opportunities",
   solutions: "Solutions",
@@ -205,6 +205,17 @@ export const canvasCopy = {
     failed: "Couldn't save. Check your connection and try again.",
   },
   frictionLabel: "Friction",
+  dividers: {
+    research: "Research findings",
+    friction: "Friction findings",
+    report: "Audit Report",
+  },
+  reportCard: {
+    title: "Audit Report",
+    summary: (themes: number, findings: number) =>
+      `${themes} ${themes === 1 ? "theme" : "themes"} · ${findings} ${findings === 1 ? "finding" : "findings"}`,
+    open: "Open the report",
+  },
   evidenceKind: { qualitative: "Qualitative", quantitative: "Quantitative", mixed: "Mixed" },
   labels: {
     aiInference: "AI independent inference",

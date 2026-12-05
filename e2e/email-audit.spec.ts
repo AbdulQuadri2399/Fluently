@@ -68,4 +68,13 @@ test("Quick audit: run it on an email, read the findings, then add measured fact
   await expect(outside).toBeVisible({ timeout: 60_000 });
   await expect(outside.getByText(/Measured:/).first()).toBeVisible();
   await expect(audit.getByText(/No phone picture was used/)).toHaveCount(0);
+
+  // P1.6b (AC33.7): the friction points are now cards under *Friction findings* in the Findings lane.
+  await page.keyboard.press("Escape");
+  await expect(page.locator('[role="separator"][aria-label="Friction findings"]')).toBeAttached();
+  const friction = page
+    .locator(".react-flow__node")
+    .filter({ has: page.getByTestId("card-type").filter({ hasText: "Friction" }) });
+  await expect(friction.first()).toBeAttached();
+  await expect(friction.first()).toContainText("Welcome to Examplebank");
 });

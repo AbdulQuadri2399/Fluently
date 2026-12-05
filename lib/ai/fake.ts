@@ -198,6 +198,14 @@ export function fakeQuestions(business: string, behavioural: string): QuestionsO
   };
 }
 
+const FAKE_SAYS: Record<string, string> = {
+  paper: "A controlled study: effort rises as people near the end.",
+  upload: "The client's data: most people stop at this step.",
+  desk: "A market report puts the biggest drop-off here.",
+  competitor: "A competitor shows each step and lets people come back later.",
+  social: "People describe this in their own words in reviews.",
+};
+
 /** Made-up findings: one or two per kind of source, citing real handles from this run. */
 export function fakeFindings(sources: SourceRef[]): FindingsOutput {
   const of = (type: string) => sources.filter((s) => s.type === type).map((s) => s.handle);
@@ -212,7 +220,21 @@ export function fakeFindings(sources: SourceRef[]): FindingsOutput {
     handles: string[],
     stance: "supports" | "contradicts" | "neutral" = "supports",
   ) => {
-    if (handles.length) findings.push({ text, sourceHandles: handles, aiInference: false, stance });
+    if (handles.length)
+      findings.push({
+        text,
+        sourceHandles: handles,
+        aiInference: false,
+        stance,
+        sourceNotes: handles.map((h) => {
+          const type = sources.find((s) => s.handle === h)?.type ?? "desk";
+          return {
+            handle: h,
+            says: FAKE_SAYS[type] ?? "Backs this finding.",
+            kind: type === "social" || type === "competitor" ? "qualitative" : "quantitative",
+          };
+        }),
+      });
   };
   add("People speed up when they can see how close they are to finishing.", papers.slice(0, 1));
   add("Every extra step in the check loses a share of people.", [

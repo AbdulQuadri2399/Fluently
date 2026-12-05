@@ -33,7 +33,7 @@ test("SCR5 tree: brief → ethics → canvas → research runs live → list vie
   const strip = page.getByTestId("lane-strip");
   for (const lane of [
     "Objectives",
-    "Evidence",
+    "Findings",
     "Themes",
     "Opportunities",
     "Solutions",
@@ -71,5 +71,5 @@ test("SCR5 tree: brief → ethics → canvas → research runs live → list vie
   await expect(page).toHaveURL(/node=/);
   await shoot(page, "SCR7-default");
   await page.getByRole("button", { name: "List view" }).click();
-  await expect(page.getByRole("heading", { name: "Evidence" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /^Findings/ })).toBeVisible();
 });

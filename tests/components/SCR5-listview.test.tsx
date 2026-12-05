@@ -38,7 +38,7 @@ describe("SCR5 list view (NFR3)", () => {
     ];
     render(<ListView nodes={nodes} running={false} selectedId={null} onSelect={onSelect} />);
     expect(screen.getByRole("heading", { name: /^Objectives/ })).toBeInTheDocument();
-    const evidence = screen.getByRole("region", { name: /^Evidence/ });
+    const evidence = screen.getByRole("region", { name: /^Findings/ });
     const item = within(evidence).getByRole("button", { name: /Academic papers · 12 found/ });
     expect(item).toHaveTextContent("Source");
     expect(item).toHaveTextContent(c.markers.stale);

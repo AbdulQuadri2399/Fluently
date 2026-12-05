@@ -19,6 +19,10 @@ export const LANE_PAD = 16;
 export const CARD_H = 76;
 export const LANE_W = CARD_W + LANE_PAD * 2;
 export const TOP = 60;
+/** Room for a dotted divider above the first card of a group (AC33.7). */
+export const DIVIDER_H = 36;
+/** The Audit Report card's id on the canvas (AC33.9); it isn't a stored card. */
+export const REPORT_CARD_ID = "report-card";
 
 const LANE_OF_TYPE: Record<string, Lane> = {
   objective: "objectives",
@@ -30,6 +34,7 @@ const LANE_OF_TYPE: Record<string, Lane> = {
   finding: "evidence",
   reference: "evidence",
   theme: "themes",
+  report: "themes",
   opportunity: "opportunities",
   gap: "opportunities",
   recommendation: "solutions",
@@ -61,8 +66,20 @@ export type LayoutInput = {
   sortOrder: number;
   createdAt: string;
   height?: number;
+  /** A divided part of its lane: research or friction findings, the report (AC33.7, AC33.9). */
+  group?: "research" | "friction" | "report";
 };
-export type Placed = { id: string; lane: Lane; x: number; y: number; index: number };
+export type Placed = {
+  id: string;
+  lane: Lane;
+  x: number;
+  y: number;
+  index: number;
+  /** Set on the first card of a group: a dotted divider with this group's name sits above it. */
+  divider?: "research" | "friction" | "report";
+};
+
+const GROUP_ORDER: Record<string, number> = { research: 1, friction: 2, report: 9 };
 
 export function layoutTree(nodes: LayoutInput[]): Placed[] {
   const byLane = new Map<Lane, LayoutInput[]>();
@@ -75,12 +92,24 @@ export function layoutTree(nodes: LayoutInput[]): Placed[] {
     const list = (byLane.get(lane) ?? []).sort(
       (a, b) =>
         (TYPE_ORDER[a.type] ?? 9) - (TYPE_ORDER[b.type] ?? 9) ||
+        (GROUP_ORDER[a.group ?? ""] ?? 0) - (GROUP_ORDER[b.group ?? ""] ?? 0) ||
         a.sortOrder - b.sortOrder ||
         a.createdAt.localeCompare(b.createdAt),
     );
     let y = TOP;
+    let group: string | undefined;
     list.forEach((n, index) => {
-      placed.push({ id: n.id, lane, x: laneX(lane) + LANE_PAD, y, index });
+      const divider = n.group && n.group !== group ? n.group : undefined;
+      group = n.group;
+      if (divider) y += DIVIDER_H;
+      placed.push({
+        id: n.id,
+        lane,
+        x: laneX(lane) + LANE_PAD,
+        y,
+        index,
+        ...(divider ? { divider } : {}),
+      });
       y += (n.height ?? CARD_H) + CARD_GAP;
     });
   }

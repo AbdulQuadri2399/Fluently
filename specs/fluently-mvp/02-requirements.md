@@ -142,7 +142,7 @@ As a strategist, I want findings grouped into themes and opportunities, each lin
 - **AC12.8** WHEN a member opens *Citation check* on the Audit Report THE SYSTEM SHALL list every citation with its stored record and a link, so 20 can be spot-checked (NFR4).
 - **AC12.10** WHEN a member adds a source from the Evidence card (upload or link) after research THE SYSTEM SHALL store it as a source, mark themes built from Evidence as Out of date, and offer *Regenerate stale*. *(Added 2026-11-17.)*
 - **AC12.11** THE SYSTEM SHALL give each theme a strength of High, Med or Low using the AC12.6 rule over the sources of its findings, computed in code, and show the reason as for opportunities. *(Added 2026-11-17 from icebox IB7.)*
-- **AC12.12** WHEREVER confidence or strength is shown (cards, details panel, decision panel, Audit Report) THE SYSTEM SHALL use the same pastel tags: High green, Med amber, Low red, each with its word so colour is never the only signal. *(Added 2026-11-17 from icebox IB7.)*
+- **AC12.12** WHEREVER confidence or strength is shown (cards, details panel, decision panel, Audit Report) THE SYSTEM SHALL use the same tag: signal bars (High three, Med two, Low one) beside the word, in solid green, amber or red, so colour is never the only signal. *(Added 2026-11-17 from icebox IB7; pastel pills replaced by signal bars 2026-12-05, owner, DS28.)*
 - **AC12.9** WHERE a principle from research is not in the toolkit THE SYSTEM SHALL show it as `External principle, not yet in toolkit` with its source, and add it to a "Toolkit candidates" list in SCR11 for the team's Pending Insights review.
 
 ### US13: Evidence gaps (Must) — JS2, JS5
@@ -208,7 +208,8 @@ As a strategist, I want one report that compares the emails with the evidence, a
 - **AC33.6** THE SYSTEM SHALL report, for every test run, the AI cost and machine time. Phase 1 success checks: (1) at least 2 of 3 reports rated as good as or better than the team's own, (2) zero made-up citations or quotes in a spot-check of 20, (3) review and fixing takes under half the by-hand time (by-hand: about 1 hour for a toolkit-only email audit, 2 to 3 hours with research).
 - **AC33.7** *(added 2026-12-04)* THE SYSTEM SHALL name the second lane *Findings* (was *Evidence*) and divide it with dotted dividers: the *Research sources* card on top, then *Research findings*, then *Friction findings* (one card per friction point from the emails' audits, each linked to its email and to the themes it feeds).
 - **AC33.8** *(added 2026-12-04)* A research finding card SHALL say in one or two lines what its sources agree on, with the source count beneath ("3 sources"); expanding it SHALL list those sources, each with a one-line summary of what it says.
-- **AC33.9** *(added 2026-12-04)* THE SYSTEM SHALL show the Audit Report on the canvas as one card at the bottom of the *Themes* lane, under a dotted divider *Audit Report*, linked from the themes; opening it goes to the Report tab.
+- **AC33.9** *(added 2026-12-04)* THE SYSTEM SHALL show the Audit Report on the canvas as one card at the bottom of the *Themes* lane, under a dotted divider *Audit Report*, below the themes it is built from; opening it goes to the Report tab.
+- **AC33.10** *(added 2026-12-05, owner)* Each source cited by a finding SHALL be labelled qualitative (what people say) or quantitative (what was measured) by the AI as it writes the finding, starting from the source's kind (reviews, competitors, toolkit qualitative; the rest quantitative). A finding or theme SHALL show its kind as an outline label with an icon: *Qualitative*, *Quantitative* or *Mixed* (sources of both kinds). Friction findings are quantitative when measured, qualitative otherwise. AI independent inference has no kind.
 
 ---
 

@@ -1,0 +1,12 @@
+{
+  "report-card": {
+    "action": {
+      "$type": "color",
+      "$value": "{action.bg}"
+    },
+    "on-action": {
+      "$type": "color",
+      "$value": "{text.on-action}"
+    }
+  }
+}

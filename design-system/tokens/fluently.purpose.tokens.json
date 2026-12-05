@@ -298,22 +298,12 @@
   "ease": {
     "out": {
       "$type": "cubicBezier",
-      "$value": [
-        0.23,
-        1,
-        0.32,
-        1
-      ],
+      "$value": [0.23, 1, 0.32, 1],
       "$description": "Things arriving or responding"
     },
     "loop": {
       "$type": "cubicBezier",
-      "$value": [
-        0.45,
-        0,
-        0.55,
-        1
-      ],
+      "$value": [0.45, 0, 0.55, 1],
       "$description": "Repeating loaders (spinners, progress, placeholders): eases in and out each cycle"
     }
   },

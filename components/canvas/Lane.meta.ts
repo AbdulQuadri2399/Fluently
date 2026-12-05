@@ -9,7 +9,7 @@ export const laneMeta = {
     category: "molecules",
     type: "display",
     description:
-      "One stage of the tree. LaneHeader is pinned above the canvas: the lane name, its card count in a small outlined badge, then an add (+) button. Stages aren't numbered; left-to-right order shows the sequence (DS27). LaneBody is the pale column the cards sit in.",
+      "One stage of the tree. LaneHeader is pinned above the canvas: the lane name, its card count in a small outlined badge, then an add (+) button. Stages aren't numbered; left-to-right order shows the sequence (DS27). LaneBody is the pale column the cards sit in. LaneDivider is a dotted line with a small-caps name that splits a lane into parts (Research findings, Friction findings, Audit Report; AC33.7).",
     path: "components/canvas/Lane.tsx",
     status: "built",
   },

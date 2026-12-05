@@ -52,6 +52,7 @@ import { segmentedControlMeta } from "@/components/ui/segmented-control.meta";
 import { selectMeta } from "@/components/ui/select.meta";
 import { textLinkMeta } from "@/components/ui/text-link.meta";
 import { evidenceKindMeta } from "@/components/canvas/EvidenceKind.meta";
+import { reportCardMeta } from "@/components/canvas/ReportCard.meta";
 import type { ComponentMeta } from "./schema";
 
 /**
@@ -113,6 +114,7 @@ export const registry: ComponentMeta[] = [
   selectMeta,
   textLinkMeta,
   evidenceKindMeta,
+  reportCardMeta,
 ];
 
 /** The short list agents scan first (design-system/metadata/index.json). */

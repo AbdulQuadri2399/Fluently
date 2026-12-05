@@ -89,6 +89,43 @@ describe("J8 email audit", () => {
     expect(usage.at(-1)).toMatchObject({ step: "email_audit", success: true });
   });
 
+  it("P1.6b: each friction point becomes a Findings card linked from its email; a re-run replaces them", async () => {
+    const emailId = await nextEmail("Friction cards");
+    await runEmailAudit(db, fake, { emailId });
+    const friction = (await findings(emailId)).filter((r) => r.verdict === "friction");
+    const { data: email } = await adminClient()
+      .from("emails")
+      .select("node_id")
+      .eq("id", emailId)
+      .single();
+    const cards = async () =>
+      (
+        await adminClient()
+          .from("nodes")
+          .select("id, type, data, confidence")
+          .eq("project_id", projectId)
+          .eq("type", "finding")
+          .is("deleted_at", null)
+      ).data!.filter((n) => (n.data as { emailId?: string }).emailId === emailId);
+    const first = await cards();
+    expect(first).toHaveLength(friction.length);
+    expect(friction.length).toBeGreaterThan(0);
+    for (const n of first) {
+      const d = n.data as { origin: string; evidenceKind: string; part: string };
+      expect(d.origin).toBe("friction");
+      expect(["qualitative", "quantitative"]).toContain(d.evidenceKind);
+    }
+    const { data: links } = await adminClient()
+      .from("edges")
+      .select("to_id")
+      .eq("from_id", email!.node_id!);
+    expect(first.every((n) => links!.some((l) => l.to_id === n.id))).toBe(true);
+    await runEmailAudit(db, fake, { emailId });
+    const again = await cards();
+    expect(again).toHaveLength(friction.length);
+    expect(again.some((n) => first.some((f) => f.id === n.id))).toBe(false);
+  });
+
   it("shortlist is about 20 and the audit lists the principles it used", async () => {
     expect(keys.length).toBeGreaterThan(20);
     const emailId = await nextEmail();

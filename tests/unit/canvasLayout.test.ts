@@ -1,5 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { CARD_GAP, CARD_H, laneOf, LANES, layoutTree, nextFocus, TOP } from "@/lib/canvas/layout";
+import {
+  CARD_GAP,
+  CARD_H,
+  DIVIDER_H,
+  laneOf,
+  LANES,
+  layoutTree,
+  nextFocus,
+  REPORT_CARD_ID,
+  TOP,
+} from "@/lib/canvas/layout";
 
 const n = (id: string, type: string, sortOrder = 0, createdAt = "2026-11-17T10:00:00Z") => ({
   id,
@@ -61,5 +71,46 @@ describe("tree layout (D24)", () => {
     expect(nextFocus(placed, "o1", "ArrowDown")).toBe("o2");
     expect(nextFocus(placed, "o1", "ArrowUp")).toBe("o1");
     expect(nextFocus(placed, "t1", "ArrowRight")).toBe("t1");
+  });
+});
+
+describe("Findings lane parts (AC33.7, AC33.9)", () => {
+  it("research findings, then friction findings, each under its own divider; the report last in Themes", () => {
+    const at = (
+      id: string,
+      type: string,
+      sortOrder: number,
+      group?: "research" | "friction" | "report",
+    ) => ({
+      id,
+      type,
+      sortOrder,
+      createdAt: "2026-12-05T00:00:00Z",
+      ...(group ? { group } : {}),
+    });
+    const placed = layoutTree([
+      at("fr", "finding", 1000, "friction"),
+      at("src", "source", 0),
+      at("rf1", "finding", 10, "research"),
+      at("rf2", "finding", 11, "research"),
+      at("th", "theme", 0),
+      at(REPORT_CARD_ID, "report", 0, "report"),
+    ]);
+    const lane = (l: string) =>
+      placed.filter((p) => p.lane === l).map((p) => [p.id, p.divider ?? ""]);
+    expect(lane("evidence")).toEqual([
+      ["src", ""],
+      ["rf1", "research"],
+      ["rf2", ""],
+      ["fr", "friction"],
+    ]);
+    expect(lane("themes")).toEqual([
+      ["th", ""],
+      [REPORT_CARD_ID, "report"],
+    ]);
+    const y = (id: string) => placed.find((p) => p.id === id)!.y;
+    // A divider adds room above the first card of its part.
+    expect(y("rf1") - y("src")).toBe(CARD_H + CARD_GAP + DIVIDER_H);
+    expect(y("rf2") - y("rf1")).toBe(CARD_H + CARD_GAP);
   });
 });
