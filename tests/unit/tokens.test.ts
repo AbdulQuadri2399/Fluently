@@ -56,6 +56,29 @@ describe.each([
     expect(contrast(vars[fg] ?? "", vars[bg] ?? "")).toBeGreaterThanOrEqual(4.5);
   });
 
+  // DS28: livelier colours. Type labels and evidence-kind labels are text on cards (4.5:1); the
+  // type icon sits on its tile (3:1, a graphic); solid status pills carry white or dark text.
+  const types = [
+    "source",
+    "finding",
+    "friction",
+    "theme",
+    "objective",
+    "email",
+    "opportunity",
+    "neutral",
+  ];
+  it.each(types)("type %s: label on a card >= 4.5:1, icon on its tile >= 3:1", (t) => {
+    expect(contrast(vars[`type-${t}`] ?? "", vars["surface"] ?? "")).toBeGreaterThanOrEqual(4.5);
+    expect(contrast(vars[`type-${t}`] ?? "", vars[`type-${t}-bg`] ?? "")).toBeGreaterThanOrEqual(3);
+  });
+  it.each(["qualitative", "quantitative", "mixed"])("kind %s on a card >= 4.5:1", (k) => {
+    expect(contrast(vars[`kind-${k}`] ?? "", vars["surface"] ?? "")).toBeGreaterThanOrEqual(4.5);
+  });
+  it.each(["ok", "warn", "bad", "info"])("text on a solid %s pill >= 4.5:1", (s) => {
+    expect(contrast(vars["on-status"] ?? "", vars[s] ?? "")).toBeGreaterThanOrEqual(4.5);
+  });
+
   it("connecting lines (wire) have >= 3:1 on the canvas", () => {
     expect(contrast(vars["wire"] ?? "", vars["canvas"] ?? "")).toBeGreaterThanOrEqual(3);
   });

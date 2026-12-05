@@ -12,19 +12,39 @@
   --line: #e6e1d6;
   --line-strong: #d6cfc0;
   --field: #8f8778;
-  --wire: #8a8274;
   --ink: #1d1b17;
   --muted: #6b655a;
-  --action: #1d1b17;
   --on-action: #ffffff;
-  --ok: #2f6b3a;
+  --action: #1d1b17;
+  --info: #2b4fd6;
+  --info-bg: #e6ecff;
+  --ok: #147a3a;
   --ok-bg: #e9f1e6;
-  --warn: #85600d;
+  --warn: #ae5008;
   --warn-bg: #f8efd6;
-  --bad: #9a3324;
+  --bad: #c2261d;
   --bad-bg: #f9e7e3;
-  --info: #2f4f7a;
-  --info-bg: #e8eef6;
+  --on-status: #ffffff;
+  --wire: #8a8274;
+  --type-source: #5a5248;
+  --type-source-bg: #ebe6db;
+  --type-finding: #0f7b6c;
+  --type-finding-bg: #d8f0ea;
+  --type-friction: #c2410c;
+  --type-friction-bg: #fde3d3;
+  --type-theme: #6d28d9;
+  --type-theme-bg: #ece3fd;
+  --type-objective: #2b4fd6;
+  --type-objective-bg: #e6ecff;
+  --type-email: #be185d;
+  --type-email-bg: #fce4ef;
+  --type-opportunity: #a16207;
+  --type-opportunity-bg: #fdf0c9;
+  --type-neutral: #5a5248;
+  --type-neutral-bg: #ebe6db;
+  --kind-qualitative: #0e7490;
+  --kind-quantitative: #4338ca;
+  --kind-mixed: #a21caf;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -36,19 +56,39 @@
     --line: #34312b;
     --line-strong: #47433b;
     --field: #78715f;
-    --wire: #8d8678;
     --ink: #ece8df;
     --muted: #a8a193;
-    --action: #ece8df;
     --on-action: #161512;
-    --ok: #93c89c;
+    --action: #ece8df;
+    --info: #8fa8ff;
+    --info-bg: #1d2647;
+    --ok: #34c26a;
     --ok-bg: #1e2a20;
-    --warn: #e0bd6a;
+    --warn: #f0a33a;
     --warn-bg: #312812;
-    --bad: #ee9f92;
+    --bad: #ff6b5e;
     --bad-bg: #3a1f1a;
-    --info: #9db8de;
-    --info-bg: #1c2633;
+    --on-status: #161512;
+    --wire: #8d8678;
+    --type-source: #c9c1b1;
+    --type-source-bg: #2f2c25;
+    --type-finding: #4fd1b8;
+    --type-finding-bg: #123a33;
+    --type-friction: #fb8a4c;
+    --type-friction-bg: #40210f;
+    --type-theme: #b79bff;
+    --type-theme-bg: #2c2147;
+    --type-objective: #8fa8ff;
+    --type-objective-bg: #1d2647;
+    --type-email: #f472b6;
+    --type-email-bg: #3d1228;
+    --type-opportunity: #facc15;
+    --type-opportunity-bg: #3a2e08;
+    --type-neutral: #c9c1b1;
+    --type-neutral-bg: #2f2c25;
+    --kind-qualitative: #5fd0e6;
+    --kind-quantitative: #a5a3ff;
+    --kind-mixed: #ef7fe8;
   }
 }
 
@@ -76,12 +116,12 @@
 /* Hover colours for filled buttons (03-tokens.md: action.bg-hover, status.bad-hover). */
 :root {
   --action-hover: #33302a;
-  --bad-hover: #82291c;
+  --bad-hover: #a51f17;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     --action-hover: #d9d4c9;
-    --bad-hover: #f3b3a8;
+    --bad-hover: #ff8a80;
   }
 }
 
@@ -131,12 +171,9 @@
 /* Strength tag (components/canvas/StrengthTag.tokens.json, AC12.12, DS10). */
 :root {
   --strength-tag-high-fg: var(--ok);
-  --strength-tag-high-bg: var(--ok-bg);
   --strength-tag-med-fg: var(--warn);
-  --strength-tag-med-bg: var(--warn-bg);
   --strength-tag-low-fg: var(--bad);
-  --strength-tag-low-bg: var(--bad-bg);
-  --strength-tag-radius: 999px;
+  --strength-tag-track: var(--line-strong);
   --strength-tag-font-size: 12px;
 }
 
@@ -207,6 +244,22 @@
 
 /* Tree card (components/canvas/NodeCard.tokens.json) */
 :root {
+  --tree-card-type-source: var(--type-source);
+  --tree-card-type-source-bg: var(--type-source-bg);
+  --tree-card-type-finding: var(--type-finding);
+  --tree-card-type-finding-bg: var(--type-finding-bg);
+  --tree-card-type-friction: var(--type-friction);
+  --tree-card-type-friction-bg: var(--type-friction-bg);
+  --tree-card-type-theme: var(--type-theme);
+  --tree-card-type-theme-bg: var(--type-theme-bg);
+  --tree-card-type-objective: var(--type-objective);
+  --tree-card-type-objective-bg: var(--type-objective-bg);
+  --tree-card-type-email: var(--type-email);
+  --tree-card-type-email-bg: var(--type-email-bg);
+  --tree-card-type-opportunity: var(--type-opportunity);
+  --tree-card-type-opportunity-bg: var(--type-opportunity-bg);
+  --tree-card-type-neutral: var(--type-neutral);
+  --tree-card-type-neutral-bg: var(--type-neutral-bg);
   --tree-card-bg: var(--surface);
   --tree-card-fg: var(--ink);
   --tree-card-muted: var(--muted);
@@ -278,15 +331,12 @@
 /* Badge (components/ui/badge.tokens.json) */
 :root {
   --badge-accent: var(--info);
-  --badge-accent-bg: var(--info-bg);
   --badge-bad: var(--bad);
-  --badge-bad-bg: var(--bad-bg);
   --badge-canvas: var(--canvas);
+  --badge-on-status: var(--on-status);
   --badge-ink: var(--ink);
   --badge-ok: var(--ok);
-  --badge-ok-bg: var(--ok-bg);
   --badge-warn: var(--warn);
-  --badge-warn-bg: var(--warn-bg);
 }
 
 /* Skeleton (components/ui/skeleton.tokens.json) */
@@ -614,6 +664,16 @@
   --phone-frame-secondary: var(--device-secondary);
   --phone-frame-bar: var(--device-bar);
   --phone-frame-notch: var(--device-notch);
+}
+
+/* EvidenceKind (components/canvas/EvidenceKind.tokens.json) */
+:root {
+  --evidence-kind-qualitative: var(--kind-qualitative);
+  --evidence-kind-qualitative-line: color-mix(in oklab, var(--kind-qualitative) 45%, transparent);
+  --evidence-kind-quantitative: var(--kind-quantitative);
+  --evidence-kind-quantitative-line: color-mix(in oklab, var(--kind-quantitative) 45%, transparent);
+  --evidence-kind-mixed: var(--kind-mixed);
+  --evidence-kind-mixed-line: color-mix(in oklab, var(--kind-mixed) 45%, transparent);
 }
 
 @theme inline {

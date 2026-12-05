@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 
 /**
  * Two badge kinds (03b section 6, the user's note T5):
- * - status: fully rounded, icon + words, pastel tone (Strong, Passed, Weak evidence, Flagged)
+ * - status: fully rounded, icon + words, a solid fill with white text (DS28: no pastels)
  * - type: 4 px corners, no icon, neutral (Behavioural, Business, Progress feedback)
  * Meaning is always carried by the words, never colour alone.
  */
@@ -18,10 +18,10 @@ const badgeVariants = cva(
       },
       tone: {
         neutral: "",
-        ok: "bg-(--badge-ok-bg) text-(color:--badge-ok)",
-        warn: "bg-(--badge-warn-bg) text-(color:--badge-warn)",
-        bad: "bg-(--badge-bad-bg) text-(color:--badge-bad)",
-        info: "bg-(--badge-accent-bg) text-(color:--badge-accent)",
+        ok: "bg-(--badge-ok) text-(color:--badge-on-status)",
+        warn: "bg-(--badge-warn) text-(color:--badge-on-status)",
+        bad: "bg-(--badge-bad) text-(color:--badge-on-status)",
+        info: "bg-(--badge-accent) text-(color:--badge-on-status)",
       },
     },
     compoundVariants: [

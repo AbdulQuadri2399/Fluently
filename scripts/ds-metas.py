@@ -509,4 +509,18 @@ C("iconMeta", "components/ui/icon.tsx", "Icon", "atoms", "display",
   ["Every icon in the app"],
   [("Button with icon", "Button > Icon(sm) + label")],
   [("Mixing icon sets or weights", "It looks careless.", "Phosphor regular only.")])
+C("evidenceKindMeta", "components/canvas/EvidenceKind.tsx", "EvidenceKind", "atoms", "display",
+  "What kind of evidence a finding or theme rests on (DS28): an outline-only label with an icon on the left. Qualitative (speech bubble: what people say), quantitative (bar chart: what was measured) or mixed (pie: both).",
+  {"kind": P("enum", "Which kind.", values=["qualitative", "quantitative", "mixed"], required=True),
+   "label": P("string", "The word, from 03 (canvasCopy.evidenceKind).", required=True)},
+  {"kind": ["qualitative", "quantitative", "mixed"]},
+  {"kind.qualitative": "All its sources are what people say: reviews, forums, interviews, quotes.", "kind.quantitative": "All its sources are measured: data, experiments, measured email facts.", "kind.mixed": "Some of each."},
+  {"kind.qualitative": "Every source labelled qualitative.", "kind.quantitative": "Every source labelled quantitative.", "kind.mixed": "Sources of both kinds."},
+  {"commonPartners": ["Strength tag", "Tree card", "Findings list"], "role": "none (inline text)", "keyboardSupport": "Not focusable.",
+   "screenReader": "Read as its word; the icon is hidden."},
+  "medium", ["qualitative", "quantitative", "mixed", "evidence type", "label", "ghost pill"],
+  ["Findings and themes on the canvas"],
+  [("Card tags", "EvidenceKind + StrengthTag in the tags row")],
+  [("A filled pill for the evidence kind", "It competes with strength and status, which are the judgements.", "Keep it outline only."),
+   ("Showing kind for AI-only inference", "There are no sources to classify.", "Leave the label off.")])
 print("written")

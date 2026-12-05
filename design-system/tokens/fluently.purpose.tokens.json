@@ -126,19 +126,19 @@
   "accent": {
     "default": {
       "$type": "color",
-      "$value": "#2f4f7a",
+      "$value": "#2b4fd6",
       "$description": "Citations, links, information",
       "$extensions": {
-        "fluently.dark": "#9db8de",
+        "fluently.dark": "#8fa8ff",
         "fluently.css": "--info"
       }
     },
     "subtle": {
       "$type": "color",
-      "$value": "#e8eef6",
+      "$value": "#e6ecff",
       "$description": "Citation card, info background",
       "$extensions": {
-        "fluently.dark": "#1c2633",
+        "fluently.dark": "#1d2647",
         "fluently.css": "--info-bg"
       }
     }
@@ -146,10 +146,10 @@
   "status": {
     "ok": {
       "$type": "color",
-      "$value": "#2f6b3a",
+      "$value": "#147a3a",
       "$description": "Done, passed",
       "$extensions": {
-        "fluently.dark": "#93c89c",
+        "fluently.dark": "#34c26a",
         "fluently.css": "--ok"
       }
     },
@@ -164,10 +164,10 @@
     },
     "warn": {
       "$type": "color",
-      "$value": "#85600d",
+      "$value": "#ae5008",
       "$description": "Attention, out of date",
       "$extensions": {
-        "fluently.dark": "#e0bd6a",
+        "fluently.dark": "#f0a33a",
         "fluently.css": "--warn"
       }
     },
@@ -182,10 +182,10 @@
     },
     "bad": {
       "$type": "color",
-      "$value": "#9a3324",
+      "$value": "#c2261d",
       "$description": "Errors, flagged, delete",
       "$extensions": {
-        "fluently.dark": "#ee9f92",
+        "fluently.dark": "#ff6b5e",
         "fluently.css": "--bad"
       }
     },
@@ -200,11 +200,20 @@
     },
     "bad-hover": {
       "$type": "color",
-      "$value": "#82291c",
+      "$value": "#a51f17",
       "$description": "Delete button hover",
       "$extensions": {
-        "fluently.dark": "#f3b3a8",
+        "fluently.dark": "#ff8a80",
         "fluently.css": "--bad-hover"
+      }
+    },
+    "on": {
+      "$type": "color",
+      "$value": "#ffffff",
+      "$description": "Text on a solid status fill (status pills)",
+      "$extensions": {
+        "fluently.dark": "#161512",
+        "fluently.css": "--on-status"
       }
     }
   },
@@ -289,12 +298,22 @@
   "ease": {
     "out": {
       "$type": "cubicBezier",
-      "$value": [0.23, 1, 0.32, 1],
+      "$value": [
+        0.23,
+        1,
+        0.32,
+        1
+      ],
       "$description": "Things arriving or responding"
     },
     "loop": {
       "$type": "cubicBezier",
-      "$value": [0.45, 0, 0.55, 1],
+      "$value": [
+        0.45,
+        0,
+        0.55,
+        1
+      ],
       "$description": "Repeating loaders (spinners, progress, placeholders): eases in and out each cycle"
     }
   },
@@ -524,6 +543,183 @@
       "$description": "Dynamic island and home bar",
       "$extensions": {
         "fluently.css": "--device-notch"
+      }
+    }
+  },
+  "kind": {
+    "$description": "Evidence kind (DS28): the outline label on findings and themes. Words and icon carry the meaning.",
+    "qualitative": {
+      "$type": "color",
+      "$value": "#0e7490",
+      "$description": "Qualitative evidence",
+      "$extensions": {
+        "fluently.dark": "#5fd0e6",
+        "fluently.css": "--kind-qualitative"
+      }
+    },
+    "quantitative": {
+      "$type": "color",
+      "$value": "#4338ca",
+      "$description": "Quantitative evidence",
+      "$extensions": {
+        "fluently.dark": "#a5a3ff",
+        "fluently.css": "--kind-quantitative"
+      }
+    },
+    "mixed": {
+      "$type": "color",
+      "$value": "#a21caf",
+      "$description": "Mixed evidence",
+      "$extensions": {
+        "fluently.dark": "#ef7fe8",
+        "fluently.css": "--kind-mixed"
+      }
+    }
+  },
+  "card": {
+    "$description": "Card-type colours (DS28): the icon tile and type label of each tree card. Colour is never the only signal: the icon and the type name say the same.",
+    "source": {
+      "$type": "color",
+      "$value": "#5a5248",
+      "$description": "Research sources (icon and label)",
+      "$extensions": {
+        "fluently.dark": "#c9c1b1",
+        "fluently.css": "--type-source"
+      }
+    },
+    "source-bg": {
+      "$type": "color",
+      "$value": "#ebe6db",
+      "$description": "Research sources (icon tile)",
+      "$extensions": {
+        "fluently.dark": "#2f2c25",
+        "fluently.css": "--type-source-bg"
+      }
+    },
+    "finding": {
+      "$type": "color",
+      "$value": "#0f7b6c",
+      "$description": "Research findings (icon and label)",
+      "$extensions": {
+        "fluently.dark": "#4fd1b8",
+        "fluently.css": "--type-finding"
+      }
+    },
+    "finding-bg": {
+      "$type": "color",
+      "$value": "#d8f0ea",
+      "$description": "Research findings (icon tile)",
+      "$extensions": {
+        "fluently.dark": "#123a33",
+        "fluently.css": "--type-finding-bg"
+      }
+    },
+    "friction": {
+      "$type": "color",
+      "$value": "#c2410c",
+      "$description": "Friction findings from email audits (icon and label)",
+      "$extensions": {
+        "fluently.dark": "#fb8a4c",
+        "fluently.css": "--type-friction"
+      }
+    },
+    "friction-bg": {
+      "$type": "color",
+      "$value": "#fde3d3",
+      "$description": "Friction findings from email audits (icon tile)",
+      "$extensions": {
+        "fluently.dark": "#40210f",
+        "fluently.css": "--type-friction-bg"
+      }
+    },
+    "theme": {
+      "$type": "color",
+      "$value": "#6d28d9",
+      "$description": "Themes (icon and label)",
+      "$extensions": {
+        "fluently.dark": "#b79bff",
+        "fluently.css": "--type-theme"
+      }
+    },
+    "theme-bg": {
+      "$type": "color",
+      "$value": "#ece3fd",
+      "$description": "Themes (icon tile)",
+      "$extensions": {
+        "fluently.dark": "#2c2147",
+        "fluently.css": "--type-theme-bg"
+      }
+    },
+    "objective": {
+      "$type": "color",
+      "$value": "#2b4fd6",
+      "$description": "Objectives and the brief (icon and label)",
+      "$extensions": {
+        "fluently.dark": "#8fa8ff",
+        "fluently.css": "--type-objective"
+      }
+    },
+    "objective-bg": {
+      "$type": "color",
+      "$value": "#e6ecff",
+      "$description": "Objectives and the brief (icon tile)",
+      "$extensions": {
+        "fluently.dark": "#1d2647",
+        "fluently.css": "--type-objective-bg"
+      }
+    },
+    "email": {
+      "$type": "color",
+      "$value": "#be185d",
+      "$description": "Emails and current assets (icon and label)",
+      "$extensions": {
+        "fluently.dark": "#f472b6",
+        "fluently.css": "--type-email"
+      }
+    },
+    "email-bg": {
+      "$type": "color",
+      "$value": "#fce4ef",
+      "$description": "Emails and current assets (icon tile)",
+      "$extensions": {
+        "fluently.dark": "#3d1228",
+        "fluently.css": "--type-email-bg"
+      }
+    },
+    "opportunity": {
+      "$type": "color",
+      "$value": "#a16207",
+      "$description": "Opportunities (icon and label)",
+      "$extensions": {
+        "fluently.dark": "#facc15",
+        "fluently.css": "--type-opportunity"
+      }
+    },
+    "opportunity-bg": {
+      "$type": "color",
+      "$value": "#fdf0c9",
+      "$description": "Opportunities (icon tile)",
+      "$extensions": {
+        "fluently.dark": "#3a2e08",
+        "fluently.css": "--type-opportunity-bg"
+      }
+    },
+    "neutral": {
+      "$type": "color",
+      "$value": "#5a5248",
+      "$description": "Ethics, gaps and anything else (icon and label)",
+      "$extensions": {
+        "fluently.dark": "#c9c1b1",
+        "fluently.css": "--type-neutral"
+      }
+    },
+    "neutral-bg": {
+      "$type": "color",
+      "$value": "#ebe6db",
+      "$description": "Ethics, gaps and anything else (icon tile)",
+      "$extensions": {
+        "fluently.dark": "#2f2c25",
+        "fluently.css": "--type-neutral-bg"
       }
     }
   }

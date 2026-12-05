@@ -1,4 +1,6 @@
+import { describeTokens } from "@/lib/design-system/describeTokens";
 import type { ComponentMeta } from "@/lib/design-system/schema";
+import tokens from "./NodeCard.tokens.json";
 
 /** TreeCard's description for AI agents (specs/design-system/05, 06-motion.md). */
 export const treeCardMeta = {
@@ -82,30 +84,7 @@ export const treeCardMeta = {
     screenReader:
       "Reads the title, the status line and markers as words; the status circle reads its state; the type icon is hidden.",
   },
-  tokens: {
-    color: {
-      bg: "tree-card.bg",
-      fg: "tree-card.fg",
-      muted: "tree-card.muted",
-      border: "tree-card.border",
-      subtle: "tree-card.subtle",
-      selected: "tree-card.selected",
-      halo: "tree-card.halo",
-      error: "tree-card.error",
-      attention: "tree-card.attention",
-      "attention-bg": "tree-card.attention-bg",
-      "error-bg": "tree-card.error-bg",
-      info: "tree-card.info",
-      "info-bg": "tree-card.info-bg",
-      "neutral-bg": "tree-card.neutral-bg",
-      handle: "tree-card.handle",
-      "spinner-track": "tree-card.spinner-track",
-      "spinner-arc": "tree-card.spinner-arc",
-    },
-    opacity: {
-      "dimmed-opacity": "tree-card.dimmed-opacity",
-    },
-  },
+  tokens: describeTokens(tokens),
   aiHints: {
     priority: "high",
     keywords: [

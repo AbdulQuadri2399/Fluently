@@ -4,17 +4,9 @@
       "$type": "color",
       "$value": "{accent.default}"
     },
-    "accent-bg": {
-      "$type": "color",
-      "$value": "{accent.subtle}"
-    },
     "bad": {
       "$type": "color",
       "$value": "{status.bad}"
-    },
-    "bad-bg": {
-      "$type": "color",
-      "$value": "{status.bad-bg}"
     },
     "canvas": {
       "$type": "color",
@@ -28,17 +20,13 @@
       "$type": "color",
       "$value": "{status.ok}"
     },
-    "ok-bg": {
-      "$type": "color",
-      "$value": "{status.ok-bg}"
-    },
     "warn": {
       "$type": "color",
       "$value": "{status.warn}"
     },
-    "warn-bg": {
+    "on-status": {
       "$type": "color",
-      "$value": "{status.warn-bg}"
+      "$value": "{status.on}"
     }
   }
 }

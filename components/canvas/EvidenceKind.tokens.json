@@ -1,0 +1,31 @@
+{
+  "evidence-kind": {
+    "qualitative": {
+      "$type": "color",
+      "$value": "{kind.qualitative}"
+    },
+    "qualitative-line": {
+      "$type": "color",
+      "$value": "{kind.qualitative}",
+      "$description": "Outline, drawn at 45% so the label stays light"
+    },
+    "quantitative": {
+      "$type": "color",
+      "$value": "{kind.quantitative}"
+    },
+    "quantitative-line": {
+      "$type": "color",
+      "$value": "{kind.quantitative}",
+      "$description": "Outline, drawn at 45% so the label stays light"
+    },
+    "mixed": {
+      "$type": "color",
+      "$value": "{kind.mixed}"
+    },
+    "mixed-line": {
+      "$type": "color",
+      "$value": "{kind.mixed}",
+      "$description": "Outline, drawn at 45% so the label stays light"
+    }
+  }
+}

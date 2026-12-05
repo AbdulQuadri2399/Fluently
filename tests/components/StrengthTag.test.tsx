@@ -4,19 +4,20 @@ import { StrengthTag } from "@/components/canvas/StrengthTag";
 import { cardView } from "@/lib/canvas/card";
 import type { TreeNode } from "@/lib/canvas/load";
 
-// AC12.12: one pastel tag style for strength and confidence, always with the word.
+// AC12.12, DS28: signal bars and the word, in a solid colour per level.
 describe("StrengthTag", () => {
   it.each([
-    ["High", "--strength-tag-high-bg", "●●●"],
-    ["Med", "--strength-tag-med-bg", "●●○"],
-    ["Low", "--strength-tag-low-bg", "●○○"],
-  ] as const)("%s uses %s, its word and the dots %s", (level, bg, dots) => {
+    ["High", "--strength-tag-high-fg", 3],
+    ["Med", "--strength-tag-med-fg", 2],
+    ["Low", "--strength-tag-low-fg", 1],
+  ] as const)("%s uses %s, its word and %i filled bars", (level, fg, on) => {
     render(<StrengthTag level={level} of="confidence" />);
     const tag = screen.getByText(`${level} confidence`).closest("[data-level]")!;
-    expect(tag.className).toContain(bg);
-    // The dots are a second signal besides colour, hidden from screen readers (the word is read).
-    const glyph = tag.querySelector("[aria-hidden='true']")!;
-    expect(glyph.textContent).toBe(dots);
+    expect(tag.className).toContain(fg);
+    // The bars are a second signal besides colour, hidden from screen readers (the word is read).
+    const bars = tag.querySelector("[aria-hidden='true']")!;
+    expect(bars.querySelectorAll("i")).toHaveLength(3);
+    expect(bars.querySelectorAll("i[data-on]")).toHaveLength(on);
   });
 
   it("themes say strength, opportunities say confidence", () => {

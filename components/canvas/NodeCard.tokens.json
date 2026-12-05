@@ -71,6 +71,70 @@
     "dimmed-opacity": {
       "$type": "number",
       "$value": "{opacity.dimmed}"
+    },
+    "type-source": {
+      "$type": "color",
+      "$value": "{card.source}"
+    },
+    "type-source-bg": {
+      "$type": "color",
+      "$value": "{card.source-bg}"
+    },
+    "type-finding": {
+      "$type": "color",
+      "$value": "{card.finding}"
+    },
+    "type-finding-bg": {
+      "$type": "color",
+      "$value": "{card.finding-bg}"
+    },
+    "type-friction": {
+      "$type": "color",
+      "$value": "{card.friction}"
+    },
+    "type-friction-bg": {
+      "$type": "color",
+      "$value": "{card.friction-bg}"
+    },
+    "type-theme": {
+      "$type": "color",
+      "$value": "{card.theme}"
+    },
+    "type-theme-bg": {
+      "$type": "color",
+      "$value": "{card.theme-bg}"
+    },
+    "type-objective": {
+      "$type": "color",
+      "$value": "{card.objective}"
+    },
+    "type-objective-bg": {
+      "$type": "color",
+      "$value": "{card.objective-bg}"
+    },
+    "type-email": {
+      "$type": "color",
+      "$value": "{card.email}"
+    },
+    "type-email-bg": {
+      "$type": "color",
+      "$value": "{card.email-bg}"
+    },
+    "type-opportunity": {
+      "$type": "color",
+      "$value": "{card.opportunity}"
+    },
+    "type-opportunity-bg": {
+      "$type": "color",
+      "$value": "{card.opportunity-bg}"
+    },
+    "type-neutral": {
+      "$type": "color",
+      "$value": "{card.neutral}"
+    },
+    "type-neutral-bg": {
+      "$type": "color",
+      "$value": "{card.neutral-bg}"
     }
   }
 }

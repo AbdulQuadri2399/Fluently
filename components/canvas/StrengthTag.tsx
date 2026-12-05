@@ -3,7 +3,7 @@ import { canvasCopy as c } from "./copy";
 
 export type Level = "High" | "Med" | "Low";
 
-const DOTS: Record<Level, string> = { High: "●●●", Med: "●●○", Low: "●○○" };
+const BARS: Record<Level, number> = { High: 3, Med: 2, Low: 1 };
 const KEY = { High: "high", Med: "med", Low: "low" } as const;
 
 export function strengthLabel(level: Level, of: "confidence" | "strength") {
@@ -11,9 +11,10 @@ export function strengthLabel(level: Level, of: "confidence" | "strength") {
 }
 
 /**
- * AC12.12, DS10: one pastel tag everywhere (High green, Med amber, Low red) with the word and a dot
- * shape, so colour is never the only signal. Uses only its own tokens (StrengthTag.tokens.json);
- * see StrengthTag.meta.ts.
+ * AC12.12, DS28: strength and confidence as signal bars (three rising bars, as many filled as the
+ * level: High 3, Med 2, Low 1) beside the word, in a solid green, amber or red. The bars are a
+ * second signal besides colour; the word is what screen readers hear. No pastel fill.
+ * Uses only its own tokens (StrengthTag.tokens.json); see StrengthTag.meta.ts.
  */
 export function StrengthTag({
   level,
@@ -26,19 +27,28 @@ export function StrengthTag({
   className?: string;
 }) {
   const k = KEY[level];
+  const on = BARS[level];
   return (
     <span
       data-level={level}
+      data-bars={on}
       className={cn(
-        "inline-flex items-center gap-1.5 whitespace-nowrap rounded-(--strength-tag-radius) py-px pr-2 pl-1.5 text-(length:--strength-tag-font-size) font-medium",
-        k === "high" && "bg-(--strength-tag-high-bg) text-(color:--strength-tag-high-fg)",
-        k === "med" && "bg-(--strength-tag-med-bg) text-(color:--strength-tag-med-fg)",
-        k === "low" && "bg-(--strength-tag-low-bg) text-(color:--strength-tag-low-fg)",
+        "inline-flex items-center gap-1.5 whitespace-nowrap text-(length:--strength-tag-font-size) font-semibold",
+        k === "high" && "text-(color:--strength-tag-high-fg)",
+        k === "med" && "text-(color:--strength-tag-med-fg)",
+        k === "low" && "text-(color:--strength-tag-low-fg)",
         className,
       )}
     >
-      <span aria-hidden="true" className="text-[0.7em] tracking-[0.08em]">
-        {DOTS[level]}
+      <span aria-hidden="true" className="inline-flex h-3 items-end gap-0.5">
+        {[5, 8, 12].map((h, i) => (
+          <i
+            key={h}
+            data-on={i < on || undefined}
+            className="w-[3px] rounded-[1px] bg-(--strength-tag-track) data-on:bg-current"
+            style={{ height: h }}
+          />
+        ))}
       </span>
       <span>{strengthLabel(level, of)}</span>
     </span>

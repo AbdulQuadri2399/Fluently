@@ -1,39 +1,27 @@
 {
   "strength-tag": {
-    "$description": "Strength tag's component-scoped tokens (AC12.12, DS10).",
+    "$description": "Strength tag (DS28): signal bars plus the word in a solid colour; no fill.",
     "high": {
       "fg": {
         "$type": "color",
         "$value": "{evidence.high}"
-      },
-      "bg": {
-        "$type": "color",
-        "$value": "{evidence.high-bg}"
       }
     },
     "med": {
       "fg": {
         "$type": "color",
         "$value": "{evidence.med}"
-      },
-      "bg": {
-        "$type": "color",
-        "$value": "{evidence.med-bg}"
       }
     },
     "low": {
       "fg": {
         "$type": "color",
         "$value": "{evidence.low}"
-      },
-      "bg": {
-        "$type": "color",
-        "$value": "{evidence.low-bg}"
       }
     },
-    "radius": {
-      "$type": "dimension",
-      "$value": "{radius.full}"
+    "track": {
+      "$type": "color",
+      "$value": "{border.strong}"
     },
     "font-size": {
       "$type": "dimension",

@@ -32,6 +32,7 @@ import { cn } from "@/lib/utils";
 import { StatusCircle } from "@/components/ui/status-circle";
 import { runState } from "@/lib/canvas/runState";
 import { AttachmentStrip } from "./AttachmentStrip";
+import { EvidenceKind, type EvidenceKindValue } from "./EvidenceKind";
 import { StrengthTag } from "./StrengthTag";
 import { canvasCopy as c } from "./copy";
 import { ASSET_MIME, AssetsExpanded, type AssetThumb } from "./AssetsExpanded";
@@ -57,6 +58,41 @@ const ICONS: Record<string, ComponentType<{ className?: string; "aria-hidden"?: 
   test_plan: FlaskIcon,
   reference: LinkIcon,
 };
+
+/** Card-type colours (DS28): the icon tile and the type label. The icon and the words say the same. */
+type Tone =
+  "source" | "finding" | "friction" | "theme" | "objective" | "email" | "opportunity" | "neutral";
+const TILE: Record<Tone, string> = {
+  source: "bg-(--tree-card-type-source-bg) text-(color:--tree-card-type-source)",
+  finding: "bg-(--tree-card-type-finding-bg) text-(color:--tree-card-type-finding)",
+  friction: "bg-(--tree-card-type-friction-bg) text-(color:--tree-card-type-friction)",
+  theme: "bg-(--tree-card-type-theme-bg) text-(color:--tree-card-type-theme)",
+  objective: "bg-(--tree-card-type-objective-bg) text-(color:--tree-card-type-objective)",
+  email: "bg-(--tree-card-type-email-bg) text-(color:--tree-card-type-email)",
+  opportunity: "bg-(--tree-card-type-opportunity-bg) text-(color:--tree-card-type-opportunity)",
+  neutral: "bg-(--tree-card-type-neutral-bg) text-(color:--tree-card-type-neutral)",
+};
+const LABEL: Record<Tone, string> = {
+  source: "text-(color:--tree-card-type-source)",
+  finding: "text-(color:--tree-card-type-finding)",
+  friction: "text-(color:--tree-card-type-friction)",
+  theme: "text-(color:--tree-card-type-theme)",
+  objective: "text-(color:--tree-card-type-objective)",
+  email: "text-(color:--tree-card-type-email)",
+  opportunity: "text-(color:--tree-card-type-opportunity)",
+  neutral: "text-(color:--tree-card-type-neutral)",
+};
+export function toneOf(node: TreeNode): Tone {
+  const t = node.type;
+  if (t === "finding")
+    return (node.data as { origin?: string }).origin === "friction" ? "friction" : "finding";
+  if (t === "source" || t === "reference") return "source";
+  if (t === "objective") return "objective";
+  if (t === "email" || t === "asset_set") return "email";
+  if (t === "theme") return "theme";
+  if (t === "opportunity") return "opportunity";
+  return "neutral";
+}
 
 const MARKER_TONE: Record<Marker["kind"], string> = {
   stale: "bg-(--tree-card-attention-bg) text-(color:--tree-card-attention)",
@@ -203,6 +239,9 @@ export function CardBody({
   const attached = attachment(node);
   const rs = runState(node, running);
   const stale = v.markers.find((m) => m.kind === "stale");
+  const tone = toneOf(node);
+  const typeLabel = tone === "friction" ? c.frictionLabel : v.typeLabel;
+  const kind = (node.data as { evidenceKind?: EvidenceKindValue }).evidenceKind;
   const others = v.markers.filter((m) => m.kind !== "stale");
   return (
     <div
@@ -221,7 +260,8 @@ export function CardBody({
       <div className="flex gap-3">
         <span
           aria-hidden="true"
-          className="grid size-[30px] shrink-0 place-items-center rounded-sm border border-(color:--tree-card-border) bg-(--tree-card-subtle) text-(color:--tree-card-muted)"
+          data-tone={tone}
+          className={cn("grid size-[30px] shrink-0 place-items-center rounded-md", TILE[tone])}
         >
           {v.markers.some((m) => m.kind === "running") ? (
             <span className="size-3.5 animate-spin rounded-full border-2 border-(color:--tree-card-spinner-track) border-t-(color:--tree-card-spinner-arc)" />
@@ -230,6 +270,14 @@ export function CardBody({
           )}
         </span>
         <span className="grid min-w-0 flex-1 gap-0.5">
+          {typeLabel !== v.title ? (
+            <span
+              data-testid="card-type"
+              className={cn("text-[10.5px] font-semibold tracking-[0.06em] uppercase", LABEL[tone])}
+            >
+              {typeLabel}
+            </span>
+          ) : null}
           <span className={cn("text-small font-semibold", !expanded && "line-clamp-2")}>
             {v.title}
           </span>
@@ -241,8 +289,9 @@ export function CardBody({
           >
             {v.status}
           </span>
-          {others.length || v.tag ? (
-            <span className="mt-1 flex flex-wrap gap-1">
+          {others.length || v.tag || kind ? (
+            <span className="mt-1 flex flex-wrap items-center gap-1.5">
+              {kind ? <EvidenceKind kind={kind} label={c.evidenceKind[kind]} /> : null}
               {v.tag ? <StrengthTag level={v.tag.level} of={v.tag.of} /> : null}
               {others.map((m) => (
                 <span

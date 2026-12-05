@@ -204,6 +204,8 @@ export const canvasCopy = {
     added: "Source added. What was built from Evidence is now marked out of date.",
     failed: "Couldn't save. Check your connection and try again.",
   },
+  frictionLabel: "Friction",
+  evidenceKind: { qualitative: "Qualitative", quantitative: "Quantitative", mixed: "Mixed" },
   labels: {
     aiInference: "AI independent inference",
     qualitative: (n: number) => `Qualitative signal · ${n} ${n === 1 ? "source" : "sources"}`,
