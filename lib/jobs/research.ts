@@ -755,8 +755,8 @@ export async function runResearch(
         stage: "research",
         step: "synthesis",
         system:
-          "Group the findings into themes (by index), then up to 8 opportunities (by theme index), each with candidate principles chosen only from the listed toolkit keys. For opportunities with weak or conflicting evidence, give the open question, a method from the listed services or 'Desk research', and whether answering it needs discovery research (confirm or measure what we think is happening) or generative research (explore needs and reasons we don't yet understand). List principles from sources that aren't in the toolkit as external principles.",
-        prompt: `Brief: ${brief}${run.feedback ? `\n\nThe team sent this back with feedback: ${run.feedback}` : ""}\n\nFindings:\n${findingNodes.map((f, i) => `${i}. ${f.text} [${f.handles.join(", ") || "AI inference"}]`).join("\n")}\n\nToolkit keys: ${principleKeys.join(", ")}\nServices: ${services.join(", ")}`,
+          "Answer each research question (by index) in two or three plain sentences from the findings (by index) that bear on it, and say what is still unknown; if no finding bears on a question, give no answer and say so in unknown. Then group the findings into themes (by index), then up to 8 opportunities (by theme index), each with candidate principles chosen only from the listed toolkit keys. For opportunities with weak or conflicting evidence, give the open question, a method from the listed services or 'Desk research', and whether answering it needs discovery research (confirm or measure what we think is happening) or generative research (explore needs and reasons we don't yet understand). List principles from sources that aren't in the toolkit as external principles.",
+        prompt: `Brief: ${brief}${run.feedback ? `\n\nThe team sent this back with feedback: ${run.feedback}` : ""}\n\nResearch questions:\n${questions.map((q, i) => `${i}. ${q}`).join("\n")}\n\nFindings:\n${findingNodes.map((f, i) => `${i}. ${f.text} [${f.handles.join(", ") || "AI inference"}]`).join("\n")}\n\nToolkit keys: ${principleKeys.join(", ")}\nServices: ${services.join(", ")}`,
         schema: synthesisSchema,
         settings,
         input: {
@@ -764,6 +764,7 @@ export async function runResearch(
           principleKeys,
           services,
           externalHandle: paperHandle,
+          questions,
         },
         maxTokens: 12000,
       });
@@ -774,6 +775,27 @@ export async function runResearch(
       await logEvent("failed", "synthesis");
       return finish("failed", e instanceof AiError ? `synthesis_${e.code}` : "synthesis");
     }
+
+    // AC34.1: keep each question's answer with the run, pointing at finding cards.
+    const answers = questions.map((question, qi) => {
+      const a = (out.answers ?? []).find((x) => x.question === qi);
+      return {
+        question,
+        answer: a?.answer ?? "",
+        findingIds: [
+          ...new Set(
+            (a?.findings ?? [])
+              .map((fi) => findingNodes[fi]?.id)
+              .filter((id): id is string => Boolean(id)),
+          ),
+        ],
+        unknown: a?.unknown ?? "",
+      };
+    });
+    await db
+      .from("stage_runs")
+      .update({ answers: answers as unknown as NonNullable<Json> })
+      .eq("id", runId);
 
     const valid = new Set(principleKeys);
     const allowedMethods = new Set([...services, "Desk research"]);

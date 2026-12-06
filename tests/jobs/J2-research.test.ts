@@ -8,6 +8,8 @@ import { approveObjectives } from "@/lib/intake/approve";
 import { ethicsGate } from "@/lib/jobs/ethics";
 import { fakeResearchDeps, runResearch, type ResearchDeps } from "@/lib/jobs/research";
 import { startStage } from "@/lib/stages/service";
+import { getResearchReport, questionStatus } from "@/lib/report/research";
+import { saveQuestions } from "@/lib/research/questions";
 import { saveToolkitVersion } from "@/lib/toolkit/service";
 
 // J2 research (AC11.4–AC11.6, AC12.1–AC12.9, AC13.1–AC13.3).
@@ -395,5 +397,39 @@ describe("J2 research", () => {
       .select("kind")
       .eq("stage_run_id", runId);
     expect(events!.map((e) => e.kind)).toEqual(expect.arrayContaining(["paused_cost", "resumed"]));
+  });
+
+  it("P1.7: every question has an answer section; status is set by code; friction findings left out", async () => {
+    const projectId = await projectWithBrief(admin.client, {
+      audience_context: "People abandon the ID photo step; progress and effort matter",
+    });
+    const approved = await approveObjectives(admin.client, projectId);
+    if (!approved.ok) throw new Error(approved.code);
+    await ethicsGate(db, new FakeAiClient(quiet), approved.data.stageRunId);
+    const Q = [
+      "What makes the photo step feel like effort?",
+      "How do people know how close they are to finishing?",
+      "What do competitors do at the same step?",
+      "Who do people ask for help?",
+    ];
+    const saved = await saveQuestions(admin.client, { projectId, questions: Q });
+    expect(saved.ok).toBe(true);
+    const run = await startStage(admin.client, projectId, "research");
+    if (!run.ok) throw new Error(run.code);
+    await runResearch(db, run.data.stageRunId);
+    const report = await getResearchReport(admin.client, projectId);
+    if (!report) throw new Error("no report");
+    expect(report.questions.map((q) => q.question)).toEqual(Q);
+    for (const q of report.questions) expect(q.status).toBe(questionStatus(q.findings));
+    // The made-up AI answers the first questions and finds nothing for the last one.
+    expect(report.questions[0]!.findings.length).toBeGreaterThan(0);
+    expect(report.questions[0]!.answer).not.toBe("");
+    expect(report.questions.at(-1)!.status).toBe("none");
+    expect(report.questions.at(-1)!.unknown).not.toBe("");
+    expect(report.summary.answered).toBe(
+      report.questions.filter((q) => q.status === "answered").length,
+    );
+    // Citation numbers run in reading order from 1.
+    expect(report.citations.map((c) => c.n)).toEqual(report.citations.map((_, i) => i + 1));
   });
 });

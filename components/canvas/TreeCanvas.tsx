@@ -17,6 +17,7 @@ import {
   CARD_W,
   DIVIDER_H,
   REPORT_CARD_ID,
+  RESEARCH_REPORT_CARD_ID,
   LANE_PAD,
   LANE_W,
   LANES,
@@ -73,8 +74,10 @@ type Props = {
   onConnectRefused?: () => void;
   /** Email cards load their preview when expanded (phase 1). */
   loadEmailPreview?: (nodeId: string) => Promise<EmailPreviewData | null>;
-  /** Where the Audit Report card goes (AC33.9); no card without it, or before there are themes. */
+  /** Where the Audit report card goes (AC33.9); no card without it, or before there are themes. */
   reportHref?: string;
+  /** Where the Research report card goes (AC34.4); shown once there are research findings. */
+  researchHref?: string;
 };
 
 /** Lane names stay pinned at the top while the canvas pans (AC22.12), with card counts (DS27). */
@@ -125,6 +128,7 @@ function Canvas({
   onConnectRefused,
   loadEmailPreview,
   reportHref,
+  researchHref,
 }: Props) {
   const rf = useReactFlow();
   // While a line is being dragged, cards that can't accept it fade (AC30.2).
@@ -148,6 +152,13 @@ function Canvas({
   );
 
   // Cards below an expanded card move down: the layout uses each card's measured height.
+  const researchFindings = useMemo(
+    () =>
+      nodes.filter(
+        (n) => n.type === "finding" && (n.data as { origin?: string }).origin !== "friction",
+      ),
+    [nodes],
+  );
   const themeIds = useMemo(() => nodes.filter((n) => n.type === "theme").map((n) => n.id), [nodes]);
   const placed = useMemo(
     () =>
@@ -168,6 +179,18 @@ function Canvas({
               }
             : {}),
         })),
+        ...(researchHref && researchFindings.length
+          ? [
+              {
+                id: RESEARCH_REPORT_CARD_ID,
+                type: "research_report",
+                sortOrder: 0,
+                createdAt: "",
+                height: sizes[RESEARCH_REPORT_CARD_ID]?.height,
+                group: "researchReport" as const,
+              },
+            ]
+          : []),
         ...(reportHref && themeIds.length
           ? [
               {
@@ -181,11 +204,13 @@ function Canvas({
             ]
           : []),
       ]),
-    [nodes, sizes, reportHref, themeIds],
+    [nodes, sizes, reportHref, themeIds, researchHref, researchFindings],
   );
   const laneCounts = useMemo(() => {
     const m = new Map<string, number>();
-    for (const p of placed) if (p.id !== REPORT_CARD_ID) m.set(p.lane, (m.get(p.lane) ?? 0) + 1);
+    for (const p of placed)
+      if (p.id !== REPORT_CARD_ID && p.id !== RESEARCH_REPORT_CARD_ID)
+        m.set(p.lane, (m.get(p.lane) ?? 0) + 1);
     return m;
   }, [placed]);
 
@@ -228,24 +253,35 @@ function Canvas({
         ...(sizes[`divider-${p.id}`] ? { measured: sizes[`divider-${p.id}`] } : {}),
       }));
     const findingCount = nodes.filter((n) => n.type === "finding").length;
+    const researchSources = new Set(
+      researchFindings.flatMap((n) => (n.data as { sources?: string[] }).sources ?? []),
+    ).size;
     const report: Node<ReportCardData>[] = placed
-      .filter((p) => p.id === REPORT_CARD_ID)
+      .filter((p) => p.id === REPORT_CARD_ID || p.id === RESEARCH_REPORT_CARD_ID)
       .map((p) => ({
         id: p.id,
         type: "report",
         position: { x: p.x, y: p.y },
-        data: {
-          href: reportHref ?? "",
-          title: c.reportCard.title,
-          summary: c.reportCard.summary(themeIds.length, findingCount),
-          open: c.reportCard.open,
-        },
+        data:
+          p.id === RESEARCH_REPORT_CARD_ID
+            ? {
+                href: researchHref ?? "",
+                title: c.researchReportCard.title,
+                summary: c.researchReportCard.summary(researchFindings.length, researchSources),
+                open: c.researchReportCard.open,
+              }
+            : {
+                href: reportHref ?? "",
+                title: c.reportCard.title,
+                summary: c.reportCard.summary(themeIds.length, findingCount),
+                open: c.reportCard.open,
+              },
         draggable: false,
         selectable: false,
         ...(sizes[p.id] ? { measured: sizes[p.id] } : {}),
       }));
     const cards: Node<CardData>[] = placed
-      .filter((p) => p.id !== REPORT_CARD_ID)
+      .filter((p) => p.id !== REPORT_CARD_ID && p.id !== RESEARCH_REPORT_CARD_ID)
       .map((p) => {
         const added = fresh.added.indexOf(p.id);
         return {
@@ -276,6 +312,8 @@ function Canvas({
       });
     return [...lanes, ...dividers, ...cards, ...report];
   }, [
+    researchHref,
+    researchFindings,
     reportHref,
     themeIds,
     placed,
@@ -328,7 +366,8 @@ function Canvas({
         ch.position &&
         !ch.id.startsWith("lane-") &&
         !ch.id.startsWith("divider-") &&
-        ch.id !== REPORT_CARD_ID
+        ch.id !== REPORT_CARD_ID &&
+        ch.id !== RESEARCH_REPORT_CARD_ID
       )
         next[ch.id] = Math.max(TOP, ch.position.y);
       if (ch.type === "dimensions" && ch.dimensions) measured[ch.id] = ch.dimensions;
@@ -356,7 +395,14 @@ function Canvas({
   function onKeyDown(e: KeyboardEvent<HTMLDivElement>) {
     const el = (e.target as HTMLElement).closest<HTMLElement>(".react-flow__node");
     const id = el?.dataset.id;
-    if (!id || id.startsWith("lane-") || id.startsWith("divider-") || id === REPORT_CARD_ID) return;
+    if (
+      !id ||
+      id.startsWith("lane-") ||
+      id.startsWith("divider-") ||
+      id === REPORT_CARD_ID ||
+      id === RESEARCH_REPORT_CARD_ID
+    )
+      return;
     if (e.key === "Enter") {
       e.preventDefault();
       onSelect(id);
@@ -392,7 +438,12 @@ function Canvas({
         onNodesChange={onNodesChange}
         onNodeDragStop={onDragStop}
         onNodeClick={(e, n) => {
-          if (n.id.startsWith("lane-") || n.id.startsWith("divider-") || n.id === REPORT_CARD_ID)
+          if (
+            n.id.startsWith("lane-") ||
+            n.id.startsWith("divider-") ||
+            n.id === REPORT_CARD_ID ||
+            n.id === RESEARCH_REPORT_CARD_ID
+          )
             return;
           if ((e.shiftKey || e.metaKey || e.ctrlKey) && onToggleMulti) onToggleMulti(n.id);
           else onSelect(n.id);

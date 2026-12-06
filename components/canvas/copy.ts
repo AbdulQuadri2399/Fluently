@@ -46,7 +46,8 @@ export const canvasCopy = {
     assets: { title: "Screens attached", hint: "Screens and details in the side panel" },
     sources: { title: "Sources attached", hint: "Where each source came from, in the side panel" },
   },
-  tabs: { canvas: "Canvas", brief: "Brief", report: "Report" },
+  // US34 (2026-12-06): two reports. "Audit" is the current report until P1.9 rebuilds it.
+  tabs: { canvas: "Canvas", brief: "Brief", research: "Research", report: "Audit" },
   cost: (spent: string, cap: string) => `${spent} of ${cap} AI budget`,
   strengthLabel: (level: string) => `${level} strength`,
   nearCap: (spent: string, cap: string) =>
@@ -208,13 +209,20 @@ export const canvasCopy = {
   dividers: {
     research: "Research findings",
     friction: "Friction findings",
-    report: "Audit Report",
+    researchReport: "Research report",
+    report: "Audit report",
+  },
+  researchReportCard: {
+    title: "Research report",
+    summary: (findings: number, sources: number) =>
+      `${findings} ${findings === 1 ? "finding" : "findings"} · ${sources} ${sources === 1 ? "source" : "sources"}`,
+    open: "Open the Research report",
   },
   reportCard: {
-    title: "Audit Report",
+    title: "Audit report",
     summary: (themes: number, findings: number) =>
       `${themes} ${themes === 1 ? "theme" : "themes"} · ${findings} ${findings === 1 ? "finding" : "findings"}`,
-    open: "Open the report",
+    open: "Open the Audit report",
   },
   evidenceKind: { qualitative: "Qualitative", quantitative: "Quantitative", mixed: "Mixed" },
   labels: {

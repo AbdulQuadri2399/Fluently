@@ -16,9 +16,12 @@ type Format = "md" | "pdf";
 /** SCR9 Download (AC15.4): Markdown or PDF; exporting and export-failed states. */
 export function DownloadMenu({
   projectId,
+  kind = "audit",
   fetcher = fetch,
 }: {
   projectId: string;
+  /** Which report: the Audit report (default) or the Research report (P1.7). */
+  kind?: "audit" | "research";
   fetcher?: typeof fetch;
 }) {
   const [state, setState] = useState<"idle" | "exporting" | "failed">("idle");
@@ -28,12 +31,14 @@ export function DownloadMenu({
     setLast(format);
     setState("exporting");
     try {
-      const res = await fetcher(`/projects/${projectId}/report/download?format=${format}`);
+      const res = await fetcher(
+        `/projects/${projectId}/${kind === "research" ? "research" : "report"}/download?format=${format}`,
+      );
       if (!res.ok) throw new Error(String(res.status));
       const blob = await res.blob();
       const name =
         /filename="([^"]+)"/.exec(res.headers.get("Content-Disposition") ?? "")?.[1] ??
-        `audit-report.${format}`;
+        `${kind}-report.${format}`;
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;

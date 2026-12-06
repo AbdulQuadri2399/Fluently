@@ -11,7 +11,7 @@ const date = (iso: string) =>
   new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 
 /** Source numbers after a sentence (AC15.2): ink-blue superscripts with a preview (CitationMarker). */
-function Cites({ nums, citations }: { nums: number[]; citations: Citation[] }) {
+export function Cites({ nums, citations }: { nums: number[]; citations: Citation[] }) {
   if (!nums.length)
     return (
       <Badge kind="type" className="ml-1 align-middle">
@@ -37,7 +37,15 @@ function Cites({ nums, citations }: { nums: number[]; citations: Citation[] }) {
   );
 }
 
-function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+export function Section({
+  id,
+  title,
+  children,
+}: {
+  id: string;
+  title: string;
+  children: ReactNode;
+}) {
   return (
     <section
       aria-labelledby={id}
@@ -51,7 +59,7 @@ function Section({ id, title, children }: { id: string; title: string; children:
   );
 }
 
-function Stale({ show }: { show: boolean }) {
+export function Stale({ show }: { show: boolean }) {
   return show ? (
     <Badge kind="status" tone="warn" className="ml-2 align-middle">
       {c.outOfDate}
@@ -59,7 +67,7 @@ function Stale({ show }: { show: boolean }) {
   ) : null;
 }
 
-function GapList({ kind, gaps }: { kind: "discovery" | "generative"; gaps: ReportGap[] }) {
+export function GapList({ kind, gaps }: { kind: "discovery" | "generative"; gaps: ReportGap[] }) {
   if (!gaps.length) return null;
   return (
     <div className="grid gap-2">
@@ -87,7 +95,7 @@ function GapList({ kind, gaps }: { kind: "discovery" | "generative"; gaps: Repor
   );
 }
 
-function details(r: Citation) {
+export function details(r: Citation) {
   if (r.type === "paper")
     return [r.authors.slice(0, 3).join(", "), r.year, r.doi ? `DOI ${r.doi}` : null]
       .filter(Boolean)

@@ -823,7 +823,7 @@ Format: user action → system response → resulting state (ACs).
 | tabs | "Canvas" / "Brief" / "Research" / "Audit" (was "Report") |
 | lane.divider.researchReport | "Research report" (bottom of Findings) |
 | lane.divider.auditReport | "Audit report" (bottom of Themes; replaces "Audit Report") |
-| card.researchReport.summary | "{q} questions · {f} findings · {s} sources" |
+| card.researchReport.summary | "{f} findings · {s} sources" |
 | card.auditReport.summary | "{e} emails · {i} issues · {t} themes" |
 | research.title / audit.title | "Research report" / "Audit report" |
 | research.question.unknown | "Still unknown" |
@@ -858,6 +858,23 @@ Format: user action → system response → resulting state (ACs).
 |---|---|
 | shell.appearance | "Appearance" |
 | shell.themes | "Dark" / "Light" / "Match my computer" (dark is the default) |
+
+**Added 2026-12-06 (P1.7, Research report): please confirm this wording.**
+
+| Key | Copy |
+|---|---|
+| research.title / notYet | "Research report" / "The Research report appears once research finishes." |
+| research.intro | "What the evidence says, guided by your objectives and organised by your research questions. It says nothing about the emails; the Audit report does that." |
+| research.summary | "{a} of {q} research questions answered, from {f} findings and {s} sources across {k} kinds." |
+| research.sections | "Objectives" / "Research questions" / "Themes in the evidence" / "Other findings" / "Evidence gaps" / "References" |
+| research.questionLabel | "Question {n}" |
+| research.status | "Answered" / "Partly answered" / "No evidence found" (set by code, AC32.5) |
+| research.answerNone | "No finding answers this yet." |
+| research.unknown | "Still unknown" |
+| research.agreement | "{s} sources · {a} findings agree, {d} disagree" |
+| research.disagrees | "Disagrees" |
+| research.otherHint | "Findings that bear on the objectives but answer none of the questions." |
+| card.researchReport.open / card.auditReport.open | "Open the Research report" / "Open the Audit report" |
 
 ## 8. Behavioural design notes (for Fluently's own interface)
 

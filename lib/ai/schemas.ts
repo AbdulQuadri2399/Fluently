@@ -90,6 +90,19 @@ export const synthesisSchema = z.object({
       }),
     )
     .max(5),
+  // AC34.1 (P1.7): an answer for each research question (by index), from the findings (by index),
+  // with what is still unknown. Status (answered, partly, no evidence) is decided in code.
+  answers: z
+    .array(
+      z.object({
+        question: z.number().int().min(0),
+        answer: z.string().max(800),
+        findings: z.array(z.number().int().min(0)).max(20),
+        unknown: z.string().max(400),
+      }),
+    )
+    .max(8)
+    .optional(),
 });
 export type SynthesisOutput = z.infer<typeof synthesisSchema>;
 

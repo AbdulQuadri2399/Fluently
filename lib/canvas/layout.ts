@@ -23,6 +23,8 @@ export const TOP = 60;
 export const DIVIDER_H = 36;
 /** The Audit Report card's id on the canvas (AC33.9); it isn't a stored card. */
 export const REPORT_CARD_ID = "report-card";
+/** The Research report card (AC34.4), at the end of the research findings. */
+export const RESEARCH_REPORT_CARD_ID = "research-report-card";
 
 const LANE_OF_TYPE: Record<string, Lane> = {
   objective: "objectives",
@@ -35,6 +37,7 @@ const LANE_OF_TYPE: Record<string, Lane> = {
   reference: "evidence",
   theme: "themes",
   report: "themes",
+  research_report: "evidence",
   opportunity: "opportunities",
   gap: "opportunities",
   recommendation: "solutions",
@@ -67,7 +70,7 @@ export type LayoutInput = {
   createdAt: string;
   height?: number;
   /** A divided part of its lane: research or friction findings, the report (AC33.7, AC33.9). */
-  group?: "research" | "friction" | "report";
+  group?: "research" | "researchReport" | "friction" | "report";
 };
 export type Placed = {
   id: string;
@@ -76,10 +79,15 @@ export type Placed = {
   y: number;
   index: number;
   /** Set on the first card of a group: a dotted divider with this group's name sits above it. */
-  divider?: "research" | "friction" | "report";
+  divider?: "research" | "researchReport" | "friction" | "report";
 };
 
-const GROUP_ORDER: Record<string, number> = { research: 1, friction: 2, report: 9 };
+const GROUP_ORDER: Record<string, number> = {
+  research: 1,
+  researchReport: 1.5,
+  friction: 2,
+  report: 9,
+};
 
 export function layoutTree(nodes: LayoutInput[]): Placed[] {
   const byLane = new Map<Lane, LayoutInput[]>();

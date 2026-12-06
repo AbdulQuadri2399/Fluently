@@ -83,3 +83,36 @@ export const reportCopy = {
     low_contradict: "The sources disagree.",
   } as Record<string, string>,
 } as const;
+
+// Research report (P1.7, AC34.1), from 03 section 7 "Added 2026-12-06 (P1.7)".
+export const researchCopy = {
+  title: "Research report",
+  notYet: "The Research report appears once research finishes.",
+  intro:
+    "What the evidence says, guided by your objectives and organised by your research questions. It says nothing about the emails; the Audit report does that.",
+  summary: (s: {
+    questions: number;
+    answered: number;
+    findings: number;
+    sources: number;
+    kinds: number;
+  }) =>
+    `${s.answered} of ${s.questions} research questions answered, from ${s.findings} findings and ${s.sources} sources across ${s.kinds} kinds.`,
+  sections: {
+    objectives: "Objectives",
+    questions: "Research questions",
+    themes: "Themes in the evidence",
+    other: "Other findings",
+    gaps: "Evidence gaps",
+    references: "References",
+  },
+  questionLabel: (n: number) => `Question ${n}`,
+  status: { answered: "Answered", partly: "Partly answered", none: "No evidence found" },
+  answerNone: "No finding answers this yet.",
+  unknown: "Still unknown",
+  agreement: (sources: number, agree: number, disagree: number) =>
+    `${sources} ${sources === 1 ? "source" : "sources"} · ${agree} ${agree === 1 ? "finding agrees" : "findings agree"}${disagree ? `, ${disagree} ${disagree === 1 ? "disagrees" : "disagree"}` : ""}`,
+  disagrees: "Disagrees",
+  otherHint: "Findings that bear on the objectives but answer none of the questions.",
+  findingsCount: (n: number) => `${n} ${n === 1 ? "finding" : "findings"}`,
+} as const;

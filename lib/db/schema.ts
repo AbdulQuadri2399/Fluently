@@ -579,6 +579,8 @@ export const stageRuns = pgTable(
     retryOf: uuid("retry_of"),
     // AC11.9: research questions the AI wrote from the objectives.
     questions: jsonb("questions").notNull().default([]),
+    // AC34.1 (P1.7): { question, answer, findingIds, unknown }[] for the Research report.
+    answers: jsonb("answers").notNull().default([]),
     // AC27.4: a member chose to continue this run past the project's AI budget.
     overCapConfirmedBy: uuid("over_cap_confirmed_by").references(() => members.id, {
       onDelete: "set null",

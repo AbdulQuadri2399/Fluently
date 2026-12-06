@@ -230,10 +230,23 @@ export function ProjectCanvas({
 
   return (
     <div className="relative h-full min-h-[560px]">
+      {/* Top-right controls: the update button sits beside the view switch, so it never covers the
+          first lane's cards (it used to float top-left over them). */}
       <div
-        className={`absolute top-[52px] z-20 rounded-md shadow-elev-1 ${selected ? "right-[400px]" : "right-4"}`}
+        className={`absolute top-[52px] z-20 flex items-center gap-2 ${selected ? "right-[400px]" : "right-4"}`}
       >
+        {staleCount > 0 && actions.sendBackResearch && !active && state.kind !== "intakeFirst" ? (
+          <Button
+            size="sm"
+            variant="secondary"
+            className="shadow-elev-1"
+            onClick={() => setRegenerating(true)}
+          >
+            {c.editing.staleRegenerate(staleCount)}
+          </Button>
+        ) : null}
         <SegmentedControl
+          className="shadow-elev-1"
           label={c.viewLabel}
           value={view === "list" ? "list" : "canvas"}
           onChange={(v) => setParam("view", v === "list" ? "list" : null)}
@@ -278,6 +291,7 @@ export function ProjectCanvas({
           }
           onAddSource={actions.addSource ? () => setAdding(true) : undefined}
           reportHref={`/projects/${tree.project.id}/report`}
+          researchHref={`/projects/${tree.project.id}/research`}
           onMoveAssets={
             actions.moveAssets
               ? (ids, to) =>
@@ -378,13 +392,7 @@ export function ProjectCanvas({
           </Button>
         </div>
       ) : null}
-      {staleCount > 0 && actions.sendBackResearch && !active && state.kind !== "intakeFirst" ? (
-        <div className="absolute top-[52px] left-4 z-20">
-          <Button size="sm" variant="secondary" onClick={() => setRegenerating(true)}>
-            {c.editing.staleRegenerate(staleCount)}
-          </Button>
-        </div>
-      ) : null}
+
       {addLane && editing.onAdd ? (
         <AddCardDialog
           types={ADDABLE_BY_LANE[addLane]!}

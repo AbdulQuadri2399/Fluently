@@ -9,12 +9,15 @@ import { runResearch } from "@/lib/jobs/research";
 import { reportToMarkdown } from "@/lib/report/markdown";
 import { getReport, type Report } from "@/lib/report/model";
 import { reportToPdf } from "@/lib/report/pdf";
+import { getResearchReport, type ResearchReport } from "@/lib/report/research";
+import { researchToMarkdown, researchToPdf } from "@/lib/report/researchExport";
 import { startStage } from "@/lib/stages/service";
 import { saveToolkitVersion } from "@/lib/toolkit/service";
 
 // O28 exportReport (AC15.4): Markdown and PDF from the same report model as SCR9.
 describe("O28 export", () => {
   let report: Report;
+  let research: ResearchReport;
 
   beforeAll(async () => {
     const admin = await createIsolatedAdmin();
@@ -34,6 +37,24 @@ describe("O28 export", () => {
     if (!run.ok) throw new Error(run.code);
     await runResearch(db, run.data.stageRunId);
     report = (await getReport(admin.client, projectId))!;
+    research = (await getResearchReport(admin.client, projectId))!;
+  });
+
+  it("P1.7: the Research report downloads as Markdown and PDF with the same questions and citations", async () => {
+    expect(research.questions.length).toBeGreaterThanOrEqual(3);
+    const md = researchToMarkdown(research);
+    for (const q of research.questions) expect(md).toContain(`: ${q.question}`);
+    for (const r of research.citations) expect(md).toContain(`${r.n}. ${r.title}`);
+    for (const h of [
+      "Objectives",
+      "Research questions",
+      "Themes in the evidence",
+      "Evidence gaps",
+      "References",
+    ])
+      expect(md).toContain(`## ${h}`);
+    const pdf = await researchToPdf(research);
+    expect(pdf.subarray(0, 5).toString()).toBe("%PDF-");
   });
 
   it("Markdown and PDF contain same citations as report model", async () => {

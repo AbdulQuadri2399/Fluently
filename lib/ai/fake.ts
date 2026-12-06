@@ -161,6 +161,7 @@ export const defaultResponders: Record<string, Responder> = {
       (call.input?.principleKeys as string[] | undefined) ?? [],
       (call.input?.services as string[] | undefined) ?? [],
       (call.input?.externalHandle as string | null | undefined) ?? null,
+      (call.input?.questions as string[] | undefined) ?? [],
     ),
   coach: (call) => {
     if (str(call.input?.text).includes(FAKE_FAIL_MARKER)) throw new AiError("unavailable");
@@ -270,6 +271,7 @@ export function fakeSynthesis(
   principleKeys: string[],
   services: string[],
   externalHandle: string | null,
+  questions: string[] = [],
 ): SynthesisOutput {
   const idx = (needle: string) =>
     findings.map((f, i) => (f.text.includes(needle) ? i : -1)).filter((i) => i >= 0);
@@ -326,7 +328,26 @@ export function fakeSynthesis(
       gapKind: "generative" as const,
     },
   ].filter((o) => o.themes.every((t) => t < themes.length));
+  // Made-up answers: findings shared round the questions; the last question finds nothing, so the
+  // report shows a "No evidence found" question too.
+  const answers = questions.map((q, qi) => {
+    const last = qi === questions.length - 1 && questions.length > 2;
+    const mine = last
+      ? []
+      : findings.map((_, fi) => fi).filter((fi) => fi % Math.max(1, questions.length - 1) === qi);
+    return {
+      question: qi,
+      answer: last
+        ? ""
+        : `The evidence points to effort and uncertainty at the photo step for "${q.slice(0, 60)}".`,
+      findings: mine,
+      unknown: last
+        ? "No source looked at this directly."
+        : "How much each cause contributes on its own.",
+    };
+  });
   return {
+    answers,
     themes,
     opportunities,
     externalPrinciples: externalHandle

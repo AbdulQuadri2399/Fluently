@@ -136,6 +136,11 @@ export function ProjectShell({
     { href: base, label: c.tabs.canvas, current: pathname === base },
     { href: `${base}/brief`, label: c.tabs.brief, current: pathname.startsWith(`${base}/brief`) },
     {
+      href: `${base}/research`,
+      label: c.tabs.research,
+      current: pathname.startsWith(`${base}/research`),
+    },
+    {
       href: `${base}/report`,
       label: c.tabs.report,
       current: pathname.startsWith(`${base}/report`),

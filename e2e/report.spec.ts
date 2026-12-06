@@ -9,7 +9,7 @@ test("Audit Report: sections, citations, citation check and download (AC15.1–A
 }) => {
   test.setTimeout(150_000);
   const projectId = await openReadyForResearch(page);
-  await page.getByRole("link", { name: "Report" }).click();
+  await page.getByRole("link", { name: "Audit" }).click();
   await expect(page.getByText("The Audit Report appears once research finishes.")).toBeVisible();
 
   await page.goto(`/projects/${projectId}`);
