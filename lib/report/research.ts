@@ -1,4 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { cardRefs } from "@/lib/canvas/refs";
 import type { EvidenceKind } from "@/lib/research/evidenceKind";
 import type { Database } from "@/lib/supabase/database.types";
 import { getReport, type Citation, type Report, type ReportTheme } from "./model";
@@ -9,6 +10,8 @@ export type QuestionStatus = "answered" | "partly" | "none";
 
 export type ResearchFinding = {
   id: string;
+  /** The card's reference number, e.g. "F3" (DS30). */
+  ref: string | null;
   text: string;
   citations: number[];
   aiInference: boolean;
@@ -85,7 +88,7 @@ export async function getResearchReport(
       .maybeSingle(),
     client
       .from("nodes")
-      .select("id, title, data, stale, sort_order")
+      .select("id, type, title, data, stale, sort_order, created_at")
       .eq("project_id", projectId)
       .eq("type", "finding")
       .is("deleted_at", null)
@@ -106,6 +109,15 @@ export async function getResearchReport(
     return numberOf.get(c.id)!;
   };
 
+  const refs = cardRefs(
+    (nodes ?? []).map((n) => ({
+      id: n.id,
+      type: n.type,
+      sortOrder: n.sort_order,
+      createdAt: n.created_at,
+      data: n.data,
+    })),
+  );
   const research = (nodes ?? []).filter(
     (n) => (n.data as { origin?: string }).origin !== "friction",
   );
@@ -119,6 +131,7 @@ export async function getResearchReport(
     const nums = [...new Set((d.sources ?? []).map(cite).filter((x): x is number => x !== null))];
     return {
       id: n.id,
+      ref: refs.get(n.id) ?? null,
       text: n.title,
       citations: nums.sort((a, b) => a - b),
       aiInference: Boolean(d.aiInference) || nums.length === 0,

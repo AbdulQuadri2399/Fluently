@@ -876,6 +876,8 @@ Format: user action → system response → resulting state (ACs).
 | research.otherHint | "Findings that bear on the objectives but answer none of the questions." |
 | card.researchReport.open / card.auditReport.open | "Open the Research report" / "Open the Audit report" |
 
+**Added 2026-12-07 (DS30, card reference numbers): please confirm.** Cards show "F1", "X1", "T1", "O1", "G1" (finding, friction finding, theme, opportunity, gap); the type name is read out to screen readers before it ("Finding F1"). Dividers are read with their count ("Research findings, 7").
+
 ## 8. Behavioural design notes (for Fluently's own interface)
 
 - **Next action always visible (SCR8):** reduces the memory load of a 7-stage pipeline; supports LEMES memorability.

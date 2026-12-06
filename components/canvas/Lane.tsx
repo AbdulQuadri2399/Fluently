@@ -1,5 +1,17 @@
 import { PlusIcon } from "@phosphor-icons/react/dist/ssr";
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
+import { cn } from "@/lib/utils";
+
+export type LaneTone = "objective" | "finding" | "friction" | "theme" | "opportunity" | "neutral";
+/** DS30: the type colour moves from every card to its lane header and dividers. */
+const TONE: Record<LaneTone, string> = {
+  objective: "text-(color:--lane-type-objective)",
+  finding: "text-(color:--lane-type-finding)",
+  friction: "text-(color:--lane-type-friction)",
+  theme: "text-(color:--lane-type-theme)",
+  opportunity: "text-(color:--lane-type-opportunity)",
+  neutral: "text-(color:--lane-muted)",
+};
 
 /**
  * One stage of the tree (04 section 7). LaneHeader is pinned above the canvas: the lane name, then
@@ -8,6 +20,8 @@ import type { CSSProperties } from "react";
  * in. Uses only its own tokens; see Lane.meta.ts.
  */
 export function LaneHeader({
+  icon,
+  tone = "neutral",
   name,
   count,
   countLabel,
@@ -15,6 +29,9 @@ export function LaneHeader({
   onAdd,
   style,
 }: {
+  /** The lane's type icon (DS30), in its colour. */
+  icon?: ReactNode;
+  tone?: LaneTone;
   name: string;
   count: number;
   /** Spoken count, e.g. "4 cards" (copy.laneCount). */
@@ -28,6 +45,11 @@ export function LaneHeader({
       className="absolute top-0 flex h-11 items-center gap-1.5 px-4 text-[13px] font-medium tracking-[0.05em] text-(color:--lane-muted) [font-variant-caps:all-small-caps]"
       style={style}
     >
+      {icon ? (
+        <span aria-hidden="true" className={cn("shrink-0 [&_svg]:size-3.5", TONE[tone])}>
+          {icon}
+        </span>
+      ) : null}
       <span className="truncate">{name}</span>
       {count > 0 ? (
         <>
@@ -53,19 +75,50 @@ export function LaneHeader({
   );
 }
 
-/** A dotted divider naming a part of a lane: Research findings, Friction findings, Audit Report (AC33.7). */
-export function LaneDivider({ label, width }: { label: string; width: number }) {
+/**
+ * A dotted divider naming a part of a lane (AC33.7): Research findings, Friction findings, the
+ * reports. Carries the part's type icon in its colour and how many cards are in it (DS30), so the
+ * cards below don't repeat it.
+ */
+export function LaneDivider({
+  label,
+  width,
+  icon,
+  tone = "neutral",
+  count,
+}: {
+  label: string;
+  width: number;
+  icon?: ReactNode;
+  tone?: LaneTone;
+  count?: number;
+}) {
   return (
     <div
       role="separator"
-      aria-label={label}
-      className="flex h-6 items-center gap-2 text-[12px] font-semibold tracking-[0.05em] text-(color:--lane-muted) [font-variant-caps:all-small-caps]"
+      aria-label={count ? `${label}, ${count}` : label}
+      className="flex h-6 items-center gap-1.5 text-[12px] font-semibold tracking-[0.05em] text-(color:--lane-muted) [font-variant-caps:all-small-caps]"
       style={{ width }}
     >
-      <span aria-hidden="true">{label}</span>
+      {icon ? (
+        <span aria-hidden="true" className={cn("shrink-0 [&_svg]:size-3.5", TONE[tone])}>
+          {icon}
+        </span>
+      ) : null}
+      <span aria-hidden="true" className={tone === "neutral" ? undefined : TONE[tone]}>
+        {label}
+      </span>
+      {count ? (
+        <span
+          aria-hidden="true"
+          className="grid h-4 min-w-4 place-items-center rounded-xs border border-(color:--lane-border) px-1 font-mono text-[10px] leading-none tabular-nums text-(color:--lane-ink) [font-variant-caps:normal]"
+        >
+          {count}
+        </span>
+      ) : null}
       <span
         aria-hidden="true"
-        className="flex-1 border-t-[1.5px] border-dashed border-(color:--lane-border)"
+        className="ml-1 flex-1 border-t-[1.5px] border-dashed border-(color:--lane-border)"
       />
     </div>
   );

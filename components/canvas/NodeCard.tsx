@@ -107,6 +107,8 @@ const MARKER_TONE: Record<Marker["kind"], string> = {
 
 export type CardData = {
   node: TreeNode;
+  /** The card's reference number, e.g. "F3" (DS30). */
+  cardRef?: string;
   running: boolean;
   isNew: boolean;
   delayMs: number;
@@ -259,9 +261,12 @@ export function CardBody({
   onAddSource,
   onMoveAssets,
   loadEmail,
+  cardRef,
 }: {
   node: TreeNode;
   running: boolean;
+  /** "F3", "T1"… (DS30): replaces the icon tile and the repeated type label. */
+  cardRef?: string;
   selected?: boolean;
   expanded?: boolean;
   onToggle?: (id: string) => void;
@@ -278,6 +283,7 @@ export function CardBody({
   const rs = runState(node, running);
   const stale = v.markers.find((m) => m.kind === "stale");
   const tone = toneOf(node);
+  const running_ = v.markers.some((m) => m.kind === "running");
   const typeLabel = tone === "friction" ? c.frictionLabel : v.typeLabel;
   const kind = (node.data as { evidenceKind?: EvidenceKindValue }).evidenceKind;
   const others = v.markers.filter((m) => m.kind !== "stale");
@@ -296,19 +302,43 @@ export function CardBody({
         </span>
       ) : null}
       <div className="flex gap-3">
-        <span
-          aria-hidden="true"
-          data-tone={tone}
-          className={cn("grid size-[30px] shrink-0 place-items-center rounded-md", TILE[tone])}
-        >
-          {v.markers.some((m) => m.kind === "running") ? (
-            <span className="size-3.5 animate-spin rounded-full border-2 border-(color:--tree-card-spinner-track) border-t-(color:--tree-card-spinner-arc)" />
-          ) : (
-            <Icon aria-hidden className="size-4" />
-          )}
-        </span>
+        {cardRef ? null : (
+          <span
+            aria-hidden="true"
+            data-tone={tone}
+            className={cn("grid size-[30px] shrink-0 place-items-center rounded-md", TILE[tone])}
+          >
+            {running_ ? (
+              <span className="size-3.5 animate-spin rounded-full border-2 border-(color:--tree-card-spinner-track) border-t-(color:--tree-card-spinner-arc)" />
+            ) : (
+              <Icon aria-hidden className="size-4" />
+            )}
+          </span>
+        )}
         <span className="grid min-w-0 flex-1 gap-0.5">
-          {typeLabel !== v.title ? (
+          {cardRef ? (
+            // DS30: the lane or divider already says what these cards are; the card carries only
+            // its reference number, with a small icon in the type's colour.
+            <span
+              data-testid="card-ref"
+              data-tone={tone}
+              className={cn(
+                "inline-flex items-center gap-1 text-[11.5px] font-semibold tracking-[0.02em] tabular-nums",
+                LABEL[tone],
+              )}
+            >
+              {running_ ? (
+                <span
+                  aria-hidden="true"
+                  className="size-3 animate-spin rounded-full border-2 border-(color:--tree-card-spinner-track) border-t-(color:--tree-card-spinner-arc)"
+                />
+              ) : (
+                <Icon aria-hidden className="size-3" />
+              )}
+              <span className="sr-only">{typeLabel} </span>
+              {cardRef}
+            </span>
+          ) : typeLabel !== v.title ? (
             <span
               data-testid="card-type"
               className={cn("text-[10.5px] font-semibold tracking-[0.06em] uppercase", LABEL[tone])}
@@ -450,6 +480,7 @@ export function NodeCard({ data, selected }: NodeProps<Node<CardData>>) {
         onAddSource={data.onAddSource}
         onMoveAssets={data.onMoveAssets}
         loadEmail={data.loadEmail}
+        cardRef={data.cardRef}
       />
       <Handle
         type="source"

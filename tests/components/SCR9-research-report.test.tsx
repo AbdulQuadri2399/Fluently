@@ -7,6 +7,7 @@ import { questionStatus, type ResearchFinding, type ResearchReport } from "@/lib
 // P1.7 Research report (AC34.1, AC32.5).
 const f = (over: Partial<ResearchFinding>): ResearchFinding => ({
   id: crypto.randomUUID(),
+  ref: "F1",
   text: "People speed up when they can see how close they are to finishing.",
   citations: [1],
   aiInference: false,

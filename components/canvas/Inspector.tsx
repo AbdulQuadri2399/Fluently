@@ -12,6 +12,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import type { ActionResult } from "@/lib/actions/result";
 import { PropertyList } from "./PropertyList";
+import { cardRefs } from "@/lib/canvas/refs";
 import { canvasCopy as c, typeNames } from "./copy";
 import type { EmailPreviewData } from "@/lib/email/service";
 import { EmailPartsSection, RemoveEmailSection } from "@/components/email/EmailPartsSection";
@@ -205,6 +206,7 @@ export function Inspector({
     };
   }, [node.id, loadHistory, savedAt]);
 
+  const refs = cardRefs(nodes);
   const v = cardView(node, running);
   const byId = new Map(nodes.map((n) => [n.id, n]));
   const linked = edges
@@ -241,6 +243,7 @@ export function Inspector({
     >
       <div className="flex items-center justify-between">
         <span className="rounded-xs bg-(--side-panel-canvas) px-1.5 py-px text-caption font-medium">
+          {refs.get(node.id) ? <span className="font-semibold">{refs.get(node.id)} · </span> : null}
           {v.typeLabel}
         </span>
         <button
@@ -446,6 +449,9 @@ export function Inspector({
                       className="min-w-0 truncate rounded-sm px-1 py-0.5 text-left text-small hover:bg-(--side-panel-subtle)"
                     >
                       <span className="text-(color:--side-panel-muted)">
+                        {refs.get(n.id) ? (
+                          <span className="font-semibold">{refs.get(n.id)} </span>
+                        ) : null}
                         {typeNames[n.type] ?? n.type} ·{" "}
                       </span>
                       {cardView(n, running).title}

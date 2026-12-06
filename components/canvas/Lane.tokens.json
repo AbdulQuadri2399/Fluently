@@ -19,6 +19,26 @@
     "border": {
       "$type": "color",
       "$value": "{border.strong}"
+    },
+    "type-objective": {
+      "$type": "color",
+      "$value": "{card.objective}"
+    },
+    "type-finding": {
+      "$type": "color",
+      "$value": "{card.finding}"
+    },
+    "type-friction": {
+      "$type": "color",
+      "$value": "{card.friction}"
+    },
+    "type-theme": {
+      "$type": "color",
+      "$value": "{card.theme}"
+    },
+    "type-opportunity": {
+      "$type": "color",
+      "$value": "{card.opportunity}"
     }
   }
 }

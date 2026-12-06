@@ -167,9 +167,9 @@ describe("SCR7 trace in the details panel", () => {
     const list = screen.getByRole("region", { name: c.trace.title });
     const items = list.querySelectorAll("li");
     expect([...items].map((li) => li.textContent)).toEqual([
-      "1Opportunity · Make the ID step shorter",
-      "2Theme · Effort at the ID step",
-      "3Finding · Every extra step loses people",
+      "1O1 Opportunity · Make the ID step shorter",
+      "2T1 Theme · Effort at the ID step",
+      "3F1 Finding · Every extra step loses people",
       "4Source · Research sources",
       "5Objective · Raise ID checks",
     ]);

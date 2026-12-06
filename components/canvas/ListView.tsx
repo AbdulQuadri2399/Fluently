@@ -3,6 +3,7 @@
 import { LANES, laneOf } from "@/lib/canvas/layout";
 import type { TreeNode } from "@/lib/canvas/load";
 import { cardView } from "@/lib/canvas/card";
+import { cardRefs } from "@/lib/canvas/refs";
 import { canvasCopy as c, laneNames } from "./copy";
 
 /**
@@ -20,6 +21,7 @@ export function ListView({
   selectedId: string | null;
   onSelect: (id: string) => void;
 }) {
+  const refs = cardRefs(nodes);
   return (
     <div className="mx-auto grid w-full max-w-[880px] gap-8 overflow-y-auto px-14 py-11">
       {LANES.map((lane) => {
@@ -54,6 +56,9 @@ export function ListView({
                       className="grid w-full gap-0.5 px-2 py-3 text-left hover:bg-(--list-view-subtle) aria-[current=true]:bg-(--list-view-subtle)"
                     >
                       <span className="text-caption text-(color:--list-view-muted)">
+                        {refs.get(n.id) ? (
+                          <span className="font-semibold">{refs.get(n.id)} · </span>
+                        ) : null}
                         {v.typeLabel}
                       </span>
                       <span className="text-small font-medium">{v.title}</span>

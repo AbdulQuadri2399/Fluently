@@ -15,6 +15,11 @@ function Finding({ f, citations }: { f: ResearchFinding; citations: ResearchRepo
   return (
     <li className="grid gap-1">
       <p className="font-reading text-reading">
+        {f.ref ? (
+          <span className="mr-1.5 align-[1px] text-caption font-semibold text-(color:--type-finding)">
+            {f.ref}
+          </span>
+        ) : null}
         {f.text}
         <Cites nums={f.citations} citations={citations} />
       </p>

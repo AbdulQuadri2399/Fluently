@@ -8,7 +8,7 @@ import type { ResearchFinding, ResearchReport } from "./research";
 const cites = (nums: number[]) =>
   nums.length ? nums.map((n) => ` [${n}]`).join("") : ` (${reportCopy.aiInference})`;
 const findingLine = (f: ResearchFinding) =>
-  `${f.text}${cites(f.citations)}${f.kind ? ` · ${canvasCopy.evidenceKind[f.kind]}` : ""}${f.stance === "contradicts" ? ` · ${c.disagrees}` : ""}`;
+  `${f.ref ? `${f.ref} ` : ""}${f.text}${cites(f.citations)}${f.kind ? ` · ${canvasCopy.evidenceKind[f.kind]}` : ""}${f.stance === "contradicts" ? ` · ${c.disagrees}` : ""}`;
 
 /** P1.7 Markdown export (AC34.4, AC15.4): the same sections and citations as the page. */
 export function researchToMarkdown(r: ResearchReport): string {

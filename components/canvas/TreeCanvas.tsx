@@ -1,5 +1,13 @@
 "use client";
 
+import {
+  FileTextIcon,
+  LightbulbIcon,
+  MagnifyingGlassIcon,
+  StackIcon,
+  TargetIcon,
+  WarningIcon,
+} from "@phosphor-icons/react/dist/ssr";
 import "@xyflow/react/dist/style.css";
 import {
   MiniMap,
@@ -11,7 +19,7 @@ import {
   type NodeChangeset,
   type Viewport,
 } from "@xyflow/react";
-import { useCallback, useMemo, useState, type KeyboardEvent } from "react";
+import { useCallback, useMemo, useState, type KeyboardEvent, type ReactNode } from "react";
 import {
   CARD_H,
   CARD_W,
@@ -30,16 +38,40 @@ import {
 import type { TreeEdge, TreeNode } from "@/lib/canvas/load";
 import { CanvasControls } from "./CanvasControls";
 import { canvasCopy as c, laneNames } from "./copy";
-import { LaneBody, LaneDivider, LaneHeader } from "./Lane";
+import { LaneBody, LaneDivider, LaneHeader, type LaneTone } from "./Lane";
 import { ReportCard, type ReportCardData } from "./ReportCard";
 import { canConnect } from "@/lib/canvas/connect";
+import { cardRefs } from "@/lib/canvas/refs";
 import type { EmailPreviewData } from "@/lib/email/service";
 import { DashedEdge } from "./DashedEdge";
 import { NodeCard, type CardData } from "./NodeCard";
 
-function DividerNode({ data }: { data: { label: string } }) {
-  return <LaneDivider label={data.label} width={CARD_W} />;
+type DividerData = { label: string; group: string; count?: number };
+const DIVIDER_LOOK: Record<string, { icon: ReactNode; tone: LaneTone }> = {
+  research: { icon: <MagnifyingGlassIcon />, tone: "finding" },
+  friction: { icon: <WarningIcon />, tone: "friction" },
+  researchReport: { icon: <FileTextIcon />, tone: "neutral" },
+  report: { icon: <FileTextIcon />, tone: "neutral" },
+};
+function DividerNode({ data }: { data: DividerData }) {
+  const look = DIVIDER_LOOK[data.group];
+  return (
+    <LaneDivider
+      label={data.label}
+      width={CARD_W}
+      icon={look?.icon}
+      tone={look?.tone}
+      count={data.count}
+    />
+  );
 }
+/** DS30: each lane's type icon and colour, shown once in its header. */
+const LANE_LOOK: Partial<Record<Lane, { icon: ReactNode; tone: LaneTone }>> = {
+  objectives: { icon: <TargetIcon />, tone: "objective" },
+  evidence: { icon: <MagnifyingGlassIcon />, tone: "finding" },
+  themes: { icon: <StackIcon />, tone: "theme" },
+  opportunities: { icon: <LightbulbIcon />, tone: "opportunity" },
+};
 const nodeTypes = {
   card: NodeCard,
   lane: LaneBackground,
@@ -98,6 +130,8 @@ function LaneStrip({
       {LANES.map((lane) => (
         <LaneHeader
           key={lane}
+          icon={LANE_LOOK[lane]?.icon}
+          tone={LANE_LOOK[lane]?.tone}
           name={laneNames[lane]!}
           count={counts.get(lane) ?? 0}
           countLabel={c.laneCount(counts.get(lane) ?? 0)}
@@ -159,6 +193,7 @@ function Canvas({
       ),
     [nodes],
   );
+  const refs = useMemo(() => cardRefs(nodes), [nodes]);
   const themeIds = useMemo(() => nodes.filter((n) => n.type === "theme").map((n) => n.id), [nodes]);
   const placed = useMemo(
     () =>
@@ -245,7 +280,19 @@ function Canvas({
         id: `divider-${p.id}`,
         type: "divider",
         position: { x: p.x, y: p.y - DIVIDER_H + 4 },
-        data: { label: c.dividers[p.divider!] },
+        data: {
+          label: c.dividers[p.divider!],
+          group: p.divider!,
+          count:
+            p.divider === "research"
+              ? researchFindings.length
+              : p.divider === "friction"
+                ? nodes.filter(
+                    (n) =>
+                      n.type === "finding" && (n.data as { origin?: string }).origin === "friction",
+                  ).length
+                : undefined,
+        } satisfies DividerData,
         draggable: false,
         selectable: false,
         focusable: false,
@@ -290,6 +337,7 @@ function Canvas({
           position: { x: p.x, y: dragged[p.id] ?? p.y },
           data: {
             node: byId.get(p.id)!,
+            cardRef: refs.get(p.id),
             running,
             isNew: added >= 0,
             delayMs: Math.min(Math.max(added, 0), 4) * 40,
@@ -312,6 +360,7 @@ function Canvas({
       });
     return [...lanes, ...dividers, ...cards, ...report];
   }, [
+    refs,
     researchHref,
     researchFindings,
     reportHref,

@@ -71,10 +71,10 @@ test("Quick audit: run it on an email, read the findings, then add measured fact
 
   // P1.6b (AC33.7): the friction points are now cards under *Friction findings* in the Findings lane.
   await page.keyboard.press("Escape");
-  await expect(page.locator('[role="separator"][aria-label="Friction findings"]')).toBeAttached();
+  await expect(page.locator('[role="separator"][aria-label^="Friction findings"]')).toBeAttached();
   const friction = page
     .locator(".react-flow__node")
-    .filter({ has: page.getByTestId("card-type").filter({ hasText: "Friction" }) });
+    .filter({ has: page.getByTestId("card-ref").filter({ hasText: /X\d+/ }) });
   await expect(friction.first()).toBeAttached();
   await expect(friction.first()).toContainText("Welcome to Examplebank");
 });

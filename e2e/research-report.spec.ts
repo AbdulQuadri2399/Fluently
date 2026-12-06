@@ -20,7 +20,7 @@ test("research → Research report card on the canvas → Research tab, by quest
   // AC34.4: a Research report card at the end of the research findings.
   const card = page.getByTestId("report-card").filter({ hasText: "Research report" });
   await expect(card).toBeAttached();
-  await expect(page.locator('[role="separator"][aria-label="Research report"]')).toBeAttached();
+  await expect(page.locator('[role="separator"][aria-label^="Research report"]')).toBeAttached();
   await card.getByRole("link", { name: "Open the Research report" }).click();
   await expect(page).toHaveURL(new RegExp(`/projects/${projectId}/research$`));
   await ready(page);

@@ -71,7 +71,7 @@ const theme = node({
 });
 
 const divider = (label: string) =>
-  document.querySelector(`[role="separator"][aria-label="${label}"]`);
+  document.querySelector(`[role="separator"][aria-label^="${label}"]`);
 
 describe("Findings lane (AC33.7 to AC33.9, DS28)", () => {
   it("is called Findings, splits into research and friction parts, and ends Themes with the report card", () => {
@@ -89,6 +89,13 @@ describe("Findings lane (AC33.7 to AC33.9, DS28)", () => {
     );
     expect(within(screen.getByTestId("lane-strip")).getByText("Findings")).toBeInTheDocument();
     expect(divider(c.dividers.research)).not.toBeNull();
+    // DS30: the divider says what the cards are and how many; each card carries only its number.
+    expect(divider(c.dividers.research)).toHaveAttribute("aria-label", `${c.dividers.research}, 1`);
+    const refs = [...document.querySelectorAll('[data-testid="card-ref"]')].map(
+      (e) => e.textContent,
+    );
+    expect(refs).toEqual(expect.arrayContaining(["Finding F1", "Friction X1", "Theme T1"]));
+    expect(document.querySelectorAll('[data-testid="card-type"]')).toHaveLength(0);
     expect(divider(c.dividers.friction)).not.toBeNull();
     expect(divider(c.dividers.report)).not.toBeNull();
     const report = screen.getByTestId("report-card");
