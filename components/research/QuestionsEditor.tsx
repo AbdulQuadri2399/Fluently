@@ -4,7 +4,6 @@ import { ArrowDownIcon, ArrowUpIcon, PlusIcon, XIcon } from "@phosphor-icons/rea
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { IconButton } from "@/components/ui/icon-button";
-import { Input } from "@/components/ui/input";
 import { FieldHelp, Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { MAX_QUESTIONS, MIN_QUESTIONS } from "@/lib/research/limits";
@@ -86,7 +85,7 @@ export function QuestionsEditor({
     <div className="grid gap-2">
       <ol className="grid gap-2">
         {value.map((q, i) => (
-          <li key={i} className="flex items-center gap-1.5">
+          <li key={i} className="flex items-start gap-1.5">
             <span
               aria-hidden="true"
               className="w-5 shrink-0 text-right font-mono text-caption text-muted"
@@ -96,12 +95,18 @@ export function QuestionsEditor({
             <label htmlFor={`${idPrefix}-${i}`} className="sr-only">
               {c.label(i + 1)}
             </label>
-            <Input
+            <Textarea
               id={`${idPrefix}-${i}`}
               value={q}
+              rows={1}
               disabled={disabled}
               maxLength={300}
-              onChange={(e) => set(i, e.target.value)}
+              // The box grows to show the whole question; Enter adds no line breaks.
+              className="min-h-9 resize-none py-1.5 [field-sizing:content]"
+              onKeyDown={(e) => {
+                if (e.key === "Enter") e.preventDefault();
+              }}
+              onChange={(e) => set(i, e.target.value.replace(/\n/g, " "))}
             />
             <IconButton
               label={c.moveUp(i + 1)}
