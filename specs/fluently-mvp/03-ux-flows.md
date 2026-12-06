@@ -852,6 +852,13 @@ Format: user action → system response → resulting state (ACs).
 | questions.staleNote | "Research has already run. Changing the questions marks it out of date." |
 | questions.failed | "Couldn't save. Check your connection and try again." |
 
+**Added 2026-12-06 (dark by default): please confirm this wording.** In the account menu.
+
+| Key | Copy |
+|---|---|
+| shell.appearance | "Appearance" |
+| shell.themes | "Dark" / "Light" / "Match my computer" (dark is the default) |
+
 ## 8. Behavioural design notes (for Fluently's own interface)
 
 - **Next action always visible (SCR8):** reduces the memory load of a 7-stage pipeline; supports LEMES memorability.

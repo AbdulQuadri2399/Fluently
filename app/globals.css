@@ -1,6 +1,17 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+/* Theme (owner, 2026-12-06): dark by default. <html data-theme> is "dark", "light" or "system"
+   (follows the computer), from the member's Appearance choice (a cookie). */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="system"] {
+    color-scheme: dark;
+  }
+}
+
 /* Purpose colours: Paper & Ink (DS10), from design-system/tokens/fluently.purpose.tokens.json.
    Text pairs are checked >= 4.5:1 and lines >= 3:1 by tests/unit/tokens.test.ts. */
 
@@ -47,8 +58,50 @@
   --kind-mixed: #a21caf;
 }
 
+:root[data-theme="dark"] {
+  --paper: #161512;
+  --canvas: #1a1915;
+  --surface: #1f1d19;
+  --soft: #24221d;
+  --line: #34312b;
+  --line-strong: #47433b;
+  --field: #78715f;
+  --ink: #ece8df;
+  --muted: #a8a193;
+  --on-action: #161512;
+  --action: #ece8df;
+  --info: #8fa8ff;
+  --info-bg: #1d2647;
+  --ok: #34c26a;
+  --ok-bg: #1e2a20;
+  --warn: #f0a33a;
+  --warn-bg: #312812;
+  --bad: #ff6b5e;
+  --bad-bg: #3a1f1a;
+  --on-status: #161512;
+  --wire: #8d8678;
+  --type-source: #c9c1b1;
+  --type-source-bg: #2f2c25;
+  --type-finding: #4fd1b8;
+  --type-finding-bg: #123a33;
+  --type-friction: #fb8a4c;
+  --type-friction-bg: #40210f;
+  --type-theme: #b79bff;
+  --type-theme-bg: #2c2147;
+  --type-objective: #8fa8ff;
+  --type-objective-bg: #1d2647;
+  --type-email: #f472b6;
+  --type-email-bg: #3d1228;
+  --type-opportunity: #facc15;
+  --type-opportunity-bg: #3a2e08;
+  --type-neutral: #c9c1b1;
+  --type-neutral-bg: #2f2c25;
+  --kind-qualitative: #5fd0e6;
+  --kind-quantitative: #a5a3ff;
+  --kind-mixed: #ef7fe8;
+}
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root[data-theme="system"] {
     --paper: #161512;
     --canvas: #1a1915;
     --surface: #1f1d19;
@@ -106,8 +159,12 @@
   --ease-emphasis: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+:root[data-theme="dark"] {
+  --shadow-1: 0 0 0 1px var(--line);
+  --shadow-2: 0 0 0 1px var(--line);
+}
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root[data-theme="system"] {
     --shadow-1: 0 0 0 1px var(--line);
     --shadow-2: 0 0 0 1px var(--line);
   }
@@ -118,8 +175,12 @@
   --action-hover: #33302a;
   --bad-hover: #a51f17;
 }
+:root[data-theme="dark"] {
+  --action-hover: #d9d4c9;
+  --bad-hover: #ff8a80;
+}
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root[data-theme="system"] {
     --action-hover: #d9d4c9;
     --bad-hover: #ff8a80;
   }
@@ -428,6 +489,8 @@
   --sidebar-page: var(--paper);
   --sidebar-subtle: var(--soft);
   --sidebar-surface: var(--surface);
+  --sidebar-accent: var(--info);
+  --sidebar-accent-bg: var(--info-bg);
 }
 
 /* ProjectHeader (components/canvas/ProjectShell.tokens.json) */

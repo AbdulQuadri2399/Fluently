@@ -39,7 +39,8 @@ function NavLink({
       title={collapsed ? label : undefined}
       className={cn(
         "flex h-8 items-center gap-2.5 rounded-sm px-2 text-small font-medium text-(color:--sidebar-muted) hover:bg-(--sidebar-subtle) hover:text-(color:--sidebar-ink)",
-        "aria-[current=page]:bg-(--sidebar-canvas) aria-[current=page]:text-(color:--sidebar-ink) [&_svg]:size-4",
+        // The current page stands out (owner, 2026-12-06): ink-blue tint, bold, and a bar on the left.
+        "relative aria-[current=page]:bg-(--sidebar-accent-bg) aria-[current=page]:font-semibold aria-[current=page]:text-(color:--sidebar-accent) aria-[current=page]:before:absolute aria-[current=page]:before:inset-y-1.5 aria-[current=page]:before:left-0 aria-[current=page]:before:w-[3px] aria-[current=page]:before:rounded-full aria-[current=page]:before:bg-(--sidebar-accent) [&_svg]:size-4",
       )}
     >
       {icon}
@@ -61,6 +62,7 @@ export function Sidebar({
   onHelp: () => void;
 }) {
   const router = useRouter();
+  const pathname = usePathname();
   const [collapsed, setCollapsed] = useState(false);
   const [query, setQuery] = useState("");
   const searchRef = useRef<HTMLInputElement>(null);
@@ -80,7 +82,7 @@ export function Sidebar({
   return (
     <aside
       className={cn(
-        "sticky top-0 flex h-dvh flex-col gap-3.5 border-r border-(color:--sidebar-border) bg-(--sidebar-page) px-3 py-4 transition-[width] duration-(--sidebar-duration-base) ease-standard",
+        "sticky top-0 flex h-dvh flex-col gap-3.5 border-r border-(color:--sidebar-border) bg-(--sidebar-page) px-3 py-4 transition-[width] duration-(--sidebar-duration-(--sidebar-duration-base)) ease-standard",
         collapsed ? "w-[60px]" : "w-[232px]",
       )}
     >
@@ -157,7 +159,8 @@ export function Sidebar({
             <Link
               key={p.id}
               href={`/projects/${p.id}`}
-              className="flex items-center justify-between gap-2 rounded-sm px-2 py-1.5 text-small hover:bg-(--sidebar-subtle)"
+              aria-current={pathname.startsWith(`/projects/${p.id}`) ? "page" : undefined}
+              className="relative flex items-center justify-between gap-2 rounded-sm px-2 py-1.5 text-small hover:bg-(--sidebar-subtle) aria-[current=page]:bg-(--sidebar-accent-bg) aria-[current=page]:font-semibold aria-[current=page]:text-(color:--sidebar-accent) aria-[current=page]:before:absolute aria-[current=page]:before:inset-y-1.5 aria-[current=page]:before:left-0 aria-[current=page]:before:w-[3px] aria-[current=page]:before:rounded-full aria-[current=page]:before:bg-(--sidebar-accent)"
             >
               <span className="truncate">{p.name}</span>
               {p.status === "waiting" || p.status === "running" ? (

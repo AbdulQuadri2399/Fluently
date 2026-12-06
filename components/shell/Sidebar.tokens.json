@@ -43,6 +43,14 @@
     "surface": {
       "$type": "color",
       "$value": "{bg.surface}"
+    },
+    "accent": {
+      "$type": "color",
+      "$value": "{accent.default}"
+    },
+    "accent-bg": {
+      "$type": "color",
+      "$value": "{accent.subtle}"
     }
   }
 }

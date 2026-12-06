@@ -11,6 +11,8 @@ export const shellCopy = {
   account: "Account",
   main: "Main",
   signOut: "Sign out",
+  appearance: "Appearance",
+  themes: { dark: "Dark", light: "Light", system: "Match my computer" },
   waitingShort: "Decide",
   runningShort: "Running",
   desktopOnly:

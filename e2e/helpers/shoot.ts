@@ -16,7 +16,8 @@ export async function shoot(
   const original = page.viewportSize();
   const files: string[] = [];
   for (const theme of THEMES) {
-    await page.emulateMedia({ colorScheme: theme });
+    // Dark is the default (owner, 2026-12-06): switch the page's theme directly for each picture.
+    await page.evaluate((t) => (document.documentElement.dataset.theme = t), theme);
     for (const width of opts.widths ?? WIDTHS) {
       await page.setViewportSize({ width, height: 800 });
       const file = `e2e/screenshots/${name}-${theme}-${width}.png`;
@@ -25,6 +26,6 @@ export async function shoot(
     }
   }
   if (original) await page.setViewportSize(original);
-  await page.emulateMedia({ colorScheme: null });
+  await page.evaluate(() => (document.documentElement.dataset.theme = "dark"));
   return files;
 }

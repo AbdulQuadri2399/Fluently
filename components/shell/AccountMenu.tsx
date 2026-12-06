@@ -1,6 +1,9 @@
 "use client";
 
-import { SignOutIcon } from "@phosphor-icons/react/dist/ssr";
+import { CheckIcon, SignOutIcon } from "@phosphor-icons/react/dist/ssr";
+import { useState } from "react";
+import { setTheme } from "@/lib/actions/theme";
+import { DEFAULT_THEME, THEMES, parseTheme, type Theme } from "@/lib/theme";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -22,8 +25,13 @@ export function AccountMenu({
   signOut: () => Promise<void>;
   collapsed?: boolean;
 }) {
+  const [theme, setThemeState] = useState<Theme>(DEFAULT_THEME);
   return (
-    <DropdownMenu>
+    <DropdownMenu
+      onOpenChange={(open) => {
+        if (open) setThemeState(parseTheme(document.documentElement.dataset.theme));
+      }}
+    >
       <DropdownMenuTrigger
         aria-label={c.account}
         className="flex h-9 min-w-0 items-center gap-2.5 rounded-sm px-2 text-left text-small text-muted hover:bg-soft hover:text-ink"
@@ -33,6 +41,26 @@ export function AccountMenu({
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" side="top">
         <DropdownMenuLabel>{email}</DropdownMenuLabel>
+        <DropdownMenuSeparator />
+        <DropdownMenuLabel>{c.appearance}</DropdownMenuLabel>
+        {THEMES.map((t) => (
+          <DropdownMenuItem
+            key={t}
+            role="menuitemradio"
+            aria-checked={theme === t}
+            onSelect={() => {
+              // Takes effect at once; the cookie keeps it for the next visit.
+              document.documentElement.dataset.theme = t;
+              setThemeState(t);
+              void setTheme(t);
+            }}
+          >
+            <span aria-hidden="true" className="w-4">
+              {theme === t ? <CheckIcon className="size-4" /> : null}
+            </span>
+            {c.themes[t]}
+          </DropdownMenuItem>
+        ))}
         <DropdownMenuSeparator />
         <DropdownMenuItem onSelect={() => void signOut()}>
           <SignOutIcon aria-hidden="true" className="size-4" />

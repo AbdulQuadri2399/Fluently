@@ -26,7 +26,7 @@ function contrast(a: string, b: string): number {
 }
 
 const light = block(/:root\s*\{([^}]*)\}/);
-const dark = block(/@media \(prefers-color-scheme: dark\)\s*\{\s*:root\s*\{([^}]*)\}/);
+const dark = block(/:root\[data-theme="dark"\]\s*\{([^}]*--paper[^}]*)\}/);
 
 const backgrounds = ["paper", "canvas", "surface", "soft"];
 const texts = ["ink", "muted", "ok", "warn", "bad", "info"];
