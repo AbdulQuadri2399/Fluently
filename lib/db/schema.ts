@@ -85,6 +85,8 @@ export const members = pgTable(
     role: text("role").notNull().default("member"),
     active: boolean("active").notNull().default(true),
     onboardedAt: timestamp("onboarded_at", { withTimezone: true }),
+    // AC32.2: review the research questions before research runs (remembered per member).
+    reviewQuestions: boolean("review_questions").notNull().default(true),
     ...timestamps(),
   },
   (t) => [
@@ -917,6 +919,50 @@ export const emails = pgTable(
       withCheck: sql`public.is_member(${t.workspaceId}) and ${t.addedBy} = ${authUid}`,
     }),
     pgPolicy("emails_delete", {
+      for: "delete",
+      to: authenticatedRole,
+      using: isMember("workspace_id"),
+    }),
+  ],
+).enableRLS();
+
+// ---------- Phase 1: research questions (AC32.1 to AC32.4, 04 D41) ----------
+
+export const researchQuestions = pgTable(
+  "research_questions",
+  {
+    id: id(),
+    workspaceId: uuid("workspace_id")
+      .notNull()
+      .references(() => workspaces.id, { onDelete: "restrict" }),
+    projectId: uuid("project_id")
+      .notNull()
+      .references(() => projects.id, { onDelete: "cascade" }),
+    position: integer("position").notNull().default(0),
+    text: text("text").notNull(),
+    // Written by the AI from the objectives, or by a person (typed or pasted).
+    origin: text("origin").notNull().default("ai"),
+    createdBy: uuid("created_by").references(() => members.id, { onDelete: "set null" }),
+    updatedBy: uuid("updated_by").references(() => members.id, { onDelete: "set null" }),
+    ...timestamps(),
+  },
+  (t) => [
+    check("research_questions_text_length", sql`char_length(${t.text}) between 3 and 300`),
+    check("research_questions_origin_valid", sql`${t.origin} in ('ai','human')`),
+    index("research_questions_project_idx").on(t.projectId, t.position),
+    memberRead("research_questions"),
+    pgPolicy("research_questions_insert", {
+      for: "insert",
+      to: authenticatedRole,
+      withCheck: isMember("workspace_id"),
+    }),
+    pgPolicy("research_questions_update", {
+      for: "update",
+      to: authenticatedRole,
+      using: isMember("workspace_id"),
+      withCheck: isMember("workspace_id"),
+    }),
+    pgPolicy("research_questions_delete", {
       for: "delete",
       to: authenticatedRole,
       using: isMember("workspace_id"),

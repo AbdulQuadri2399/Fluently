@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { ready } from "./helpers/ready";
-import { openReadyForResearch } from "./helpers/research";
+import { openReadyForResearch, startResearch } from "./helpers/research";
 import { serviceClient } from "./helpers/workspace";
 
 test("FF12 stage pauses at cap; member confirms; run continues (AC27.3, AC27.4)", async ({
@@ -29,7 +29,7 @@ test("FF12 stage pauses at cap; member confirms; run continues (AC27.3, AC27.4)"
     page.getByText(/This project has used £10\.\d\d of its £10\.00 AI budget\./),
   ).toBeVisible();
 
-  await page.getByRole("button", { name: "Start research" }).click();
+  await startResearch(page);
   await expect(
     page.getByText(
       "This project has reached its £10.00 AI budget. Continue anyway, or ask an admin to raise it.",

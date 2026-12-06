@@ -26,3 +26,23 @@ export async function openReadyForResearch(page: Page, brief?: string) {
   await ready(page);
   return projectId;
 }
+
+/**
+ * Presses Start research. Members review the questions first by default (P1.8, AC32.2), so when the
+ * questions dialog opens, wait for them and start from there.
+ */
+export async function startResearch(page: Page) {
+  await page.getByRole("button", { name: "Start research" }).click();
+  const dialog = page.getByRole("dialog", { name: "Research questions" });
+  const opened = await dialog
+    .waitFor({ state: "visible", timeout: 10_000 })
+    .then(() => true)
+    .catch(() => false);
+  if (opened) {
+    await expect(dialog.getByLabel("Question 1", { exact: true })).toHaveValue(/\S/, {
+      timeout: 30_000,
+    });
+    await dialog.getByRole("button", { name: "Start research" }).click();
+    await expect(dialog).toBeHidden({ timeout: 30_000 });
+  }
+}

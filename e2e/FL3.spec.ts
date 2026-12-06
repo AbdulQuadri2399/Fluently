@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { openReadyForResearch } from "./helpers/research";
+import { openReadyForResearch, startResearch } from "./helpers/research";
 import { shoot } from "./helpers/shoot";
 
 test("FL3 research → choose opportunities → approve (fake AI) (AC11.1, AC12.5, AC14.1–AC14.3)", async ({
@@ -7,7 +7,7 @@ test("FL3 research → choose opportunities → approve (fake AI) (AC11.1, AC12.
 }) => {
   test.setTimeout(120_000);
   await openReadyForResearch(page);
-  await page.getByRole("button", { name: "Start research" }).click();
+  await startResearch(page);
   await expect(
     page.getByText("Research is done. Choose which opportunities to take forward."),
   ).toBeVisible({ timeout: 30_000 });

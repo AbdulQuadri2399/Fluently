@@ -3,6 +3,7 @@
 import { archiveProject } from "@/lib/actions/projects";
 import * as emailActions from "@/lib/actions/email";
 import * as a from "@/lib/actions/intake";
+import * as q from "@/lib/actions/questions";
 import { createClient } from "@/lib/supabase/client";
 import type { UploadKind } from "@/lib/uploads/rules";
 import { BriefPage, type BriefData } from "./BriefPage";
@@ -51,6 +52,12 @@ export function BriefScreen({ data }: { data: BriefData }) {
         override: a.recordOverride,
         retryEthics: a.retryEthics,
         archive: archiveProject,
+        questions: {
+          list: q.listQuestions,
+          save: q.saveQuestions,
+          write: q.writeQuestions,
+          setReview: q.setReviewQuestions,
+        },
       }}
     />
   );

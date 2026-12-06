@@ -401,14 +401,14 @@ isOneToOne: false
                   ]
                 },"members": {
                   Row: {
-                    "active": boolean,"created_at": string,"display_name": string | null,"email": string,"id": string,"onboarded_at": string | null,"role": string,"updated_at": string,"workspace_id": string
+                    "active": boolean,"created_at": string,"display_name": string | null,"email": string,"id": string,"onboarded_at": string | null,"review_questions": boolean,"role": string,"updated_at": string,"workspace_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "active"?: boolean,"created_at"?: string,"display_name"?: string | null,"email": string,"id": string,"onboarded_at"?: string | null,"role"?: string,"updated_at"?: string,"workspace_id": string
+                    "active"?: boolean,"created_at"?: string,"display_name"?: string | null,"email": string,"id": string,"onboarded_at"?: string | null,"review_questions"?: boolean,"role"?: string,"updated_at"?: string,"workspace_id": string
                   }
                   Update: {
-                    "active"?: boolean,"created_at"?: string,"display_name"?: string | null,"email"?: string,"id"?: string,"onboarded_at"?: string | null,"role"?: string,"updated_at"?: string,"workspace_id"?: string
+                    "active"?: boolean,"created_at"?: string,"display_name"?: string | null,"email"?: string,"id"?: string,"onboarded_at"?: string | null,"review_questions"?: boolean,"role"?: string,"updated_at"?: string,"workspace_id"?: string
                   }
                   Relationships: [
                     {
@@ -623,6 +623,44 @@ isOneToOne: false
       referencedColumns: ["id"]
     },{
       foreignKeyName: "projects_workspace_id_workspaces_id_fk"
+      columns: ["workspace_id"]
+isOneToOne: false
+      referencedRelation: "workspaces"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"research_questions": {
+                  Row: {
+                    "created_at": string,"created_by": string | null,"id": string,"origin": string,"position": number,"project_id": string,"text": string,"updated_at": string,"updated_by": string | null,"workspace_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"created_by"?: string | null,"id"?: string,"origin"?: string,"position"?: number,"project_id": string,"text": string,"updated_at"?: string,"updated_by"?: string | null,"workspace_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"created_by"?: string | null,"id"?: string,"origin"?: string,"position"?: number,"project_id"?: string,"text"?: string,"updated_at"?: string,"updated_by"?: string | null,"workspace_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "research_questions_created_by_members_id_fk"
+      columns: ["created_by"]
+isOneToOne: false
+      referencedRelation: "members"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "research_questions_project_id_projects_id_fk"
+      columns: ["project_id"]
+isOneToOne: false
+      referencedRelation: "projects"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "research_questions_updated_by_members_id_fk"
+      columns: ["updated_by"]
+isOneToOne: false
+      referencedRelation: "members"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "research_questions_workspace_id_workspaces_id_fk"
       columns: ["workspace_id"]
 isOneToOne: false
       referencedRelation: "workspaces"
@@ -939,6 +977,9 @@ isOneToOne: false
                            },
 "retry_research":
 { Args: { "p_run": string,"p_synthesis_only": boolean }; Returns: string
+                           },
+"save_research_questions":
+{ Args: { "p_origin"?: string,"p_project": string,"p_questions": (string)[] }; Returns: undefined
                            },
 "save_toolkit_version":
 { Args: { "p_file_name": string,"p_principles": Json,"p_relations": Json,"p_warnings": Json }; Returns: {

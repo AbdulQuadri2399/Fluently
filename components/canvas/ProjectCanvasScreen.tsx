@@ -1,5 +1,6 @@
 "use client";
 
+import * as questionActions from "@/lib/actions/questions";
 import * as canvasActions from "@/lib/actions/canvas";
 import * as auditActions from "@/lib/actions/audit";
 import * as emailActions from "@/lib/actions/email";
@@ -76,6 +77,12 @@ export function ProjectCanvasScreen({ tree, budget }: { tree: ProjectTree; budge
         confirmOverCap: canvasActions.confirmOverCap,
         raiseProjectCap: canvasActions.raiseProjectCap,
         startStage: canvasActions.startStage,
+        questions: {
+          list: questionActions.listQuestions,
+          save: questionActions.saveQuestions,
+          write: questionActions.writeQuestions,
+          setReview: questionActions.setReviewQuestions,
+        },
         cancelStage: canvasActions.cancelStage,
         reorderNodes: canvasActions.reorderNodes,
         getNodeHistory: canvasActions.getNodeHistory,

@@ -831,6 +831,27 @@ Format: user action → system response → resulting state (ACs).
 | audit.research.agrees / audit.research.conflicts | "Research agrees" / "Research disagrees" |
 | quickAudit.preview | "Preview: toolkit only. The Audit report adds what the research says." |
 
+**Added 2026-12-06 (P1.8, research questions, AC32.1 to AC32.4): please confirm this wording.** Shown in a dialog when *Start research* is pressed (if the member reviews questions first) and as a section on the Brief once the objectives are approved.
+
+| Key | Copy |
+|---|---|
+| questions.title | "Research questions" |
+| questions.help | "Written from your objectives and audience. Research looks for answers to these, and the Research report is organised by them. Keep 3 to 8." |
+| questions.writing | "Writing questions from your objectives…" |
+| questions.writeFailed | "Couldn't write questions just now. Add your own, or try again." |
+| questions.writeAgain | "Write them again" |
+| questions.label | "Question {n}" (field name) |
+| questions.add / remove / moveUp / moveDown | "Add a question" / "Remove question {n}" / "Move question {n} up" / "Move question {n} down" |
+| questions.paste / pasteLabel / pasteHelp / usePasted | "Paste your own" / "Your questions" / "One question per line. This replaces the list." / "Use these" |
+| questions.tooFew / tooMany / tooShort | "Keep at least 3 questions." / "Keep 8 questions at most." / "Each question needs a few words." |
+| questions.review | "Review questions before research runs" |
+| questions.cost | "Research will cost about {£x} in AI use." |
+| questions.start / starting / cancel | "Start research" / "Starting…" / "Cancel" |
+| questions.save / saving / saved | "Save questions" / "Saving…" / "Questions saved." |
+| questions.savedStale | "Questions saved. The research is now out of date; run it again to use them." |
+| questions.staleNote | "Research has already run. Changing the questions marks it out of date." |
+| questions.failed | "Couldn't save. Check your connection and try again." |
+
 ## 8. Behavioural design notes (for Fluently's own interface)
 
 - **Next action always visible (SCR8):** reduces the memory load of a 7-stage pipeline; supports LEMES memorability.

@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { startResearch } from "./helpers/research";
 import { openNewBrief } from "./helpers/brief";
 import { ready } from "./helpers/ready";
 import { shoot } from "./helpers/shoot";
@@ -49,7 +50,7 @@ test("SCR5 tree: brief → ethics → canvas → research runs live → list vie
   await shoot(page, "SCR5-default");
 
   // Start research; steps tick live and Evidence cards arrive without a reload (AC11.2).
-  await page.getByRole("button", { name: "Start research" }).click();
+  await startResearch(page);
   await expect(page.getByText(/Research is running/)).toBeVisible({ timeout: 10000 });
   // MI15: lines into the card research is working on flow while it runs, then stop.
   await expect

@@ -1,5 +1,7 @@
 "use client";
 
+import { QuestionsSection } from "@/components/research/QuestionsSection";
+import type { QuestionsFns } from "@/components/research/QuestionsDialog";
 import { WarningCircleIcon } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -36,6 +38,8 @@ import { Select } from "@/components/ui/select";
 import { InlineAlert } from "@/components/ui/inline-alert";
 
 export type BriefActions = {
+  /** P1.8: the research questions, shown once the objectives are approved. */
+  questions?: QuestionsFns;
   saveField: (input: {
     projectId: string;
     field: IntakeField;
@@ -341,6 +345,9 @@ export function BriefPage({ data, actions }: { data: BriefData; actions: BriefAc
               </div>
             </div>
           </section>
+          {actions.questions ? (
+            <QuestionsSection projectId={project.id} fns={actions.questions} />
+          ) : null}
           {data.ethics ? (
             <EthicsPanel
               view={data.ethics}

@@ -262,6 +262,16 @@ export async function runResearch(
         .from("stage_runs")
         .update({ questions: questions as unknown as NonNullable<Json> })
         .eq("id", runId);
+      // P1.8: keep them on the project too, so people can see and edit them for the next run.
+      await db.from("research_questions").insert(
+        questions.map((text, position) => ({
+          workspace_id: workspaceId,
+          project_id: projectId,
+          position,
+          text,
+          origin: "ai",
+        })),
+      );
       await logEvent("questions", null, questions.length);
     } catch {
       // Questions help steer search; research carries on from the brief without them.

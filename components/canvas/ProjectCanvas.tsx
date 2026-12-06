@@ -1,5 +1,6 @@
 "use client";
 
+import { QuestionsDialog, type QuestionsFns } from "@/components/research/QuestionsDialog";
 import { ListIcon, TreeStructureIcon } from "@phosphor-icons/react/dist/ssr";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
@@ -33,6 +34,8 @@ import { TreeCanvas } from "./TreeCanvas";
 
 export type CanvasActions = {
   startStage: (projectId: string) => Promise<ActionResult<{ stageRunId: string }>>;
+  /** P1.8: review the research questions before research runs (AC32.1 to AC32.3). */
+  questions?: QuestionsFns;
   cancelStage: (projectId: string, runId: string) => Promise<ActionResult>;
   reorderNodes: (projectId: string, ids: string[]) => Promise<ActionResult>;
   getNodeHistory: (nodeId: string) => Promise<HistoryItem[]>;
@@ -97,6 +100,7 @@ export function ProjectCanvas({
   actions: CanvasActions;
   budget?: Budget;
 }) {
+  const [questionsOpen, setQuestionsOpen] = useState(false);
   const [activityOpen, setActivityOpen] = useState(false);
   const [addLane, setAddLane] = useState<Lane | null>(null);
   const [addingEmail, setAddingEmail] = useState(false);
@@ -440,10 +444,30 @@ export function ProjectCanvas({
           }}
         />
       ) : null}
+      {actions.questions ? (
+        <QuestionsDialog
+          projectId={tree.project.id}
+          fns={actions.questions}
+          open={questionsOpen}
+          onOpenChange={setQuestionsOpen}
+          onStart={async () => {
+            await actions.startStage(tree.project.id);
+            router.refresh();
+          }}
+        />
+      ) : null}
       <CheckpointBar
         projectId={tree.project.id}
         state={state}
         onStart={async () => {
+          // AC32.2: members who review questions first see them before research starts.
+          if (actions.questions) {
+            const q = await actions.questions.list(tree.project.id);
+            if (q.ok && q.data.review) {
+              setQuestionsOpen(true);
+              return;
+            }
+          }
           await actions.startStage(tree.project.id);
           router.refresh();
         }}

@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { openReadyForResearch } from "./helpers/research";
+import { openReadyForResearch, startResearch } from "./helpers/research";
 import { shoot } from "./helpers/shoot";
 
 const card = (page: Page, text: string) =>
@@ -10,7 +10,7 @@ test("Slice 8: trace, add, connect, delete with undo, merge, regenerate stale (A
 }) => {
   test.setTimeout(180_000);
   await openReadyForResearch(page);
-  await page.getByRole("button", { name: "Start research" }).click();
+  await startResearch(page);
   await expect(
     page.getByText("Research is done. Choose which opportunities to take forward."),
   ).toBeVisible({ timeout: 60_000 });

@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import { ready } from "./helpers/ready";
-import { openReadyForResearch } from "./helpers/research";
+import { openReadyForResearch, startResearch } from "./helpers/research";
 import { shoot } from "./helpers/shoot";
 
 test("Audit Report: sections, citations, citation check and download (AC15.1–AC15.4, AC12.8, AC13.5)", async ({
@@ -14,7 +14,7 @@ test("Audit Report: sections, citations, citation check and download (AC15.1–A
 
   await page.goto(`/projects/${projectId}`);
   await ready(page);
-  await page.getByRole("button", { name: "Start research" }).click();
+  await startResearch(page);
   await expect(
     page.getByText("Research is done. Choose which opportunities to take forward."),
   ).toBeVisible({ timeout: 60_000 });
