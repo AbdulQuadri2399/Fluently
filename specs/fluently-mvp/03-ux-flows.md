@@ -816,6 +816,21 @@ Format: user action → system response → resulting state (ACs).
 | card.type.friction | "Friction" (type label on a friction finding) |
 | evidence.kind | "Qualitative" / "Quantitative" / "Mixed" (AC33.10) |
 
+**Added 2026-12-06 (US34, two reports): please confirm this wording.**
+
+| Key | Copy |
+|---|---|
+| tabs | "Canvas" / "Brief" / "Research" / "Audit" (was "Report") |
+| lane.divider.researchReport | "Research report" (bottom of Findings) |
+| lane.divider.auditReport | "Audit report" (bottom of Themes; replaces "Audit Report") |
+| card.researchReport.summary | "{q} questions · {f} findings · {s} sources" |
+| card.auditReport.summary | "{e} emails · {i} issues · {t} themes" |
+| research.title / audit.title | "Research report" / "Audit report" |
+| research.question.unknown | "Still unknown" |
+| audit.lens.toolkit / audit.lens.research | "Toolkit" / "Research" |
+| audit.research.agrees / audit.research.conflicts | "Research agrees" / "Research disagrees" |
+| quickAudit.preview | "Preview: toolkit only. The Audit report adds what the research says." |
+
 ## 8. Behavioural design notes (for Fluently's own interface)
 
 - **Next action always visible (SCR8):** reduces the memory load of a 7-stage pipeline; supports LEMES memorability.
