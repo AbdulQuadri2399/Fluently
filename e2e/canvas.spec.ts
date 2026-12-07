@@ -63,6 +63,13 @@ test("SCR5 tree: brief → ethics → canvas → research runs live → list vie
   ).toBeVisible({ timeout: 30000 });
   await expect(page.locator("path.dash-flow")).toHaveCount(0);
 
+  // DS31: closed cards show number and title; Expand all opens a whole lane.
+  await shoot(page, "SCR5-cards-closed", { widths: [1280] });
+  await page.getByRole("button", { name: "Expand all Themes" }).click();
+  await expect(page.getByText("Why this strength").first()).toBeVisible();
+  await shoot(page, "SCR5-themes-open", { widths: [1280] });
+  await page.getByRole("button", { name: "Collapse all Themes" }).click();
+
   // Details panel via click; list view toggle.
   await expect(page.getByText("10 sources across 5 kinds")).toBeVisible();
   await page.getByText("Research sources").click();

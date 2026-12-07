@@ -168,6 +168,39 @@ export const canvasCopy = {
   sourcesCollecting: (done: number, of: number) => `Collecting sources · ${done} of ${of} kinds`,
   expand: "Expand card",
   collapse: "Collapse card",
+  // DS31 (owner, 2026-12-07): a card offers to open only when something is hidden, and says what.
+  opener: {
+    hide: "Hide details",
+    details: "Show details",
+    theme: (n: number) => `Show ${n} ${n === 1 ? "finding" : "findings"} and why`,
+    opportunity: "Show themes, principles and why",
+    finding: (n: number) => `Show what ${n} ${n === 1 ? "source says" : "sources say"}`,
+    friction: "Show the proof",
+    email: "Show the email",
+    assets: (n: number) => `Show ${n} ${n === 1 ? "asset" : "assets"}`,
+    sources: "Show the sources",
+    ethics: "Show why",
+  },
+  opened: {
+    builtFrom: "Built from",
+    tests: "Tests",
+    principles: "Toolkit principles",
+    whyStrength: "Why this strength",
+    whyConfidence: "Why this confidence",
+  },
+  expandAll: (lane: string) => `Expand all ${lane}`,
+  collapseAll: (lane: string) => `Collapse all ${lane}`,
+  /** Hover text on a card number: "F3: research finding 3". Gaps already spell it out. */
+  refTip: (ref: string) => {
+    const names: Record<string, string> = {
+      F: "research finding",
+      X: "friction finding",
+      T: "theme",
+      O: "opportunity",
+    };
+    const name = names[ref[0] ?? ""];
+    return name ? `${ref}: ${name} ${ref.slice(1)}` : ref;
+  },
   noRulesBroken: "No rules broken.",
   edit: {
     edit: "Edit",

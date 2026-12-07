@@ -76,5 +76,11 @@ test("Quick audit: run it on an email, read the findings, then add measured fact
     .locator(".react-flow__node")
     .filter({ has: page.getByTestId("card-ref").filter({ hasText: /X\d+/ }) });
   await expect(friction.first()).toBeAttached();
+  // DS31: a closed friction card shows its number and title; opening it shows the email and part.
+  await expect(friction.first()).not.toContainText("Welcome to Examplebank");
+  await friction
+    .first()
+    .getByRole("button", { name: "Show the proof" })
+    .evaluate((b: HTMLButtonElement) => b.click());
   await expect(friction.first()).toContainText("Welcome to Examplebank");
 });

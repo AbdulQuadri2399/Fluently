@@ -72,12 +72,12 @@ test("Email preview: safe by default, shows preheader and buttons, on the brief 
   await page.getByRole("button", { name: "Approve objectives" }).click();
   await page.getByRole("link", { name: "Go to canvas" }).click();
   const card = page.locator(".react-flow__node").filter({ hasText: "Welcome to Examplebank" });
-  await card.getByRole("button", { name: "Expand card" }).click();
+  await card.getByRole("button", { name: "Show the email" }).click();
   await expect(card.getByText("Your made-up account is ready.")).toBeVisible();
   await expect(card.getByText("Verify my identity")).toBeVisible();
   // The card shows the facts only; the one phone is in the details panel.
   await expect(card.locator("iframe")).toHaveCount(0);
   await shoot(page, "SCR5-email-card");
-  await card.getByRole("button", { name: "Collapse card" }).click();
+  await card.getByRole("button", { name: "Hide details" }).click();
   await expect(card.getByText("Verify my identity")).toHaveCount(0);
 });

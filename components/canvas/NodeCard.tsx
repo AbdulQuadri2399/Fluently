@@ -3,7 +3,6 @@
 import {
   BookOpenIcon,
   CaretDownIcon,
-  CaretUpIcon,
   DeviceMobileIcon,
   EnvelopeSimpleIcon,
   FlaskIcon,
@@ -31,6 +30,7 @@ import type { TreeNode } from "@/lib/canvas/load";
 import { mi } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import { StatusCircle } from "@/components/ui/status-circle";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { runState } from "@/lib/canvas/runState";
 import { AttachmentStrip } from "./AttachmentStrip";
 import { EvidenceKind, type EvidenceKindValue } from "./EvidenceKind";
@@ -109,6 +109,8 @@ export type CardData = {
   node: TreeNode;
   /** The card's reference number, e.g. "F3" (DS30). */
   cardRef?: string;
+  /** Reference numbers of the cards this one is built from: findings for a theme (DS31). */
+  links?: string[];
   running: boolean;
   isNew: boolean;
   delayMs: number;
@@ -234,6 +236,98 @@ function Expanded({
   );
 }
 
+/** Cards whose closed state shows only the number and title (DS31, owner 2026-12-07). */
+const COMPACT = new Set(["finding", "theme", "opportunity", "gap"]);
+
+/**
+ * What the footer line of a card says, or null when nothing is hidden, so there is nothing to
+ * open (DS31). Only cards that can show more get an opener.
+ */
+export function openerLabel(node: TreeNode, links: string[] = [], canLoadEmail = true) {
+  const d = node.data as {
+    origin?: string;
+    sourceNotes?: unknown[];
+    count?: number;
+    groups?: { items?: unknown }[];
+    reasons?: unknown[];
+    body?: string;
+  };
+  const o = c.opener;
+  switch (node.type) {
+    case "theme":
+      return links.length ? o.theme(links.length) : o.details;
+    case "opportunity":
+      return o.opportunity;
+    case "finding":
+      if (d.origin === "friction") return o.friction;
+      return d.sourceNotes?.length ? o.finding(d.sourceNotes.length) : o.details;
+    case "gap":
+      return o.details;
+    case "email":
+      return canLoadEmail ? o.email : null;
+    case "asset_set":
+      return (d.count ?? 0) > 0 ? o.assets(d.count ?? 0) : null;
+    case "source":
+      return d.groups?.length ? o.sources : null;
+    case "ethics":
+      return node.status === "flagged" || node.status === "overridden" ? o.ethics : null;
+    case "objective":
+    case "override":
+      return null;
+    default:
+      return d.body || d.groups?.length ? o.details : null;
+  }
+}
+
+/** The reasons an opened theme, opportunity or gap shows (DS31): what it's built from and why. */
+function Reasons({ node, links }: { node: TreeNode; links: string[] }) {
+  const d = node.data as { confidenceReason?: string; principles?: string[] };
+  const rows: ReactNode[] = [];
+  if (links.length && node.type !== "finding")
+    rows.push(
+      <div key="l">
+        <span className="mb-1 block text-[11.5px] font-medium text-(color:--tree-card-muted)">
+          {node.type === "gap" ? c.opened.tests : c.opened.builtFrom}
+        </span>
+        <span className="flex flex-wrap gap-1.5">
+          {links.map((r) => (
+            <span
+              key={r}
+              data-testid="card-link"
+              className="rounded-xs bg-(--tree-card-subtle) px-1.5 text-[11.5px] font-semibold tabular-nums text-(color:--tree-card-fg)"
+            >
+              {r}
+            </span>
+          ))}
+        </span>
+      </div>,
+    );
+  if (node.type === "opportunity" && d.principles?.length)
+    rows.push(
+      <div key="p">
+        <span className="mb-1 block text-[11.5px] font-medium text-(color:--tree-card-muted)">
+          {c.opened.principles}
+        </span>
+        <span>{d.principles.join(", ")}</span>
+      </div>,
+    );
+  if (d.confidenceReason && (node.type === "theme" || node.type === "opportunity"))
+    rows.push(
+      <div key="w">
+        <span className="mb-1 block text-[11.5px] font-medium text-(color:--tree-card-muted)">
+          {node.type === "theme" ? c.opened.whyStrength : c.opened.whyConfidence}
+        </span>
+        <span>{c.labels.confidenceReason[d.confidenceReason] ?? d.confidenceReason}</span>
+      </div>,
+    );
+  if (!rows.length) return null;
+  return (
+    <div className="grid gap-2.5 border-t border-(color:--tree-card-border) pt-2.5 text-caption text-(color:--tree-card-fg)">
+      {rows}
+    </div>
+  );
+}
+
 /** What is behind a card, when something is: an email, uploaded screens, or gathered sources. */
 function attachment(node: TreeNode) {
   const d = node.data as { count?: number; groups?: { count?: number }[] };
@@ -262,9 +356,11 @@ export function CardBody({
   onMoveAssets,
   loadEmail,
   cardRef,
+  links = [],
 }: {
   node: TreeNode;
   running: boolean;
+  links?: string[];
   /** "F3", "T1"… (DS30): replaces the icon tile and the repeated type label. */
   cardRef?: string;
   selected?: boolean;
@@ -287,6 +383,13 @@ export function CardBody({
   const typeLabel = tone === "friction" ? c.frictionLabel : v.typeLabel;
   const kind = (node.data as { evidenceKind?: EvidenceKindValue }).evidenceKind;
   const others = v.markers.filter((m) => m.kind !== "stale");
+  const opener = onToggle ? openerLabel(node, links, Boolean(loadEmail)) : null;
+  const open = expanded && Boolean(opener);
+  // DS31: a closed finding, theme, opportunity or gap shows only its number and title; the
+  // summary and tags come with opening it. Warnings (failed, flagged) always show.
+  const closedCompact = COMPACT.has(node.type) && Boolean(opener) && !open;
+  const showKind = kind && !closedCompact;
+  const showTag = v.tag && !closedCompact;
   return (
     <div
       className={cn(
@@ -318,26 +421,29 @@ export function CardBody({
         <span className="grid min-w-0 flex-1 gap-0.5">
           {cardRef ? (
             // DS30: the lane or divider already says what these cards are; the card carries only
-            // its reference number, with a small icon in the type's colour.
-            <span
-              data-testid="card-ref"
-              data-tone={tone}
-              className={cn(
-                "inline-flex items-center gap-1 text-[11.5px] font-semibold tracking-[0.02em] tabular-nums",
-                LABEL[tone],
-              )}
-            >
-              {running_ ? (
-                <span
-                  aria-hidden="true"
-                  className="size-3 animate-spin rounded-full border-2 border-(color:--tree-card-spinner-track) border-t-(color:--tree-card-spinner-arc)"
-                />
-              ) : (
-                <Icon aria-hidden className="size-3" />
-              )}
-              <span className="sr-only">{typeLabel} </span>
-              {cardRef}
-            </span>
+            // its reference number, with a small icon in the type's colour. Hovering it spells the
+            // type out (DS31).
+            <RefTip cardRef={cardRef}>
+              <span
+                data-testid="card-ref"
+                data-tone={tone}
+                className={cn(
+                  "inline-flex items-center gap-1 text-[11.5px] font-semibold tracking-[0.02em] tabular-nums",
+                  LABEL[tone],
+                )}
+              >
+                {running_ ? (
+                  <span
+                    aria-hidden="true"
+                    className="size-3 animate-spin rounded-full border-2 border-(color:--tree-card-spinner-track) border-t-(color:--tree-card-spinner-arc)"
+                  />
+                ) : (
+                  <Icon aria-hidden className="size-3" />
+                )}
+                <span className="sr-only">{typeLabel} </span>
+                {cardRef}
+              </span>
+            </RefTip>
           ) : typeLabel !== v.title ? (
             <span
               data-testid="card-type"
@@ -346,21 +452,19 @@ export function CardBody({
               {typeLabel}
             </span>
           ) : null}
-          <span className={cn("text-small font-semibold", !expanded && "line-clamp-2")}>
-            {v.title}
-          </span>
-          <span
-            className={cn(
-              "text-caption text-(color:--tree-card-muted)",
-              !expanded && "line-clamp-2",
-            )}
-          >
-            {v.status}
-          </span>
-          {others.length || v.tag || kind ? (
+          <span className={cn("text-small font-semibold", !open && "line-clamp-2")}>{v.title}</span>
+          {closedCompact ? null : (
+            <span
+              data-testid="card-status"
+              className={cn("text-caption text-(color:--tree-card-muted)", !open && "line-clamp-2")}
+            >
+              {v.status}
+            </span>
+          )}
+          {others.length || showTag || showKind ? (
             <span className="mt-1 flex flex-wrap items-center gap-1.5">
-              {kind ? <EvidenceKind kind={kind} label={c.evidenceKind[kind]} /> : null}
-              {v.tag ? <StrengthTag level={v.tag.level} of={v.tag.of} /> : null}
+              {showKind ? <EvidenceKind kind={kind} label={c.evidenceKind[kind]} /> : null}
+              {showTag && v.tag ? <StrengthTag level={v.tag.level} of={v.tag.of} /> : null}
               {others.map((m) => (
                 <span
                   key={m.kind}
@@ -379,31 +483,13 @@ export function CardBody({
           ) : null}
         </span>
         <span className="flex shrink-0 flex-col items-center gap-1.5">
-          {/* The status circle sits above the expand arrow (DS17). */}
+          {/* The status circle sits top-right (DS17); the opener is the card's footer (DS31). */}
           {rs ? (
             <StatusCircle
               state={rs.state}
               label={c.runState[rs.state]}
               reason={rs.reason ? c.runState[rs.reason] : undefined}
             />
-          ) : null}
-          {onToggle ? (
-            <button
-              type="button"
-              aria-label={expanded ? c.collapse : c.expand}
-              aria-expanded={expanded}
-              onClick={(e) => {
-                e.stopPropagation();
-                onToggle(node.id);
-              }}
-              className="nodrag grid size-5 place-items-center rounded-xs text-(color:--tree-card-muted) hover:bg-(--tree-card-subtle) hover:text-(color:--tree-card-fg)"
-            >
-              {expanded ? (
-                <CaretUpIcon aria-hidden="true" className="size-3.5" />
-              ) : (
-                <CaretDownIcon aria-hidden="true" className="size-3.5" />
-              )}
-            </button>
           ) : null}
         </span>
       </div>
@@ -416,8 +502,12 @@ export function CardBody({
           selected={selected}
         />
       ) : null}
-      {expanded ? (
-        <div className="animate-in fade-in-0 duration-base">
+      {open ? (
+        <div
+          id={`card-more-${node.id}`}
+          className="grid gap-2.5 animate-in fade-in-0 duration-base"
+        >
+          <Reasons node={node} links={links} />
           <Expanded
             node={node}
             onAddSource={onAddSource}
@@ -426,7 +516,41 @@ export function CardBody({
           />
         </div>
       ) : null}
+      {opener && onToggle ? (
+        // DS31: the opener says what is hidden, spans the card's width (a target of at least
+        // 36px, above the 24px minimum) and sits at the foot, where the hidden part will appear.
+        <button
+          type="button"
+          data-testid="card-opener"
+          aria-expanded={open}
+          aria-controls={open ? `card-more-${node.id}` : undefined}
+          onClick={(e) => {
+            e.stopPropagation();
+            onToggle(node.id);
+          }}
+          className="nodrag -mx-3 -mb-3 flex min-h-9 items-center gap-1.5 rounded-b-md border-t border-dashed border-(color:--tree-card-border) px-3 text-left text-caption font-medium text-(color:--tree-card-fg) hover:bg-(--tree-card-subtle) focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(color:--tree-card-selected)"
+        >
+          <CaretDownIcon
+            aria-hidden="true"
+            className={cn(
+              "size-3.5 shrink-0 text-(color:--tree-card-muted) transition-transform duration-fast motion-reduce:transition-none",
+              open && "rotate-180",
+            )}
+          />
+          {open ? c.opener.hide : opener}
+        </button>
+      ) : null}
     </div>
+  );
+}
+
+/** Hover text on a card number (DS31): "F3: research finding 3". */
+function RefTip({ cardRef, children }: { cardRef: string; children: ReactNode }) {
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>{children}</TooltipTrigger>
+      <TooltipContent side="top">{c.refTip(cardRef)}</TooltipContent>
+    </Tooltip>
   );
 }
 
@@ -481,6 +605,7 @@ export function NodeCard({ data, selected }: NodeProps<Node<CardData>>) {
         onMoveAssets={data.onMoveAssets}
         loadEmail={data.loadEmail}
         cardRef={data.cardRef}
+        links={data.links}
       />
       <Handle
         type="source"

@@ -105,7 +105,8 @@ Copy keys in `[brackets]` are written out in §7.
 | Cost at cap | SCR8 `[cost.atCap]` | Confirm continue / admin raises cap |
 | Offline | `[common.offline]` banner; edits disabled | Wait |
 | Session expired | `[common.sessionExpired]` modal | Sign in (returns here) |
-| Card expanded | The card grows in place (Evidence: sources grouped by kind; Current assets: each asset, draggable to another assets card); a collapse arrow top-right | Collapse, open a source, *Add source* |
+| Card closed (DS31) | Findings, themes, opportunities and gaps show only their number and title (warnings such as Failed stay); a footer line says what opening shows. Cards with nothing hidden (objectives, a passed ethics check) have no footer line | Open it, open the side panel (click the card), *Expand all* in the lane header |
+| Card expanded | The card grows in place, cards below move down (Evidence: sources grouped by kind; Current assets: each asset, draggable to another assets card; themes and opportunities: the summary, tags, what it's built from by number, and why its strength or confidence); the footer reads *Hide details* | Collapse, open a source, *Add source* |
 | Dragging a connection | Valid target cards in the next lane stay sharp, others fade; the line follows the pointer | Drop on a card, or release to cancel |
 | Line hovered | Line darkens; a small remove button at its midpoint | Remove the connection |
 | List view (accessibility toggle) | Nodes as nested lists by column with the same actions | Everything the canvas allows |
@@ -877,6 +878,8 @@ Format: user action → system response → resulting state (ACs).
 | card.researchReport.open / card.auditReport.open | "Open the Research report" / "Open the Audit report" |
 
 **Added 2026-12-07 (DS30, card reference numbers): please confirm.** Cards show "F1", "X1", "T1", "O1" (finding, friction finding, theme, opportunity), and gaps spell the word out, "Gap 1" (owner, 2026-12-07); the type name is read out to screen readers before it ("Finding F1"). Dividers are read with their count ("Research findings, 7").
+
+**Added 2026-12-07 (DS31, opening cards): agreed with the owner.** A card offers to open only when something is hidden, with a footer line that says what: "Show {n} findings and why" (theme), "Show themes, principles and why" (opportunity), "Show what {n} sources say" (research finding), "Show the proof" (friction finding), "Show the email", "Show {n} assets", "Show the sources", "Show why" (a flagged ethics check), otherwise "Show details"; open, it reads "Hide details". Opened sections: "Built from", "Tests" (a gap's opportunity), "Toolkit principles", "Why this strength", "Why this confidence". Lane headers: "Expand all {lane}" / "Collapse all {lane}". Hovering a card number: "F3: research finding 3" (also friction finding, theme, opportunity).
 
 ## 8. Behavioural design notes (for Fluently's own interface)
 

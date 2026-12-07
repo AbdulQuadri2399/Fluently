@@ -44,7 +44,7 @@ import { canConnect } from "@/lib/canvas/connect";
 import { cardRefs } from "@/lib/canvas/refs";
 import type { EmailPreviewData } from "@/lib/email/service";
 import { DashedEdge } from "./DashedEdge";
-import { NodeCard, type CardData } from "./NodeCard";
+import { NodeCard, openerLabel, type CardData } from "./NodeCard";
 
 type DividerData = { label: string; group: string; count?: number };
 const DIVIDER_LOOK: Record<string, { icon: ReactNode; tone: LaneTone }> = {
@@ -117,10 +117,17 @@ function LaneStrip({
   viewport,
   counts,
   onAddCard,
+  openable,
+  expanded,
+  onSetOpen,
 }: {
   viewport: Viewport;
   counts: Map<string, number>;
   onAddCard?: (lane: Lane) => void;
+  /** Per lane, the cards that can open (DS31). */
+  openable: Map<string, string[]>;
+  expanded: Set<string>;
+  onSetOpen: (ids: string[], open: boolean) => void;
 }) {
   return (
     <div
@@ -137,6 +144,16 @@ function LaneStrip({
           countLabel={c.laneCount(counts.get(lane) ?? 0)}
           addLabel={c.addCard(laneNames[lane]!)}
           onAdd={() => onAddCard?.(lane)}
+          toggleAll={(() => {
+            const ids = openable.get(lane) ?? [];
+            if (!ids.length) return undefined;
+            const allOpen = ids.every((id) => expanded.has(id));
+            return {
+              allOpen,
+              label: allOpen ? c.collapseAll(laneNames[lane]!) : c.expandAll(laneNames[lane]!),
+              onToggle: () => onSetOpen(ids, !allOpen),
+            };
+          })()}
           style={{ left: laneX(lane) * viewport.zoom + viewport.x, width: LANE_W * viewport.zoom }}
         />
       ))}
@@ -180,6 +197,18 @@ function Canvas({
         const next = new Set(cur);
         if (next.has(id)) next.delete(id);
         else next.add(id);
+        return next;
+      }),
+    [],
+  );
+  const setOpen = useCallback(
+    (ids: string[], open: boolean) =>
+      setExpanded((cur) => {
+        const next = new Set(cur);
+        for (const id of ids) {
+          if (open) next.add(id);
+          else next.delete(id);
+        }
         return next;
       }),
     [],
@@ -241,6 +270,34 @@ function Canvas({
       ]),
     [nodes, sizes, reportHref, themeIds, researchHref, researchFindings],
   );
+  // DS31: what each card is built from, by reference number (a theme's findings, an
+  // opportunity's themes, the opportunity a gap tests).
+  const links = useMemo(() => {
+    const m = new Map<string, string[]>();
+    for (const e of edges) {
+      const r = refs.get(e.from);
+      if (!r || !refs.has(e.to)) continue;
+      m.set(e.to, [...(m.get(e.to) ?? []), r]);
+    }
+    for (const [k, v] of m)
+      m.set(
+        k,
+        v.sort((a, b) => a.localeCompare(b, undefined, { numeric: true })),
+      );
+    return m;
+  }, [edges, refs]);
+  const openable = useMemo(() => {
+    const m = new Map<string, string[]>();
+    const byId = new Map(nodes.map((n) => [n.id, n]));
+    for (const p of placed) {
+      const n = byId.get(p.id);
+      if (!n) continue;
+      if (!openerLabel(n, links.get(n.id), n.type !== "email" || Boolean(loadEmailPreview)))
+        continue;
+      m.set(p.lane, [...(m.get(p.lane) ?? []), p.id]);
+    }
+    return m;
+  }, [placed, nodes, links, loadEmailPreview]);
   const laneCounts = useMemo(() => {
     const m = new Map<string, number>();
     for (const p of placed)
@@ -338,6 +395,7 @@ function Canvas({
           data: {
             node: byId.get(p.id)!,
             cardRef: refs.get(p.id),
+            links: links.get(p.id),
             running,
             isNew: added >= 0,
             delayMs: Math.min(Math.max(added, 0), 4) * 40,
@@ -361,6 +419,7 @@ function Canvas({
     return [...lanes, ...dividers, ...cards, ...report];
   }, [
     refs,
+    links,
     researchHref,
     researchFindings,
     reportHref,
@@ -478,7 +537,14 @@ function Canvas({
 
   return (
     <div className="relative h-full w-full" onKeyDownCapture={onKeyDown}>
-      <LaneStrip viewport={viewport} counts={laneCounts} onAddCard={onAddCard} />
+      <LaneStrip
+        viewport={viewport}
+        counts={laneCounts}
+        onAddCard={onAddCard}
+        openable={openable}
+        expanded={expanded}
+        onSetOpen={setOpen}
+      />
       <ReactFlow
         nodes={flowNodes}
         edges={flowEdges}

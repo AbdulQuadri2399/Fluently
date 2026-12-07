@@ -41,7 +41,7 @@ test("FL3 research → choose opportunities → approve (fake AI) (AC11.1, AC12.
 
   // The opened Evidence card lists sources by kind.
   const card = page.locator(".react-flow__node").filter({ hasText: "Research sources" });
-  await card.getByRole("button", { name: "Expand card" }).click();
+  await card.getByRole("button", { name: "Show the sources" }).click();
   await expect(card.getByText("Academic papers")).toBeVisible();
   await expect(card.getByText("The goal-gradient hypothesis resurrected")).toBeVisible();
   await expect(card.getByText("Qualitative signal")).toBeVisible();

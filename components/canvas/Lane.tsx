@@ -1,4 +1,8 @@
-import { PlusIcon } from "@phosphor-icons/react/dist/ssr";
+import {
+  ArrowsInLineVerticalIcon,
+  ArrowsOutLineVerticalIcon,
+  PlusIcon,
+} from "@phosphor-icons/react/dist/ssr";
 import type { CSSProperties, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
@@ -28,6 +32,7 @@ export function LaneHeader({
   addLabel,
   onAdd,
   style,
+  toggleAll,
 }: {
   /** The lane's type icon (DS30), in its colour. */
   icon?: ReactNode;
@@ -39,6 +44,8 @@ export function LaneHeader({
   addLabel: string;
   onAdd?: () => void;
   style?: CSSProperties;
+  /** Open or close every card in the lane that can open (DS31); absent when none can. */
+  toggleAll?: { allOpen: boolean; label: string; onToggle: () => void };
 }) {
   return (
     <div
@@ -62,12 +69,29 @@ export function LaneHeader({
           <span className="sr-only"> {countLabel}</span>
         </>
       ) : null}
+      <span className="ml-auto" />
+      {toggleAll ? (
+        <button
+          type="button"
+          aria-label={toggleAll.label}
+          title={toggleAll.label}
+          aria-pressed={toggleAll.allOpen}
+          onClick={toggleAll.onToggle}
+          className="pointer-events-auto grid size-6 shrink-0 place-items-center rounded-xs text-(color:--lane-muted) hover:bg-(--lane-subtle) hover:text-(color:--lane-ink) focus-visible:outline-2 focus-visible:outline-(color:--lane-ink)"
+        >
+          {toggleAll.allOpen ? (
+            <ArrowsInLineVerticalIcon aria-hidden="true" className="size-3.5" />
+          ) : (
+            <ArrowsOutLineVerticalIcon aria-hidden="true" className="size-3.5" />
+          )}
+        </button>
+      ) : null}
       <button
         type="button"
         aria-label={addLabel}
         title={addLabel}
         onClick={onAdd}
-        className="pointer-events-auto ml-auto grid size-6 shrink-0 place-items-center rounded-xs text-(color:--lane-muted) hover:bg-(--lane-subtle) hover:text-(color:--lane-ink) focus-visible:outline-2 focus-visible:outline-(color:--lane-ink)"
+        className="pointer-events-auto grid size-6 shrink-0 place-items-center rounded-xs text-(color:--lane-muted) hover:bg-(--lane-subtle) hover:text-(color:--lane-ink) focus-visible:outline-2 focus-visible:outline-(color:--lane-ink)"
       >
         <PlusIcon aria-hidden="true" className="size-3.5" />
       </button>

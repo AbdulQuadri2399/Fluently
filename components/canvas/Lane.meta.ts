@@ -9,7 +9,7 @@ export const laneMeta = {
     category: "molecules",
     type: "display",
     description:
-      "One stage of the tree. LaneHeader is pinned above the canvas: the lane name, its card count in a small outlined badge, then an add (+) button. Stages aren't numbered; left-to-right order shows the sequence (DS27). LaneBody is the pale column the cards sit in. LaneDivider is a dotted line with a small-caps name that splits a lane into parts (Research findings, Friction findings, Audit Report; AC33.7).",
+      "One stage of the tree. LaneHeader is pinned above the canvas: the lane name, its card count in a small outlined badge, then Expand all / Collapse all (when any card can open; DS31) and an add (+) button. Stages aren't numbered; left-to-right order shows the sequence (DS27). LaneBody is the pale column the cards sit in. LaneDivider is a dotted line with a small-caps name that splits a lane into parts (Research findings, Friction findings, Audit Report; AC33.7).",
     path: "components/canvas/Lane.tsx",
     status: "built",
   },
@@ -34,6 +34,11 @@ export const laneMeta = {
       description: 'Spoken name of +, e.g. "Add a card to Themes".',
       required: true,
     },
+    toggleAll: {
+      type: "{ allOpen: boolean; label: string; onToggle: () => void }",
+      description:
+        'Opens or closes every card in the lane that can open; label "Expand all Themes" / "Collapse all Themes" (DS31). Absent when no card can open.',
+    },
   },
   variants: {
     axes: {
@@ -48,7 +53,7 @@ export const laneMeta = {
     mustBeParentOf: ["Tree card (in LaneBody)"],
     commonPartners: ["Tree card", "Add card dialog", "Canvas controls"],
     role: "none; the + is a button",
-    keyboardSupport: "Tab reaches the + button; Enter opens Add card.",
+    keyboardSupport: "Tab reaches Expand all, then the + button; Enter opens Add card.",
     screenReader: "Reads the name and the count in words; + by its label.",
   },
   tokens: describeTokens(tokens),

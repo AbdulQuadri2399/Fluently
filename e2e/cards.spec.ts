@@ -30,6 +30,17 @@ async function openSeeded(page: import("@playwright/test").Page) {
     })
     .select("id")
     .single();
+  // A finding under the sources card, to see it make room (DS31).
+  await db.from("nodes").insert({
+    workspace_id: p!.workspace_id,
+    project_id: projectId,
+    type: "finding",
+    stage: "research",
+    title: "People finish faster when they can see the end",
+    data: { sources: [] },
+    provenance: "ai",
+    sort_order: 1,
+  });
   await db.from("edges").insert(
     objs!.map((o) => ({
       workspace_id: p!.workspace_id,
@@ -54,21 +65,33 @@ test.describe("Cards: expand, edit (AC22.9, AC24.1, MI13, MI6)", () => {
     await openSeeded(page);
     const card = page.locator(".react-flow__node").filter({ hasText: "Research sources" });
     await expect(card.getByText("Academic papers")).toHaveCount(0);
-    await card.getByRole("button", { name: "Expand card" }).click();
+    const below = page
+      .locator(".react-flow__node")
+      .filter({ hasText: "People finish faster when they can see the end" });
+    const before = (await below.boundingBox())!.y;
+    // DS31: the opener is a footer line saying what is hidden.
+    await card.getByRole("button", { name: "Show the sources" }).click();
     await expect(card.getByText("Academic papers")).toBeVisible();
     await expect(card.getByText("12")).toBeVisible();
+    await expect.poll(async () => (await below.boundingBox())!.y).toBeGreaterThan(before);
 
+    // Cards with nothing hidden have no opener: a passed ethics check, an objective.
     const ethics = page.locator(".react-flow__node").filter({ hasText: "Ethics check" });
-    const before = (await ethics.boundingBox())!.y;
-    await page
-      .locator(".react-flow__node")
-      .filter({ hasText: "Raise ID checks by 15%" })
-      .getByRole("button", { name: "Expand card" })
-      .click();
-    await ethics.getByRole("button", { name: "Expand card" }).click();
-    await expect(ethics.getByText("No rules broken.")).toBeVisible();
-    expect((await ethics.boundingBox())!.y).toBeGreaterThanOrEqual(before);
-    await card.getByRole("button", { name: "Collapse card" }).click();
+    await expect(ethics.getByRole("button", { name: /^Show / })).toHaveCount(0);
+    await expect(
+      page
+        .locator(".react-flow__node")
+        .filter({ hasText: "Raise ID checks by 15%" })
+        .getByRole("button", { name: /^Show / }),
+    ).toHaveCount(0);
+
+    await card.getByRole("button", { name: "Hide details" }).click();
+    await expect(card.getByText("Academic papers")).toHaveCount(0);
+
+    // The lane header opens every card in the lane at once.
+    await page.getByRole("button", { name: "Expand all Findings" }).click();
+    await expect(card.getByText("Academic papers")).toBeVisible();
+    await page.getByRole("button", { name: "Collapse all Findings" }).click();
     await expect(card.getByText("Academic papers")).toHaveCount(0);
   });
 

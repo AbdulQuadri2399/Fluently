@@ -265,18 +265,19 @@ describe("SCR5 canvas", () => {
       flagged,
     ]);
     const sources = screen.getByTestId("card-s9");
-    fireEvent.click(sources.querySelector<HTMLButtonElement>(`button[aria-label="${c.expand}"]`)!);
+    // DS31: the opener is a footer line that says what is hidden.
+    // (React Flow hides unmeasured cards in this test, so query by test id, not by role.)
+    const opener = () => sources.querySelector<HTMLButtonElement>('[data-testid="card-opener"]')!;
+    expect(opener()).toHaveTextContent(c.opener.sources);
+    fireEvent.click(opener());
     expect(within(sources).getByText("Academic papers")).toBeInTheDocument();
-    expect(
-      sources.querySelector<HTMLButtonElement>(`button[aria-label="${c.collapse}"]`)!,
-    ).toHaveAttribute("aria-expanded", "true");
-    fireEvent.click(
-      sources.querySelector<HTMLButtonElement>(`button[aria-label="${c.collapse}"]`)!,
-    );
+    expect(opener()).toHaveTextContent(c.opener.hide);
+    expect(opener()).toHaveAttribute("aria-expanded", "true");
+    fireEvent.click(opener());
     expect(within(sources).queryByText("Academic papers")).not.toBeInTheDocument();
 
     const ethics = screen.getByTestId("card-e9");
-    fireEvent.click(ethics.querySelector<HTMLButtonElement>(`button[aria-label="${c.expand}"]`)!);
+    fireEvent.click(ethics.querySelector<HTMLButtonElement>('[data-testid="card-opener"]')!);
     expect(within(ethics).getByText("Mentions a surprise fee.")).toBeInTheDocument();
   });
 
