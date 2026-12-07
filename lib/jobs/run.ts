@@ -75,10 +75,10 @@ export function startEmailAudit(emailId: string, startedBy: string | null) {
 }
 
 /** Builds the Audit report in the background (P1.9, D30): a full audit of every email. */
-export function startAuditReport(projectId: string, startedBy: string | null) {
+export function startAuditReport(projectId: string, startedBy: string | null, emailIds?: string[]) {
   after(async () => {
     try {
-      await runAuditReport(adminClient(), getAiClient(), { projectId, startedBy });
+      await runAuditReport(adminClient(), getAiClient(), { projectId, startedBy, emailIds });
     } catch (e) {
       console.error("auditReport crashed", projectId, e);
       await adminClient()

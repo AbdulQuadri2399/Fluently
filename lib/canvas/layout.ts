@@ -11,6 +11,8 @@ export const LANES = [
   "tests",
 ] as const;
 export type Lane = (typeof LANES)[number];
+/** Phase 1 (email projects) stops at the reports and themes; later lanes show "Coming soon" (AC33.4). */
+export const PHASE1_SOON: readonly Lane[] = ["opportunities", "solutions", "wireframes", "tests"];
 
 export const CARD_W = 280;
 export const LANE_GAP = 56;

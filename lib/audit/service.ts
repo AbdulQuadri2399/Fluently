@@ -1,4 +1,5 @@
 import "server-only";
+import { emailsNeedingAudit } from "@/lib/report/auditFreshness";
 import { fail, ok, type ActionResult } from "@/lib/actions/result";
 import { startAuditReport, startEmailAudit } from "@/lib/jobs/run";
 import { currentMember } from "@/lib/projects/service";
@@ -136,7 +137,11 @@ export async function buildAuditReport(
   client: Client,
   projectId: string,
   /** Replaceable in tests: how the background job is started. */
-  launch: (projectId: string, startedBy: string | null) => void = startAuditReport,
+  launch: (
+    projectId: string,
+    startedBy: string | null,
+    emailIds: string[],
+  ) => void = startAuditReport,
 ): Promise<ActionResult<{ started: true }>> {
   const me = await currentMember(client);
   if (!me) return fail("forbidden");
@@ -146,36 +151,56 @@ export async function buildAuditReport(
     .eq("id", projectId)
     .maybeSingle();
   if (!project) return fail("not_found");
-  const [{ data: emails }, { data: run }] = await Promise.all([
-    client.from("emails").select("id").eq("project_id", projectId),
+  const [{ data: emails }, { data: run }, { data: researchNodes }] = await Promise.all([
+    client.from("emails").select("id, updated_at").eq("project_id", projectId),
     client
       .from("stage_runs")
       .select("id")
       .eq("project_id", projectId)
       .eq("stage", "research")
       .in("status", ["succeeded", "partial"])
+      .order("created_at", { ascending: false })
       .limit(1)
       .maybeSingle(),
+    client
+      .from("nodes")
+      .select("updated_at, type, data")
+      .eq("project_id", projectId)
+      .in("type", ["finding", "theme"])
+      .is("deleted_at", null),
   ]);
   if (!run) return fail("conflict"); // research has not finished
   if (!emails?.length) return fail("conflict"); // no emails to audit
   const db = adminClient();
   const { data: current } = await db
     .from("email_audits")
-    .select("id, email_id, status, updated_at")
-    .eq("project_id", projectId)
-    .eq("depth", "full");
+    .select("id, email_id, depth, status, finished_at, updated_at, research_run_id")
+    .eq("project_id", projectId);
   // Already running (and not stuck): don't start a second one.
   if (
     (current ?? []).some(
       (a) =>
-        a.status === "running" && Date.now() - new Date(a.updated_at).getTime() < 10 * 60 * 1000,
+        a.depth === "full" &&
+        a.status === "running" &&
+        Date.now() - new Date(a.updated_at).getTime() < 10 * 60 * 1000,
     )
   )
     return ok({ started: true });
-  const byEmail = new Map((current ?? []).map((a) => [a.email_id, a.id]));
+  // P1.10 (AC31.9): audit only the emails whose full audit is missing or out of date, so an
+  // email added late is analysed alone; when every audit is current, rebuild them all.
+  const needing = emailsNeedingAudit({
+    emails,
+    audits: current ?? [],
+    latestRunId: run.id,
+    researchNodes: (researchNodes ?? []).filter(
+      (n) => n.type === "theme" || (n.data as { origin?: string }).origin !== "friction",
+    ),
+  });
+  const targets = needing.size ? emails.filter((e) => needing.has(e.id)) : emails;
+  const full = (current ?? []).filter((a) => a.depth === "full");
+  const byEmail = new Map(full.map((a) => [a.email_id, a.id]));
   const patch = { status: "running", error_code: null, started_by: me.id, finished_at: null };
-  for (const e of emails) {
+  for (const e of targets) {
     const id = byEmail.get(e.id);
     if (id) await db.from("email_audits").update(patch).eq("id", id);
     else
@@ -187,6 +212,10 @@ export async function buildAuditReport(
         depth: "full",
       });
   }
-  launch(projectId, me.id);
+  launch(
+    projectId,
+    me.id,
+    targets.map((e) => e.id),
+  );
   return ok({ started: true });
 }

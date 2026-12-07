@@ -33,6 +33,7 @@ export function LaneHeader({
   onAdd,
   style,
   toggleAll,
+  soon,
 }: {
   /** The lane's type icon (DS30), in its colour. */
   icon?: ReactNode;
@@ -46,6 +47,8 @@ export function LaneHeader({
   style?: CSSProperties;
   /** Open or close every card in the lane that can open (DS31); absent when none can. */
   toggleAll?: { allOpen: boolean; label: string; onToggle: () => void };
+  /** Phase 1: the lane isn't built yet; shows this hint (e.g. "Coming soon") instead of + (AC33.4). */
+  soon?: string;
 }) {
   return (
     <div
@@ -69,6 +72,14 @@ export function LaneHeader({
           <span className="sr-only"> {countLabel}</span>
         </>
       ) : null}
+      {soon ? (
+        <span
+          data-testid="lane-soon"
+          className="ml-1 shrink-0 rounded-xs border border-dashed border-(color:--lane-border) px-1.5 py-0.5 text-[11px] leading-none tracking-normal [font-variant-caps:normal]"
+        >
+          {soon}
+        </span>
+      ) : null}
       <span className="ml-auto" />
       {toggleAll ? (
         <button
@@ -86,15 +97,17 @@ export function LaneHeader({
           )}
         </button>
       ) : null}
-      <button
-        type="button"
-        aria-label={addLabel}
-        title={addLabel}
-        onClick={onAdd}
-        className="pointer-events-auto grid size-6 shrink-0 place-items-center rounded-xs text-(color:--lane-muted) hover:bg-(--lane-subtle) hover:text-(color:--lane-ink) focus-visible:outline-2 focus-visible:outline-(color:--lane-ink)"
-      >
-        <PlusIcon aria-hidden="true" className="size-3.5" />
-      </button>
+      {soon ? null : (
+        <button
+          type="button"
+          aria-label={addLabel}
+          title={addLabel}
+          onClick={onAdd}
+          className="pointer-events-auto grid size-6 shrink-0 place-items-center rounded-xs text-(color:--lane-muted) hover:bg-(--lane-subtle) hover:text-(color:--lane-ink) focus-visible:outline-2 focus-visible:outline-(color:--lane-ink)"
+        >
+          <PlusIcon aria-hidden="true" className="size-3.5" />
+        </button>
+      )}
     </div>
   );
 }

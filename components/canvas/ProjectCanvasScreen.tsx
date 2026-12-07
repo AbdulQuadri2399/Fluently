@@ -91,6 +91,7 @@ export function ProjectCanvasScreen({ tree, budget }: { tree: ProjectTree; budge
         updateNode: canvasActions.updateNode,
         approveResearch: canvasActions.approveResearch,
         sendBackResearch: canvasActions.sendBackResearch,
+        redrawThemes: canvasActions.redrawThemes,
         retryResearch: canvasActions.retryResearch,
         addSource: {
           addLink: (url, title) =>

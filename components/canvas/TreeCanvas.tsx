@@ -112,6 +112,8 @@ type Props = {
   researchHref?: string;
   /** The built Audit report's size, shown on its card (P1.9). */
   auditSummary?: { emails: number; issues: number; themes: number } | null;
+  /** Lanes not built yet in this phase (AC33.4); their header says "Coming soon". */
+  comingSoon?: readonly Lane[];
 };
 
 /** Lane names stay pinned at the top while the canvas pans (AC22.12), with card counts (DS27). */
@@ -122,6 +124,7 @@ function LaneStrip({
   openable,
   expanded,
   onSetOpen,
+  comingSoon,
 }: {
   viewport: Viewport;
   counts: Map<string, number>;
@@ -130,6 +133,7 @@ function LaneStrip({
   openable: Map<string, string[]>;
   expanded: Set<string>;
   onSetOpen: (ids: string[], open: boolean) => void;
+  comingSoon?: readonly Lane[];
 }) {
   return (
     <div
@@ -156,6 +160,7 @@ function LaneStrip({
               onToggle: () => onSetOpen(ids, !allOpen),
             };
           })()}
+          soon={comingSoon?.includes(lane) ? c.comingSoon : undefined}
           style={{ left: laneX(lane) * viewport.zoom + viewport.x, width: LANE_W * viewport.zoom }}
         />
       ))}
@@ -183,6 +188,7 @@ function Canvas({
   reportHref,
   researchHref,
   auditSummary,
+  comingSoon,
 }: Props) {
   const rf = useReactFlow();
   // While a line is being dragged, cards that can't accept it fade (AC30.2).
@@ -550,6 +556,7 @@ function Canvas({
         openable={openable}
         expanded={expanded}
         onSetOpen={setOpen}
+        comingSoon={comingSoon}
       />
       <ReactFlow
         nodes={flowNodes}

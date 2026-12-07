@@ -1,5 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { cardRefs } from "@/lib/canvas/refs";
+import { emailsNeedingAudit } from "./auditFreshness";
 import type { Database } from "@/lib/supabase/database.types";
 import { getReport, type Report } from "./model";
 
@@ -109,9 +110,6 @@ export async function getAuditReport(
   const full = new Map(
     (audits ?? []).filter((a) => a.depth === "full").map((a) => [a.email_id, a]),
   );
-  const quick = new Map(
-    (audits ?? []).filter((a) => a.depth === "quick").map((a) => [a.email_id, a]),
-  );
   const emailList = (emails ?? []).map((e) => {
     const a = full.get(e.id);
     let status = (a?.status ?? null) as AuditReport["emails"][number]["status"];
@@ -129,28 +127,27 @@ export async function getAuditReport(
   else state = "notBuilt";
 
   const done = (audits ?? []).filter((a) => a.depth === "full" && a.status === "done");
-  const builtAt = done.length ? done.map((a) => a.finished_at ?? a.updated_at).sort()[0]! : null;
+  // The latest finished full audit: older ones are kept while still current (P1.10).
+  const builtAt = done.length
+    ? done
+        .map((a) => a.finished_at ?? a.updated_at)
+        .sort()
+        .at(-1)!
+    : null;
 
-  // AC34.5: research changes (a newer run, a finding or theme changed after the build; a theme
-  // already marked stale when an email was added doesn't count, or a rebuild could never clear it) and email changes (the
-  // email, its quick audit, or an email with no full audit yet) make the Audit report out of date.
-  const after = (t: string | null | undefined, than: string | null | undefined) =>
-    Boolean(t && than && Date.parse(t) > Date.parse(than));
+  // AC34.5, D53: out of date when any email needs auditing again (see auditFreshness).
   const researchNodes = all.filter(
     (n) =>
       n.type === "theme" ||
       (n.type === "finding" && (n.data as { origin?: string }).origin !== "friction"),
   );
-  const outOfDate =
-    state === "built" &&
-    (done.some((a) => a.research_run_id !== (run?.id ?? null)) ||
-      researchNodes.some((n) => after(n.updated_at, builtAt)) ||
-      (emails ?? []).some((e) => {
-        const a = full.get(e.id);
-        if (!a || a.status !== "done") return true;
-        const at = a.finished_at ?? a.updated_at;
-        return after(e.updated_at, at) || after(quick.get(e.id)?.finished_at, at);
-      }));
+  const needing = emailsNeedingAudit({
+    emails: emails ?? [],
+    audits: audits ?? [],
+    latestRunId: run?.id ?? null,
+    researchNodes,
+  });
+  const outOfDate = state === "built" && needing.size > 0;
 
   const doneIds = done.map((a) => a.id);
   const { data: rows } = doneIds.length

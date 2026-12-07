@@ -191,4 +191,36 @@ describe("J10 audit report", () => {
     expect(launched).toEqual([ready.projectId]);
     expect((await getAuditReport(admin.client, ready.projectId))!.state).toBe("building");
   });
+
+  it("a late email is audited alone; the others keep their audits (P1.10, AC31.9)", async () => {
+    const { projectId, emailId } = await researched();
+    await runAuditReport(db, fake, { projectId });
+    await new Promise((r) => setTimeout(r, 20));
+    const late = await addEmail(admin.client, {
+      source: "paste",
+      projectId,
+      subject: "Your ID check is waiting",
+      html,
+    });
+    if (!late.ok) throw new Error(late.code);
+    const launched: string[][] = [];
+    expect(
+      await buildAuditReport(admin.client, projectId, (_p, _by, ids) => launched.push(ids)),
+    ).toEqual({ ok: true, data: { started: true } });
+    expect(launched).toEqual([[late.data.id]]);
+    // The first email's full audit is still done; only the late one is running.
+    const { data: audits } = await adminClient()
+      .from("email_audits")
+      .select("email_id, status")
+      .eq("project_id", projectId)
+      .eq("depth", "full");
+    expect(Object.fromEntries(audits!.map((a) => [a.email_id, a.status]))).toEqual({
+      [emailId]: "done",
+      [late.data.id]: "running",
+    });
+    await runAuditReport(db, fake, { projectId, emailIds: [late.data.id] });
+    const report = (await getAuditReport(admin.client, projectId))!;
+    expect(report.outOfDate).toBe(false);
+    expect(report.summary.emails).toBe(2);
+  });
 });

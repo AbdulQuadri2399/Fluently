@@ -55,6 +55,20 @@ export const findingsSchema = z.object({
 });
 export type FindingsOutput = z.infer<typeof findingsSchema>;
 
+/** J9 themes step (P1.10, AC33.3): the findings, research and friction, grouped into themes again. */
+export const themesSchema = z.object({
+  themes: z
+    .array(
+      z.object({
+        title: z.string().min(1).max(160),
+        summary: z.string().max(600),
+        findings: z.array(z.number().int().min(0)).min(1),
+      }),
+    )
+    .max(10),
+});
+export type ThemesOutput = z.infer<typeof themesSchema>;
+
 /** J2 synthesis step (AC12.5, AC12.9, AC13.1): themes, opportunities, gaps, external principles. */
 export const synthesisSchema = z.object({
   themes: z

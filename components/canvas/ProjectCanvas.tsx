@@ -11,7 +11,7 @@ import type { ActionResult } from "@/lib/actions/result";
 import { formatGbp } from "@/lib/ai/cost";
 import type { ProjectTree } from "@/lib/canvas/load";
 import type { RunActivity } from "@/lib/canvas/service";
-import { LANES, laneOf } from "@/lib/canvas/layout";
+import { LANES, laneOf, PHASE1_SOON } from "@/lib/canvas/layout";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { ADDABLE_BY_LANE, MERGEABLE } from "@/lib/canvas/connect";
@@ -55,6 +55,10 @@ export type CanvasActions = {
     feedback: string,
     replaceHuman: boolean,
   ) => Promise<ActionResult<{ stageRunId: string }>>;
+  /** P1.10: phase 1 redraws themes from the findings instead of redoing research. */
+  redrawThemes?: (
+    projectId: string,
+  ) => Promise<ActionResult<{ themes: number; findings: number; linked: number }>>;
   retryResearch?: (
     projectId: string,
     runId: string,
@@ -202,7 +206,21 @@ export function ProjectCanvas({
   const multiType =
     multiNodes.length > 0 && multiNodes.every((n) => n.type === multiNodes[0]!.type);
   const canMerge = multiNodes.length >= 2 && multiType && MERGEABLE.has(multiNodes[0]!.type);
-  const staleCount = tree.nodes.filter((n) => n.stale).length;
+  // AC33.4: phase 1 (email projects) stops at the reports and themes; opportunity and gap cards
+  // stay stored (the Research report uses the gaps) but the later lanes say "Coming soon".
+  const phase1 = tree.project.channel === "email";
+  const shown = useMemo(() => {
+    if (!phase1) return { nodes: tree.nodes, edges: tree.edges };
+    const nodes = tree.nodes.filter((n) => !PHASE1_SOON.includes(laneOf(n.type)));
+    const ids = new Set(nodes.map((n) => n.id));
+    return { nodes, edges: tree.edges.filter((e) => ids.has(e.from) && ids.has(e.to)) };
+  }, [phase1, tree.nodes, tree.edges]);
+  const staleNodes = shown.nodes.filter((n) => n.stale);
+  const staleCount = staleNodes.length;
+  // P1.10: in phase 1, out-of-date themes alone are redrawn from the findings (no new search).
+  const redrawOnly =
+    phase1 && Boolean(actions.redrawThemes) && staleNodes.every((n) => n.type === "theme");
+  const [redrawing, setRedrawing] = useState(false);
 
   const selected = tree.nodes.find((n) => n.id === selectedId) ?? null;
   const [adding, setAdding] = useState(false);
@@ -226,6 +244,7 @@ export function ProjectCanvas({
     latestRun: run,
     hasToolkit: tree.hasToolkit,
     isAdmin: tree.isAdmin,
+    phase1,
   });
 
   return (
@@ -263,7 +282,7 @@ export function ProjectCanvas({
       {view === "list" ? (
         <div className="h-full overflow-y-auto pt-12 pb-32">
           <ListView
-            nodes={tree.nodes}
+            nodes={shown.nodes}
             running={ethicsRunning}
             selectedId={selectedId}
             onSelect={(id) => selectCard(id)}
@@ -271,8 +290,9 @@ export function ProjectCanvas({
         </div>
       ) : (
         <TreeCanvas
-          nodes={tree.nodes}
-          edges={tree.edges}
+          nodes={shown.nodes}
+          edges={shown.edges}
+          comingSoon={phase1 ? PHASE1_SOON : undefined}
           running={ethicsRunning}
           selectedId={selectedId}
           onSelect={(id) => selectCard(id)}
@@ -416,17 +436,28 @@ export function ProjectCanvas({
       <Dialog open={regenerating} onOpenChange={setRegenerating}>
         <DialogContent className="grid gap-4">
           <DialogTitle className="text-panel font-semibold tracking-tight">
-            {c.editing.staleTitle}
+            {redrawOnly ? c.editing.redrawTitle : c.editing.staleTitle}
           </DialogTitle>
           <DialogDescription className="text-body text-muted">
-            {c.editing.staleBody}
+            {redrawOnly ? c.editing.redrawBody : c.editing.staleBody}
           </DialogDescription>
           <div className="flex justify-end gap-2">
             <Button variant="ghost" onClick={() => setRegenerating(false)}>
               {c.edit.cancel}
             </Button>
             <Button
+              loading={redrawing}
               onClick={async () => {
+                if (redrawOnly) {
+                  setRedrawing(true);
+                  const res = await actions.redrawThemes!(tree.project.id);
+                  setRedrawing(false);
+                  setRegenerating(false);
+                  if (res.ok) toast(c.editing.redrawDone);
+                  else toast.error(c.editing.redrawFailed);
+                  router.refresh();
+                  return;
+                }
                 const res = await actions.sendBackResearch!(
                   tree.project.id,
                   c.editing.staleFeedback,
@@ -437,7 +468,7 @@ export function ProjectCanvas({
                 router.refresh();
               }}
             >
-              {c.editing.staleConfirm}
+              {redrawOnly ? c.editing.redrawConfirm : c.editing.staleConfirm}
             </Button>
           </div>
         </DialogContent>

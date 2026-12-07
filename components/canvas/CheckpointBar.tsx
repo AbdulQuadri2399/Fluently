@@ -28,6 +28,8 @@ export type BarState =
   | { kind: "failed"; run: RunInfo }
   | { kind: "cancelled"; run: RunInfo }
   | { kind: "researchDone" }
+  /** Phase 1: research is done; the next step is the Audit report (AC33.4). */
+  | { kind: "reportNext"; run: RunInfo; partial: boolean }
   | { kind: "choose"; run: RunInfo; partial: boolean }
   | { kind: "solutionsNext" }
   | { kind: "pausedCost"; run: RunInfo; isAdmin: boolean };
@@ -40,6 +42,8 @@ export function barState(input: {
   latestRun: RunInfo | null;
   hasToolkit: boolean;
   isAdmin: boolean;
+  /** Phase 1 (email projects): stop at the reports and themes; no choosing opportunities (AC33.4). */
+  phase1?: boolean;
 }): BarState {
   const { latestRun: run } = input;
   if (!input.intakeApproved) return { kind: "intakeFirst" };
@@ -52,6 +56,8 @@ export function barState(input: {
   if (!ethics || ethics.status === "failed") return { kind: "ethicsFailed" };
   if (ethics.status === "flagged") return { kind: "ethicsWaiting" };
   if (run?.stage === "research") {
+    if (input.phase1 && (run.status === "succeeded" || run.status === "partial"))
+      return { kind: "reportNext", run, partial: run.status === "partial" };
     const hasOpportunities = input.nodes.some((n) => n.type === "opportunity");
     if ((run.status === "succeeded" || run.status === "partial") && hasOpportunities) {
       return { kind: "choose", run, partial: run.status === "partial" };
@@ -295,6 +301,30 @@ export function CheckpointBar({
     case "researchDone":
       message = c.checkpoint.researchDone;
       break;
+    case "reportNext": {
+      const open = (
+        <Button asChild>
+          <Link href={`/projects/${projectId}/report`}>{c.checkpoint.openAuditReport}</Link>
+        </Button>
+      );
+      message = state.partial
+        ? c.checkpoint.partialFail(
+            state.run.steps
+              .filter((s) => s.status === "failed")
+              .map((s) => c.researchSteps[s.key] ?? s.key)
+              .join(", "),
+          )
+        : c.checkpoint.reportNext;
+      action = state.partial ? (
+        <span className="flex gap-2">
+          {retryButton(state.run.id, false, c.checkpoint.retryFailed, "secondary")}
+          {open}
+        </span>
+      ) : (
+        open
+      );
+      break;
+    }
     case "pausedCost":
       message = c.atCap(capLabel);
       steps = state.run.steps;

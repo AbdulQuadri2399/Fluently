@@ -58,9 +58,10 @@ test("SCR5 tree: brief → ethics → canvas → research runs live → list vie
     .toBeGreaterThanOrEqual(2);
   await shoot(page, "SCR8-running");
   await expect(page.getByText("Research sources")).toBeVisible({ timeout: 15000 });
-  await expect(
-    page.getByText("Research is done. Choose which opportunities to take forward."),
-  ).toBeVisible({ timeout: 30000 });
+  // A new project audits emails (phase 1), so it stops at the reports and themes (AC33.4).
+  await expect(page.getByText("Research is done. Next, build the Audit report.")).toBeVisible({
+    timeout: 30000,
+  });
   await expect(page.locator("path.dash-flow")).toHaveCount(0);
 
   // DS31: closed cards show number and title; Expand all opens a whole lane.

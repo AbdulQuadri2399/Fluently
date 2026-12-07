@@ -121,6 +121,13 @@ export const canvasCopy = {
       "Fluently will redo the analysis from the sources it already has. Anything people added or edited stays as it is.",
     staleFeedback: "Update the cards that are out of date after recent changes.",
     staleConfirm: "Update",
+    // P1.10 (phase 1): only themes are out of date, so they're redrawn from the findings.
+    redrawTitle: "Redraw themes",
+    redrawBody:
+      "Fluently groups the findings into themes again, including friction from emails added since research. It doesn't search again. Themes people wrote or edited stay.",
+    redrawConfirm: "Redraw themes",
+    redrawDone: "Themes redrawn.",
+    redrawFailed: "Couldn't redraw the themes. Try again in a minute.",
   },
   trace: {
     button: "Trace",
@@ -189,6 +196,8 @@ export const canvasCopy = {
     whyConfidence: "Why this confidence",
   },
   expandAll: (lane: string) => `Expand all ${lane}`,
+  /** Phase 1: lanes after Themes aren't built yet (AC33.4). */
+  comingSoon: "Coming soon",
   collapseAll: (lane: string) => `Collapse all ${lane}`,
   /** Hover text on a card number: "F3: research finding 3". Gaps already spell it out. */
   refTip: (ref: string) => {
@@ -355,6 +364,8 @@ export const canvasCopy = {
     expand: "Show what's next",
     panelName: "Decision panel",
     chooseOpportunities: "Research is done. Choose which opportunities to take forward.",
+    reportNext: "Research is done. Next, build the Audit report.",
+    openAuditReport: "Open the Audit report",
     selectAtLeastOne: "Choose at least one opportunity to continue.",
     allLow:
       "Every opportunity has low confidence. You can still go ahead; the labels will carry through.",

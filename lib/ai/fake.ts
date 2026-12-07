@@ -15,6 +15,7 @@ import {
   type FindingsOutput,
   type QuestionsOutput,
   type SynthesisOutput,
+  type ThemesOutput,
 } from "./schemas";
 
 /**
@@ -164,6 +165,8 @@ export const defaultResponders: Record<string, Responder> = {
       (call.input?.externalHandle as string | null | undefined) ?? null,
       (call.input?.questions as string[] | undefined) ?? [],
     ),
+  themes: (call) =>
+    fakeThemes((call.input?.findings as { text: string; friction?: boolean }[] | undefined) ?? []),
   coach: (call) => {
     if (str(call.input?.text).includes(FAKE_FAIL_MARKER)) throw new AiError("unavailable");
     return fakeCoach(str(call.input?.field), str(call.input?.text));
@@ -274,6 +277,29 @@ export function fakeFindings(sources: SourceRef[]): FindingsOutput {
     stance: "neutral",
   });
   return { findings };
+}
+
+/**
+ * Made-up themes step (J9): the synthesis themes, with each email friction finding placed under
+ * "Progress isn't visible" when that theme exists, else in a theme of its own.
+ */
+export function fakeThemes(findings: { text: string; friction?: boolean }[]): ThemesOutput {
+  const base = fakeSynthesis(findings, [], [], null).themes.map((t) => ({
+    ...t,
+    findings: [...t.findings],
+  }));
+  const friction = findings.map((f, i) => (f.friction ? i : -1)).filter((i) => i >= 0);
+  const placed = new Set(base.flatMap((t) => t.findings));
+  const loose = friction.filter((i) => !placed.has(i));
+  const progress = base.find((t) => t.title === "Progress isn't visible");
+  if (loose.length && progress) progress.findings.push(...loose);
+  else if (loose.length)
+    base.push({
+      title: "The emails make the next step hard to see",
+      summary: "Friction in the emails gets in the way of the behaviour.",
+      findings: loose,
+    });
+  return { themes: base };
 }
 
 /** Made-up synthesis: three themes, three opportunities, candidate principles from the toolkit. */

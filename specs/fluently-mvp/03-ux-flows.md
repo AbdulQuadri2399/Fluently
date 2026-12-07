@@ -899,6 +899,16 @@ Format: user action → system response → resulting state (ACs).
 | audit.objective.* | "Behavioural objective" / "Business objective" / "Both objectives" |
 | audit.extra | "outside the shortlist" |
 
+**Added 2026-12-07 (P1.10, phase 1 stops at the reports and themes, AC33.4 and AC31.9): please confirm this wording.** On an email project the lanes after Themes show a "Coming soon" tag and no + button, and the decision panel no longer asks to choose opportunities.
+
+| Key | Copy |
+|---|---|
+| canvas.comingSoon | "Coming soon" (Opportunities, Solutions, Wireframes and Tests lane headers) |
+| checkpoint.reportNext / checkpoint.openAuditReport | "Research is done. Next, build the Audit report." / "Open the Audit report" |
+| editing.redrawTitle / editing.redrawConfirm | "Redraw themes" / "Redraw themes" (the out-of-date button opens this when only themes are out of date) |
+| editing.redrawBody | "Fluently groups the findings into themes again, including friction from emails added since research. It doesn't search again. Themes people wrote or edited stay." |
+| editing.redrawDone / editing.redrawFailed | "Themes redrawn." / "Couldn't redraw the themes. Try again in a minute." |
+
 **Added 2026-12-07 (DS32): agreed with the owner.** Objective cards use the objective's name as their label ("Behavioural objective", "Business objective") above its text, with no line underneath.
 
 ## 8. Behavioural design notes (for Fluently's own interface)

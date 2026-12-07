@@ -39,12 +39,18 @@ test("Audit report: build it after research, read both lenses by theme, download
   await page.goto(`/projects/${projectId}`);
   await ready(page);
   await startResearch(page);
-  await expect(
-    page.getByText("Research is done. Choose which opportunities to take forward."),
-  ).toBeVisible({ timeout: 60_000 });
+  // Phase 1 stops at the reports and themes: no choosing opportunities (AC33.4).
+  await expect(page.getByText("Research is done. Next, build the Audit report.")).toBeVisible({
+    timeout: 60_000,
+  });
+  await expect(page.getByTestId("lane-soon")).toHaveCount(4);
+  await expect(page.getByRole("button", { name: "Add a card to Opportunities" })).toHaveCount(0);
 
   // No emails yet: the Audit tab asks for one.
-  await page.goto(`/projects/${projectId}/report`);
+  await page
+    .getByRole("region", { name: "Decision panel" })
+    .getByRole("link", { name: "Open the Audit report" })
+    .click();
   await ready(page);
   await expect(page.getByText("Add at least one email to audit.")).toBeVisible();
 
@@ -85,6 +91,16 @@ test("Audit report: build it after research, read both lenses by theme, download
 
   // A second email makes the report out of date; building again brings it back.
   await addEmailOnCanvas(page, "Your ID check is waiting");
+  // AC31.9: the late email marks the themes out of date; phase 1 redraws them from the findings
+  // without searching again (P1.10).
+  await page.reload();
+  await ready(page);
+  await page.getByRole("button", { name: /Update out-of-date cards/ }).click();
+  const redraw = page.getByRole("dialog", { name: "Redraw themes" });
+  await expect(redraw).toContainText("It doesn't search again.");
+  await redraw.getByRole("button", { name: "Redraw themes" }).click();
+  await expect(page.getByText("Themes redrawn.")).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole("button", { name: /Update out-of-date cards/ })).toHaveCount(0);
   await page.goto(`/projects/${projectId}/report`);
   await ready(page);
   await expect(page.getByText(/has changed since this report was built/)).toBeVisible();

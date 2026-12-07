@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import * as canvas from "@/lib/canvas/service";
 import { startResearch } from "@/lib/jobs/run";
+import * as themes from "@/lib/research/themes";
 import * as stages from "@/lib/stages/service";
 import { createClient } from "@/lib/supabase/server";
 
@@ -51,6 +52,12 @@ export async function sendBackResearch(projectId: string, feedback: string, repl
     replaceHuman,
   );
   if (res.ok) startResearch(res.data.stageRunId);
+  revalidatePath(`/projects/${projectId}`, "layout");
+  return res;
+}
+/** P1.10: draws the themes again from the current findings (O43). */
+export async function redrawThemes(projectId: string) {
+  const res = await themes.redrawThemes(await createClient(), projectId);
   revalidatePath(`/projects/${projectId}`, "layout");
   return res;
 }
