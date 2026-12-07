@@ -196,7 +196,7 @@ As a strategist, I want to see, edit and add the research questions before resea
 - **AC32.3** THE SYSTEM SHALL show a rough cost before research runs.
 - **AC32.4** WHEN the questions change after research has run THE SYSTEM SHALL mark the research *Out of date*.
 - **AC32.5** THE SYSTEM SHALL show in the report each question with a status of *Answered*, *Partly answered* or *No evidence found*, set by code from the sources and findings linked to it, with the findings behind it.
-- **AC32.6** THE SYSTEM SHALL research the client's own brand (including reviews and forums), named competitors, and the sector in general. An optional *Competitors* field (up to 5) is added to the brief; if blank, Fluently suggests likely ones from the sector, labelled "suggested, please check".
+- **AC32.6** THE SYSTEM SHALL research the client's own brand (including reviews and forums), named competitors, and the sector in general. An optional *Competitors* field (up to 5) is added to the brief; if blank, Fluently suggests likely ones from the sector, labelled "suggested, please check". *(2026-12-07, owner: the suggestion is deferred until after the MVP; see icebox IB24.)*
 
 ### US33: Report first, then themes (Must) *(partly superseded by US34, 2026-12-06)* — JS2, JS3
 As a strategist, I want one report that compares the emails with the evidence, and themes pulled from it, so that most of the manual work is done.
