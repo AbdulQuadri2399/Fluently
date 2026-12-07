@@ -1,6 +1,6 @@
 import "server-only";
 import { fail, ok, type ActionResult } from "@/lib/actions/result";
-import { startEmailAudit } from "@/lib/jobs/run";
+import { startAuditReport, startEmailAudit } from "@/lib/jobs/run";
 import { currentMember } from "@/lib/projects/service";
 import { adminClient } from "@/lib/supabase/admin";
 import type { createClient } from "@/lib/supabase/server";
@@ -124,5 +124,69 @@ export async function startQuickAudit(
       depth: "quick",
     });
   launch(emailId, me.id);
+  return ok({ started: true });
+}
+
+/**
+ * O42 buildAuditReport (P1.9, AC34.2): starts a full audit of every email in the project. Each
+ * email's full audit is marked running straight away so the Audit tab shows progress at once;
+ * the job then runs in the background. Needs finished research and at least one email.
+ */
+export async function buildAuditReport(
+  client: Client,
+  projectId: string,
+  /** Replaceable in tests: how the background job is started. */
+  launch: (projectId: string, startedBy: string | null) => void = startAuditReport,
+): Promise<ActionResult<{ started: true }>> {
+  const me = await currentMember(client);
+  if (!me) return fail("forbidden");
+  const { data: project } = await client
+    .from("projects")
+    .select("id, workspace_id")
+    .eq("id", projectId)
+    .maybeSingle();
+  if (!project) return fail("not_found");
+  const [{ data: emails }, { data: run }] = await Promise.all([
+    client.from("emails").select("id").eq("project_id", projectId),
+    client
+      .from("stage_runs")
+      .select("id")
+      .eq("project_id", projectId)
+      .eq("stage", "research")
+      .in("status", ["succeeded", "partial"])
+      .limit(1)
+      .maybeSingle(),
+  ]);
+  if (!run) return fail("conflict"); // research has not finished
+  if (!emails?.length) return fail("conflict"); // no emails to audit
+  const db = adminClient();
+  const { data: current } = await db
+    .from("email_audits")
+    .select("id, email_id, status, updated_at")
+    .eq("project_id", projectId)
+    .eq("depth", "full");
+  // Already running (and not stuck): don't start a second one.
+  if (
+    (current ?? []).some(
+      (a) =>
+        a.status === "running" && Date.now() - new Date(a.updated_at).getTime() < 10 * 60 * 1000,
+    )
+  )
+    return ok({ started: true });
+  const byEmail = new Map((current ?? []).map((a) => [a.email_id, a.id]));
+  const patch = { status: "running", error_code: null, started_by: me.id, finished_at: null };
+  for (const e of emails) {
+    const id = byEmail.get(e.id);
+    if (id) await db.from("email_audits").update(patch).eq("id", id);
+    else
+      await db.from("email_audits").insert({
+        ...patch,
+        workspace_id: project.workspace_id,
+        project_id: projectId,
+        email_id: e.id,
+        depth: "full",
+      });
+  }
+  launch(projectId, me.id);
   return ok({ started: true });
 }

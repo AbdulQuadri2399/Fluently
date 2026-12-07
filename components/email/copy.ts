@@ -78,6 +78,8 @@ export const emailCopy = {
   audit: {
     title: "Quick audit",
     help: "Checks this email against the toolkit, by part and by lens. Every quote comes from the email.",
+    // AC34.3 (US34 block in 03): the quick audit is a preview; the Audit report adds the research.
+    preview: "Preview: toolkit only. The Audit report adds what the research says.",
     run: "Run quick audit",
     again: "Run again",
     running: "Auditing this email…",

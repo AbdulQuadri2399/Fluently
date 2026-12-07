@@ -11,6 +11,10 @@ import { getReport, type Report } from "@/lib/report/model";
 import { reportToPdf } from "@/lib/report/pdf";
 import { getResearchReport, type ResearchReport } from "@/lib/report/research";
 import { researchToMarkdown, researchToPdf } from "@/lib/report/researchExport";
+import { addEmail } from "@/lib/email/service";
+import { runAuditReport } from "@/lib/jobs/auditReport";
+import { getAuditReport, type AuditReport } from "@/lib/report/audit";
+import { auditToMarkdown, auditToPdf } from "@/lib/report/auditExport";
 import { startStage } from "@/lib/stages/service";
 import { saveToolkitVersion } from "@/lib/toolkit/service";
 
@@ -18,6 +22,7 @@ import { saveToolkitVersion } from "@/lib/toolkit/service";
 describe("O28 export", () => {
   let report: Report;
   let research: ResearchReport;
+  let audit: AuditReport;
 
   beforeAll(async () => {
     const admin = await createIsolatedAdmin();
@@ -38,6 +43,28 @@ describe("O28 export", () => {
     await runResearch(db, run.data.stageRunId);
     report = (await getReport(admin.client, projectId))!;
     research = (await getResearchReport(admin.client, projectId))!;
+    await addEmail(admin.client, {
+      source: "paste",
+      projectId,
+      subject: "Welcome to Examplebank",
+      html: readFileSync("fixtures/emails/welcome.html", "utf8"),
+    });
+    await runAuditReport(db, new FakeAiClient(async () => undefined), { projectId });
+    audit = (await getAuditReport(admin.client, projectId))!;
+  });
+
+  it("P1.9: the Audit report downloads as Markdown and PDF, every issue with both lenses", async () => {
+    expect(audit.state).toBe("built");
+    const md = auditToMarkdown(audit);
+    expect(md).toContain("# Audit report: ");
+    expect(md).toContain("## Issues by theme");
+    expect(md).toContain("## Neurons analysis");
+    const issues = [...audit.themes.flatMap((t) => t.issues), ...audit.unthemed];
+    expect(issues.length).toBeGreaterThan(0);
+    expect(md.match(/^- Toolkit: /gm)?.length).toBe(issues.length + audit.outsideToolkit.length);
+    expect(md.match(/^- Research: /gm)?.length).toBe(issues.length + audit.outsideToolkit.length);
+    const pdf = await auditToPdf(audit);
+    expect(pdf.subarray(0, 5).toString()).toBe("%PDF-");
   });
 
   it("P1.7: the Research report downloads as Markdown and PDF with the same questions and citations", async () => {

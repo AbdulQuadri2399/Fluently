@@ -116,3 +116,54 @@ export const researchCopy = {
   otherHint: "Findings that bear on the objectives but answer none of the questions.",
   findingsCount: (n: number) => `${n} ${n === 1 ? "finding" : "findings"}`,
 } as const;
+
+// Audit report (P1.9, AC34.2, AC34.5), from 03 section 7 "Added 2026-12-07 (P1.9)" and the
+// US34 block ("Added 2026-12-06").
+export const auditCopy = {
+  title: "Audit report",
+  notYet: "The Audit report appears once research finishes.",
+  needsEmails: "Add at least one email to audit.",
+  intro:
+    "Each email judged against both objectives. Every issue shows what the toolkit says and what the research says.",
+  build: "Build the Audit report",
+  buildHelp:
+    "Audits every email again, this time with the research. It takes about a minute for each email.",
+  building: (done: number, total: number) => `Auditing emails… ${done} of ${total} done`,
+  rebuild: "Build it again",
+  starting: "Starting…",
+  outOfDate:
+    "The research or an email has changed since this report was built. Build it again to update it.",
+  failedEmail: (subject: string) => `Couldn't audit “${subject}”.`,
+  retry: "Try again",
+  startFailed: "Couldn't start the audit. Try again.",
+  summary: (s: { emails: number; issues: number; themes: number }) =>
+    `${s.emails} ${s.emails === 1 ? "email" : "emails"} · ${s.issues} ${s.issues === 1 ? "issue" : "issues"} · ${s.themes} ${s.themes === 1 ? "theme" : "themes"}`,
+  verdicts: (friction: number, working: number) =>
+    `${friction} friction ${friction === 1 ? "point" : "points"}, ${working} working well`,
+  sections: {
+    objectives: "Objectives",
+    byTheme: "Issues by theme",
+    unthemed: "Not under a theme",
+    measured: "Measured",
+    outside: "Not in the toolkit",
+    neurons: "Neurons analysis",
+    ethics: "Ethics check",
+  },
+  unthemedHint: "The research doesn't link these to a theme.",
+  measuredHint: "Facts measured from the rendered email, such as size and contrast.",
+  outsideHint: "Real problems the toolkit has no principle for. They aren't counted as toolkit findings.",
+  neurons: "Neurons analysis, coming soon",
+  lens: { toolkit: "Toolkit", research: "Research" },
+  research: {
+    agrees: "Research agrees",
+    conflicts: "Research disagrees",
+    none: "No research on this yet",
+  },
+  objective: {
+    behavioural: "Behavioural objective",
+    business: "Business objective",
+    both: "Both objectives",
+  },
+  extra: "outside the shortlist",
+  quickPreview: "Preview: toolkit only. The Audit report adds what the research says.",
+} as const;

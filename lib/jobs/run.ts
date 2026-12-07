@@ -3,6 +3,7 @@ import { after } from "next/server";
 import { getAiClient } from "@/lib/ai";
 import { adminClient } from "@/lib/supabase/admin";
 import { ethicsGate } from "./ethics";
+import { runAuditReport } from "./auditReport";
 import { runEmailAudit } from "./emailAudit";
 import { searchPapers } from "@/lib/retrieval/papers";
 import { fakeResearchDeps, runResearch, type ResearchDeps } from "./research";
@@ -69,6 +70,23 @@ export function startEmailAudit(emailId: string, startedBy: string | null) {
         .update({ status: "failed", error_code: "crashed", finished_at: new Date().toISOString() })
         .eq("email_id", emailId)
         .eq("depth", "quick");
+    }
+  });
+}
+
+/** Builds the Audit report in the background (P1.9, D30): a full audit of every email. */
+export function startAuditReport(projectId: string, startedBy: string | null) {
+  after(async () => {
+    try {
+      await runAuditReport(adminClient(), getAiClient(), { projectId, startedBy });
+    } catch (e) {
+      console.error("auditReport crashed", projectId, e);
+      await adminClient()
+        .from("email_audits")
+        .update({ status: "failed", error_code: "crashed", finished_at: new Date().toISOString() })
+        .eq("project_id", projectId)
+        .eq("depth", "full")
+        .eq("status", "running");
     }
   });
 }

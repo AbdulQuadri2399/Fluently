@@ -1,9 +1,8 @@
 import type { NextRequest } from "next/server";
 import { logEvent } from "@/lib/events/log";
 import { currentMember } from "@/lib/projects/service";
-import { reportToMarkdown } from "@/lib/report/markdown";
-import { getReport } from "@/lib/report/model";
-import { reportToPdf } from "@/lib/report/pdf";
+import { getAuditReport } from "@/lib/report/audit";
+import { auditToMarkdown, auditToPdf } from "@/lib/report/auditExport";
 import { createClient } from "@/lib/supabase/server";
 
 const slug = (s: string) =>
@@ -13,7 +12,10 @@ const slug = (s: string) =>
     .replace(/^-|-$/g, "")
     .slice(0, 60) || "report";
 
-/** O28 exportReport (AC15.4): `?format=md|pdf`, read as the signed-in member (RLS applies). */
+/**
+ * O28 exportReport (AC15.4, AC34.4): the Audit report as `?format=md|pdf`, read as the signed-in
+ * member (RLS applies). Only a built report downloads.
+ */
 export async function GET(
   request: NextRequest,
   ctx: RouteContext<"/projects/[id]/report/download">,
@@ -22,14 +24,14 @@ export async function GET(
   const format = request.nextUrl.searchParams.get("format");
   if (format !== "md" && format !== "pdf") return new Response("validation", { status: 400 });
   const client = await createClient();
-  const report = await getReport(client, id);
-  if (!report || !report.ready) return new Response("not_found", { status: 404 });
+  const report = await getAuditReport(client, id);
+  if (!report || report.state !== "built") return new Response("not_found", { status: 404 });
   const name = `audit-report-${slug(report.project.name)}.${format}`;
   try {
     const body =
       format === "md"
-        ? new TextEncoder().encode(reportToMarkdown(report))
-        : new Uint8Array(await reportToPdf(report));
+        ? new TextEncoder().encode(auditToMarkdown(report))
+        : new Uint8Array(await auditToPdf(report));
     const me = await currentMember(client);
     if (me) await logEvent(client, me, "report_exported", { format });
     return new Response(body, {

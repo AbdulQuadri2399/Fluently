@@ -21,6 +21,7 @@ import { fakeWebSearch, type WebResult } from "@/lib/retrieval/fakeWeb";
 import type { PaperResult } from "@/lib/retrieval/types";
 import { checkCitations } from "@/lib/rules/citationCheck";
 import { confidence, needsGap, type SourceType } from "@/lib/rules/confidence";
+import { searchQueries } from "@/lib/research/queries";
 import type { Database, Json } from "@/lib/supabase/database.types";
 
 type Db = SupabaseClient<Database>;
@@ -207,7 +208,7 @@ export async function runResearch(
   const [{ data: intake }, { data: project }, { data: ws }, { data: objectives }] =
     await Promise.all([
       db.from("intakes").select("*").eq("project_id", projectId).single(),
-      db.from("projects").select("toolkit_version_id").eq("id", projectId).single(),
+      db.from("projects").select("toolkit_version_id, client_label").eq("id", projectId).single(),
       db
         .from("workspaces")
         .select("stage_models, model_prices, agency_services")
@@ -282,7 +283,14 @@ export async function runResearch(
   const paperQuery =
     (questions[0] ?? brief ?? "behaviour change") +
     (brief.includes(FAKE_FAIL_PAPERS) ? ` ${FAKE_FAIL_PAPERS}` : "");
-  const webQuery = questions.length ? questions.join(" | ") : brief;
+  // AC32.6: the client's brand, the named competitors and the sector, steered by the questions.
+  const queries = searchQueries({
+    questions,
+    brief,
+    competitors: intake?.competitors,
+    client: project?.client_label,
+    sector: intake?.sector === "Other" ? intake?.sector_other : intake?.sector,
+  });
 
   // One Evidence card for research; a re-run reuses it.
   const groups: EvidenceGroup[] = GROUPS.map((g) => ({
@@ -493,7 +501,7 @@ export async function runResearch(
         );
       } else {
         const kind = step.key as "web" | "competitors" | "reviews";
-        const results = await withRetries(() => deps.web(kind, webQuery), backoff);
+        const results = await withRetries(() => deps.web(kind, queries[kind]), backoff);
         stored = await insertSources(
           kind,
           results.map((r) => ({

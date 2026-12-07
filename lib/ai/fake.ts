@@ -8,6 +8,7 @@ import {
 } from "./client";
 import {
   ETHICS_RULES,
+  type AuditReportOutput,
   type CoachOutput,
   type EmailAuditOutput,
   type EthicsOutput,
@@ -175,6 +176,16 @@ export const defaultResponders: Record<string, Responder> = {
       bodyWords: str(call.input?.bodyStart),
       shortlist: (call.input?.shortlist as string[] | undefined) ?? [],
       hasImage: Boolean(call.input?.hasImage),
+    }),
+  audit_report: (call) =>
+    fakeAuditReport({
+      subject: str(call.input?.subject),
+      ctas: (call.input?.ctas as string[] | undefined) ?? [],
+      links: (call.input?.links as string[] | undefined) ?? [],
+      bodyWords: str(call.input?.bodyStart),
+      shortlist: (call.input?.shortlist as string[] | undefined) ?? [],
+      hasImage: Boolean(call.input?.hasImage),
+      refs: (call.input?.refs as string[] | undefined) ?? [],
     }),
   ethics: (call) =>
     fakeEthics(
@@ -417,4 +428,41 @@ export function fakeEmailAudit(input: {
       explanation: "The main picture draws the eye towards the headline.",
     });
   return { findings };
+}
+
+/**
+ * Made-up full audit (P1.9): the quick audit's findings, each judged against an objective and
+ * given a research lens. Cites the research cards it was given in turn ("F1", "T1"…); the last
+ * issue cites nothing, so the "no research" path is always exercised.
+ */
+export function fakeAuditReport(input: {
+  subject: string;
+  ctas: string[];
+  links?: string[];
+  bodyWords: string;
+  shortlist: string[];
+  hasImage: boolean;
+  refs: string[];
+}): AuditReportOutput {
+  const base = fakeEmailAudit(input).findings;
+  return {
+    issues: base.map((f, i) => {
+      const last = i === base.length - 1;
+      const ref = last ? null : (input.refs[i % Math.max(input.refs.length, 1)] ?? null);
+      return {
+        ...f,
+        objective: (["behavioural", "business", "both"] as const)[i % 3]!,
+        research: ref
+          ? {
+              ref,
+              stance: i === 1 ? ("conflicts" as const) : ("agrees" as const),
+              note:
+                i === 1
+                  ? "The research found people don't mind this here."
+                  : "The research found the same pattern.",
+            }
+          : { ref: null, stance: "none" as const, note: "" },
+      };
+    }),
+  };
 }

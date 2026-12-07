@@ -356,29 +356,7 @@ export function ReportView({
       </Section>
 
       <Section id="r-ethics" title={c.sections.ethics}>
-        {!report.ethics || report.ethics.status === "failed" ? (
-          <p className="font-reading text-reading text-(color:--report-layout-muted)">
-            {c.ethicsNotRun}
-          </p>
-        ) : report.ethics.status === "ok" ? (
-          <p className="font-reading text-reading">{c.ethicsPassed}</p>
-        ) : (
-          <div className="grid gap-2">
-            <p className="font-reading text-reading font-medium">{c.ethicsFlagged}</p>
-            <ul className="grid list-disc gap-1 pl-5 font-reading text-reading">
-              {report.ethics.reasons.map((r) => (
-                <li key={r.rule}>
-                  <span className="font-medium">{r.rule}:</span> {r.reason}
-                </li>
-              ))}
-            </ul>
-            {report.ethics.overrides.map((o) => (
-              <p key={o.at} className="text-small text-(color:--report-layout-muted)">
-                {c.override(o.by, date(o.at), o.reason)}
-              </p>
-            ))}
-          </div>
-        )}
+        <EthicsSummary ethics={report.ethics} />
       </Section>
 
       <Section id="r-references" title={c.sections.references}>
@@ -406,5 +384,36 @@ export function ReportNotYet({ canvasHref }: { canvasHref: string }) {
         {c.goToCanvas}
       </Link>
     </div>
+  );
+}
+
+/** The ethics check's outcome, shared by both reports. */
+export function EthicsSummary({ ethics }: { ethics: Report["ethics"] }) {
+  return (
+    <>
+      {!ethics || ethics.status === "failed" ? (
+        <p className="font-reading text-reading text-(color:--report-layout-muted)">
+          {c.ethicsNotRun}
+        </p>
+      ) : ethics.status === "ok" ? (
+        <p className="font-reading text-reading">{c.ethicsPassed}</p>
+      ) : (
+        <div className="grid gap-2">
+          <p className="font-reading text-reading font-medium">{c.ethicsFlagged}</p>
+          <ul className="grid list-disc gap-1 pl-5 font-reading text-reading">
+            {ethics.reasons.map((r) => (
+              <li key={r.rule}>
+                <span className="font-medium">{r.rule}:</span> {r.reason}
+              </li>
+            ))}
+          </ul>
+          {ethics.overrides.map((o) => (
+            <p key={o.at} className="text-small text-(color:--report-layout-muted)">
+              {c.override(o.by, date(o.at), o.reason)}
+            </p>
+          ))}
+        </div>
+      )}
+    </>
   );
 }

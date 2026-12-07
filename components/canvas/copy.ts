@@ -256,6 +256,9 @@ export const canvasCopy = {
     summary: (themes: number, findings: number) =>
       `${themes} ${themes === 1 ? "theme" : "themes"} · ${findings} ${findings === 1 ? "finding" : "findings"}`,
     open: "Open the Audit report",
+    // 03 card.auditReport.summary, once the report is built (P1.9).
+    built: (s: { emails: number; issues: number; themes: number }) =>
+      `${s.emails} ${s.emails === 1 ? "email" : "emails"} · ${s.issues} ${s.issues === 1 ? "issue" : "issues"} · ${s.themes} ${s.themes === 1 ? "theme" : "themes"}`,
   },
   evidenceKind: { qualitative: "Qualitative", quantitative: "Quantitative", mixed: "Mixed" },
   labels: {

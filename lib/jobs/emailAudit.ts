@@ -24,6 +24,7 @@ const MAX_IMAGE_HEIGHT = 7900;
 
 export type DroppedFinding = {
   reason:
+    | "unknown_ref"
     | "quote_rejected"
     | "unknown_principle"
     | "too_many_extras"
@@ -46,7 +47,7 @@ Be specific and brief. Report what is working as well as what is not. Do not sco
 type Settings = { stageModels: StageModels; modelPrices: ModelPrices };
 
 /** Loads the toolkit the project uses: the version it pinned, else the workspace's latest. */
-async function loadPrinciples(db: Db, workspaceId: string, pinned: string | null) {
+export async function loadPrinciples(db: Db, workspaceId: string, pinned: string | null) {
   let versionId = pinned;
   if (!versionId) {
     const { data: v } = await db
@@ -83,7 +84,7 @@ async function loadPrinciples(db: Db, workspaceId: string, pinned: string | null
 }
 
 /** The picture and measured facts from the latest render of this email, if there is one. */
-async function loadRender(db: Db, emailId: string, imagesLoaded: boolean) {
+export async function loadRender(db: Db, emailId: string, imagesLoaded: boolean) {
   const { data: rows } = await db
     .from("email_renders")
     .select("images, storage_path, height, measured")
@@ -102,7 +103,7 @@ async function loadRender(db: Db, emailId: string, imagesLoaded: boolean) {
   return { measured: row.measured as unknown as Measured, image };
 }
 
-const brief = (i: Database["public"]["Tables"]["intakes"]["Row"] | null) =>
+export const brief = (i: Database["public"]["Tables"]["intakes"]["Row"] | null) =>
   [
     `Business objective: ${i?.business_objective ?? ""}`,
     `Behavioural objective: ${i?.behavioural_objective ?? ""}`,
@@ -110,7 +111,7 @@ const brief = (i: Database["public"]["Tables"]["intakes"]["Row"] | null) =>
     `Sector: ${i?.sector === "Other" ? (i?.sector_other ?? "Other") : (i?.sector ?? "")}`,
   ].join("\n");
 
-const describePrinciple = (p: ShortlistPrinciple) =>
+export const describePrinciple = (p: ShortlistPrinciple) =>
   [
     `- ${p.principleKey}: ${p.name} (${p.generalGoal} / ${p.subGoal}). ${p.mechanism}`,
     p.quickInsight ? `  Insight: ${p.quickInsight.slice(0, 300)}` : "",

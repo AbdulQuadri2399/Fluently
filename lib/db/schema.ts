@@ -1029,6 +1029,11 @@ export const emailAudits = pgTable(
     // Whether the phone picture was available for the visual lens, and which render it was.
     usedImage: boolean("used_image").notNull().default(false),
     usedMeasured: boolean("used_measured").notNull().default(false),
+    // P1.9 (AC34.5): the research run a full audit was built against, so a newer run makes the
+    // Audit report out of date.
+    researchRunId: uuid("research_run_id").references((): AnyPgColumn => stageRuns.id, {
+      onDelete: "set null",
+    }),
     errorCode: text("error_code"),
     startedBy: uuid("started_by").references(() => members.id, { onDelete: "set null" }),
     finishedAt: timestamp("finished_at", { withTimezone: true }),
@@ -1077,9 +1082,28 @@ export const emailFindings = pgTable(
     proofKind: text("proof_kind").notNull(),
     proofText: text("proof_text").notNull(),
     explanation: text("explanation").notNull(),
+    // Full audit only (P1.9, AC34.2): which objective the issue bears on, and the research lens:
+    // the finding or theme cited, whether it agrees, and the theme the issue sits under.
+    objective: text("objective"),
+    researchNodeId: uuid("research_node_id").references((): AnyPgColumn => nodes.id, {
+      onDelete: "set null",
+    }),
+    researchStance: text("research_stance"),
+    researchNote: text("research_note"),
+    themeNodeId: uuid("theme_node_id").references((): AnyPgColumn => nodes.id, {
+      onDelete: "set null",
+    }),
     ...timestamps(),
   },
   (t) => [
+    check(
+      "email_findings_objective_valid",
+      sql`${t.objective} is null or ${t.objective} in ('behavioural','business','both')`,
+    ),
+    check(
+      "email_findings_stance_valid",
+      sql`${t.researchStance} is null or ${t.researchStance} in ('agrees','conflicts','none')`,
+    ),
     check(
       "email_findings_part_valid",
       sql`${t.part} in ('subject','preheader','hero','body','ctas','footer')`,

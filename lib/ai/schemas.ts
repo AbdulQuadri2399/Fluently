@@ -141,3 +141,35 @@ export const emailAuditSchema = z.object({
     .max(40),
 });
 export type EmailAuditOutput = z.infer<typeof emailAuditSchema>;
+
+/**
+ * J10 audit report (P1.9, AC34.2): each issue in one email judged against both objectives, with
+ * the toolkit lens (as the quick audit) and the research lens: a finding or theme cited by its
+ * reference number ("F3", "T1"), and whether it agrees. Code checks the quote, the principle and
+ * the reference; the model never sets strength.
+ */
+export const auditReportSchema = z.object({
+  issues: z
+    .array(
+      z.object({
+        part: z.enum(EMAIL_PARTS),
+        lens: z.enum(EMAIL_LENSES),
+        verdict: z.enum(["friction", "working"]),
+        objective: z.enum(["behavioural", "business", "both"]),
+        principleKey: z.string().max(40).nullable(),
+        proof: z.object({
+          kind: z.enum(["quote", "image"]),
+          text: z.string().min(2).max(300),
+        }),
+        explanation: z.string().min(1).max(400),
+        research: z.object({
+          // A reference number from the list given, or null when the research says nothing.
+          ref: z.string().max(12).nullable(),
+          stance: z.enum(["agrees", "conflicts", "none"]),
+          note: z.string().max(300),
+        }),
+      }),
+    )
+    .max(40),
+});
+export type AuditReportOutput = z.infer<typeof auditReportSchema>;

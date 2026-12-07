@@ -110,6 +110,8 @@ type Props = {
   reportHref?: string;
   /** Where the Research report card goes (AC34.4); shown once there are research findings. */
   researchHref?: string;
+  /** The built Audit report's size, shown on its card (P1.9). */
+  auditSummary?: { emails: number; issues: number; themes: number } | null;
 };
 
 /** Lane names stay pinned at the top while the canvas pans (AC22.12), with card counts (DS27). */
@@ -180,6 +182,7 @@ function Canvas({
   loadEmailPreview,
   reportHref,
   researchHref,
+  auditSummary,
 }: Props) {
   const rf = useReactFlow();
   // While a line is being dragged, cards that can't accept it fade (AC30.2).
@@ -377,7 +380,9 @@ function Canvas({
             : {
                 href: reportHref ?? "",
                 title: c.reportCard.title,
-                summary: c.reportCard.summary(themeIds.length, findingCount),
+                summary: auditSummary
+                  ? c.reportCard.built(auditSummary)
+                  : c.reportCard.summary(themeIds.length, findingCount),
                 open: c.reportCard.open,
               },
         draggable: false,
@@ -421,6 +426,7 @@ function Canvas({
     refs,
     links,
     researchHref,
+    auditSummary,
     researchFindings,
     reportHref,
     themeIds,

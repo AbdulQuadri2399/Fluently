@@ -52,6 +52,8 @@ export type ProjectTree = {
   nodes: TreeNode[];
   edges: TreeEdge[];
   latestRun: RunInfo | null;
+  /** P1.9: the built Audit report's size, for its canvas card; null until it is built. */
+  audit: { emails: number; issues: number; themes: number } | null;
 };
 
 /** Everything the tree screen needs for one project, read as the signed-in member (RLS applies). */
@@ -64,6 +66,7 @@ export async function loadTree(client: Client, projectId: string): Promise<Proje
     { data: edges },
     { data: run },
     { data: me },
+    { data: auditRows },
   ] = await Promise.all([
     client
       .from("projects")
@@ -91,6 +94,12 @@ export async function loadTree(client: Client, projectId: string): Promise<Proje
       .select("role")
       .eq("id", auth.user?.id ?? "")
       .maybeSingle(),
+    client
+      .from("email_findings")
+      .select("email_id, theme_node_id, audit:email_audits!inner(depth, status)")
+      .eq("project_id", projectId)
+      .eq("audit.depth", "full")
+      .eq("audit.status", "done"),
   ]);
   if (!p) return null;
   const { data: ws } = await client
@@ -169,6 +178,13 @@ export async function loadTree(client: Client, projectId: string): Promise<Proje
           steps: (run.steps ?? []) as RunStep[],
           startedAt: run.started_at,
           finishedAt: run.finished_at,
+        }
+      : null,
+    audit: auditRows?.length
+      ? {
+          emails: new Set(auditRows.map((r) => r.email_id)).size,
+          issues: auditRows.length,
+          themes: new Set(auditRows.map((r) => r.theme_node_id).filter(Boolean)).size,
         }
       : null,
   };

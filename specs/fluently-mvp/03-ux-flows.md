@@ -881,6 +881,24 @@ Format: user action → system response → resulting state (ACs).
 
 **Added 2026-12-07 (DS31, opening cards): agreed with the owner.** A card offers to open only when something is hidden, with a footer line that says what: "Show {n} findings and why" (theme), "Show themes, principles and why" (opportunity), "Show what {n} sources say" (research finding), "Show the proof" (friction finding), "Show the email", "Show {n} assets", "Show the sources", "Show why" (a flagged ethics check), otherwise "Show details"; open, it reads "Hide details". Opened sections: "Built from", "Tests" (a gap's opportunity), "Toolkit principles", "Why this strength", "Why this confidence". Lane headers: "Expand all {lane}" / "Collapse all {lane}". Hovering a card number: "F3: research finding 3" (also friction finding, theme, opportunity).
 
+**Added 2026-12-07 (P1.9, Audit report, AC34.2 and AC34.5): please confirm this wording.** On the Audit tab. Uses `audit.lens.*`, `audit.research.*` and `quickAudit.preview` from the US34 block above, and the part, verdict and proof names from `email.audit.*`.
+
+| Key | Copy |
+|---|---|
+| audit.notYet / audit.needsEmails | "The Audit report appears once research finishes." / "Add at least one email to audit." |
+| audit.intro | "Each email judged against both objectives. Every issue shows what the toolkit says and what the research says." |
+| audit.build / audit.buildHelp | "Build the Audit report" / "Audits every email again, this time with the research. It takes about a minute for each email." |
+| audit.building / audit.rebuild / audit.starting | "Auditing emails… {d} of {n} done" / "Build it again" / "Starting…" |
+| audit.outOfDate | "The research or an email has changed since this report was built. Build it again to update it." |
+| audit.failedEmail / audit.retry / audit.startFailed | "Couldn't audit “{subject}”." / "Try again" / "Couldn't start the audit. Try again." |
+| audit.summary / audit.verdicts | "{e} emails · {i} issues · {t} themes" / "{f} friction points, {w} working well" |
+| audit.sections | "Objectives" / "Issues by theme" / "Not under a theme" / "Measured" / "Not in the toolkit" / "Neurons analysis" / "Ethics check" |
+| audit.unthemedHint / audit.measuredHint / audit.outsideHint | "The research doesn't link these to a theme." / "Facts measured from the rendered email, such as size and contrast." / "Real problems the toolkit has no principle for. They aren't counted as toolkit findings." |
+| audit.neurons | "Neurons analysis, coming soon" (AC33.4) |
+| audit.research.none | "No research on this yet" |
+| audit.objective.* | "Behavioural objective" / "Business objective" / "Both objectives" |
+| audit.extra | "outside the shortlist" |
+
 **Added 2026-12-07 (DS32): agreed with the owner.** Objective cards use the objective's name as their label ("Behavioural objective", "Business objective") above its text, with no line underneath.
 
 ## 8. Behavioural design notes (for Fluently's own interface)

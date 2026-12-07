@@ -292,6 +292,7 @@ export function ProjectCanvas({
           onAddSource={actions.addSource ? () => setAdding(true) : undefined}
           reportHref={`/projects/${tree.project.id}/report`}
           researchHref={`/projects/${tree.project.id}/research`}
+          auditSummary={tree.audit}
           onMoveAssets={
             actions.moveAssets
               ? (ids, to) =>

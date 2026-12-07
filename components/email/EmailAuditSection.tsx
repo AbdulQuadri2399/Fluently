@@ -167,6 +167,12 @@ export function EmailAuditSection({ emailId, fns }: { emailId: string; fns: Emai
     <section aria-label={c.audit.title} className="grid gap-3">
       <h3 className="text-small font-medium">{c.audit.title}</h3>
       <p className="text-caption text-(color:--findings-list-muted)">{c.audit.help}</p>
+      <p
+        data-testid="audit-preview"
+        className="text-caption font-medium text-(color:--findings-list-muted)"
+      >
+        {c.audit.preview}
+      </p>
       <Button
         variant="secondary"
         size="sm"
