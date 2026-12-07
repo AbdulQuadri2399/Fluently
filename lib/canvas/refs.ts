@@ -1,7 +1,8 @@
 // Card reference numbers (owner, 2026-12-07; DS30): a short, stable label like "F3" so a card can
 // be pointed at from the canvas, the list view, the side panel and the reports. The letter says the
 // type (F research finding, X friction finding, T theme, O opportunity, G gap); the number counts
-// in the order the cards sit in their lane.
+// in the order the cards sit in their lane. Gaps spell the word out ("Gap 1", owner 2026-12-07):
+// a lone "G" read as unclear next to the other letters.
 
 export type RefInput = {
   id: string;
@@ -32,7 +33,7 @@ export function cardRefs(nodes: RefInput[]): Map<string, string> {
     if (!letter) continue;
     const i = (next.get(letter) ?? 0) + 1;
     next.set(letter, i);
-    out.set(n.id, `${letter}${i}`);
+    out.set(n.id, letter === "G" ? `Gap ${i}` : `${letter}${i}`);
   }
   return out;
 }
