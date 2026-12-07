@@ -881,6 +881,8 @@ Format: user action → system response → resulting state (ACs).
 
 **Added 2026-12-07 (DS31, opening cards): agreed with the owner.** A card offers to open only when something is hidden, with a footer line that says what: "Show {n} findings and why" (theme), "Show themes, principles and why" (opportunity), "Show what {n} sources say" (research finding), "Show the proof" (friction finding), "Show the email", "Show {n} assets", "Show the sources", "Show why" (a flagged ethics check), otherwise "Show details"; open, it reads "Hide details". Opened sections: "Built from", "Tests" (a gap's opportunity), "Toolkit principles", "Why this strength", "Why this confidence". Lane headers: "Expand all {lane}" / "Collapse all {lane}". Hovering a card number: "F3: research finding 3" (also friction finding, theme, opportunity).
 
+**Added 2026-12-07 (DS32): agreed with the owner.** Objective cards use the objective's name as their label ("Behavioural objective", "Business objective") above its text, with no line underneath.
+
 ## 8. Behavioural design notes (for Fluently's own interface)
 
 - **Next action always visible (SCR8):** reduces the memory load of a 7-stage pipeline; supports LEMES memorability.

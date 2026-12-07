@@ -380,7 +380,11 @@ export function CardBody({
   const stale = v.markers.find((m) => m.kind === "stale");
   const tone = toneOf(node);
   const running_ = v.markers.some((m) => m.kind === "running");
-  const typeLabel = tone === "friction" ? c.frictionLabel : v.typeLabel;
+  // An objective's label names which one it is ("Business objective"), so the card doesn't
+  // repeat it underneath (owner, 2026-12-07; DS32).
+  const objective = node.type === "objective";
+  const typeLabel =
+    tone === "friction" ? c.frictionLabel : objective ? v.status || v.typeLabel : v.typeLabel;
   const kind = (node.data as { evidenceKind?: EvidenceKindValue }).evidenceKind;
   const others = v.markers.filter((m) => m.kind !== "stale");
   const opener = onToggle ? openerLabel(node, links, Boolean(loadEmail)) : null;
@@ -453,7 +457,7 @@ export function CardBody({
             </span>
           ) : null}
           <span className={cn("text-small font-semibold", !open && "line-clamp-2")}>{v.title}</span>
-          {closedCompact ? null : (
+          {closedCompact || objective ? null : (
             <span
               data-testid="card-status"
               className={cn("text-caption text-(color:--tree-card-muted)", !open && "line-clamp-2")}

@@ -235,3 +235,23 @@ describe("Opening cards (DS31)", () => {
     expect(c.refTip("X2")).toBe("X2: friction finding 2");
   });
 });
+
+describe("Objective cards (DS32)", () => {
+  it("say which objective in the label and don't repeat it underneath", () => {
+    render(
+      <CardBody
+        node={node({
+          type: "objective",
+          stage: "intake",
+          title: "Business objective",
+          data: { text: "Raise completed ID checks by 15%" },
+        })}
+        running={false}
+      />,
+    );
+    expect(screen.getByTestId("card-type")).toHaveTextContent("Business objective");
+    expect(screen.getByText("Raise completed ID checks by 15%")).toBeInTheDocument();
+    expect(screen.queryByTestId("card-status")).not.toBeInTheDocument();
+    expect(screen.getAllByText(/Business objective/)).toHaveLength(1);
+  });
+});
