@@ -23,6 +23,10 @@
     "quote-font-size": {
       "$type": "dimension",
       "$value": "{type.reading-small}"
+    },
+    "chip-bg": {
+      "$type": "color",
+      "$value": "{bg.canvas}"
     }
   }
 }

@@ -14,8 +14,17 @@ const Row = ({ label, children }: { label: string; children: React.ReactNode }) 
   </div>
 );
 
-/** The email split into its parts (AC31.3), read-only, in the details panel. */
-export function EmailPartsSection({ detail }: { detail: EmailDetail }) {
+/**
+ * The email split into its parts (AC31.3), read-only, in the details panel. In the Email tab
+ * (DS33) the buttons and links get their own fold, so `withButtons` is off there.
+ */
+export function EmailPartsSection({
+  detail,
+  withButtons = true,
+}: {
+  detail: EmailDetail;
+  withButtons?: boolean;
+}) {
   const p = detail.parts;
   const missingAlt = p.images.filter((i) => !i.alt).length;
   return (
@@ -29,9 +38,11 @@ export function EmailPartsSection({ detail }: { detail: EmailDetail }) {
         <Row label={c.parts.hero}>
           {p.hero.headline ?? <span className="text-muted">{c.parts.noHeadline}</span>}
         </Row>
-        <Row label={c.parts.buttons}>
-          <LinkList parts={p} />
-        </Row>
+        {withButtons ? (
+          <Row label={c.parts.buttons}>
+            <LinkList parts={p} />
+          </Row>
+        ) : null}
         <Row label={c.parts.body}>{c.parts.words(p.body.wordCount)}</Row>
         <Row label={c.parts.footer}>
           {p.footer.hasUnsubscribe ? (

@@ -11,12 +11,7 @@
       "path": "components/canvas/AddCardDialog.tsx",
       "metadata": "components/canvas/AddCardDialog.meta.ts",
       "tokens": "components/canvas/AddCardDialog.tokens.json",
-      "keywords": [
-        "add card",
-        "new card",
-        "create",
-        "merge"
-      ]
+      "keywords": ["add card", "new card", "create", "merge"]
     },
     {
       "name": "AppShell",
@@ -28,12 +23,7 @@
       "path": "components/shell/AppShell.tsx",
       "metadata": "components/shell/AppShell.meta.ts",
       "tokens": "components/shell/AppShell.tokens.json",
-      "keywords": [
-        "layout",
-        "shell",
-        "app frame",
-        "chrome"
-      ]
+      "keywords": ["layout", "shell", "app frame", "chrome"]
     },
     {
       "name": "AttachmentStrip",
@@ -45,12 +35,7 @@
       "path": "components/canvas/AttachmentStrip.tsx",
       "metadata": "components/canvas/AttachmentStrip.meta.ts",
       "tokens": "components/canvas/AttachmentStrip.tokens.json",
-      "keywords": [
-        "attachment",
-        "asset",
-        "file",
-        "affordance"
-      ]
+      "keywords": ["attachment", "asset", "file", "affordance"]
     },
     {
       "name": "Avatar",
@@ -62,12 +47,7 @@
       "path": "components/ui/avatar.tsx",
       "metadata": "components/ui/avatar.meta.ts",
       "tokens": "components/ui/avatar.tokens.json",
-      "keywords": [
-        "avatar",
-        "initials",
-        "profile",
-        "user"
-      ]
+      "keywords": ["avatar", "initials", "profile", "user"]
     },
     {
       "name": "Badge",
@@ -79,14 +59,7 @@
       "path": "components/ui/badge.tsx",
       "metadata": "components/ui/badge.meta.ts",
       "tokens": "components/ui/badge.tokens.json",
-      "keywords": [
-        "badge",
-        "pill",
-        "tag",
-        "status",
-        "chip",
-        "label"
-      ]
+      "keywords": ["badge", "pill", "tag", "status", "chip", "label"]
     },
     {
       "name": "Banner",
@@ -98,13 +71,7 @@
       "path": "components/ui/banner.tsx",
       "metadata": "components/ui/banner.meta.ts",
       "tokens": "components/ui/banner.tokens.json",
-      "keywords": [
-        "banner",
-        "notice",
-        "announcement",
-        "warning",
-        "callout"
-      ]
+      "keywords": ["banner", "notice", "announcement", "warning", "callout"]
     },
     {
       "name": "Button",
@@ -139,13 +106,7 @@
       "path": "components/canvas/CanvasControls.tsx",
       "metadata": "components/canvas/CanvasControls.meta.ts",
       "tokens": "components/canvas/CanvasControls.tokens.json",
-      "keywords": [
-        "zoom",
-        "fit",
-        "canvas controls",
-        "toolbar",
-        "map controls"
-      ]
+      "keywords": ["zoom", "fit", "canvas controls", "toolbar", "map controls"]
     },
     {
       "name": "Checkbox",
@@ -157,13 +118,7 @@
       "path": "components/ui/checkbox.tsx",
       "metadata": "components/ui/checkbox.meta.ts",
       "tokens": "components/ui/checkbox.tokens.json",
-      "keywords": [
-        "checkbox",
-        "tick",
-        "select",
-        "multi-select",
-        "option"
-      ]
+      "keywords": ["checkbox", "tick", "select", "multi-select", "option"]
     },
     {
       "name": "CitationMarker",
@@ -175,13 +130,7 @@
       "path": "components/report/CitationMarker.tsx",
       "metadata": "components/report/CitationMarker.meta.ts",
       "tokens": "components/report/CitationMarker.tokens.json",
-      "keywords": [
-        "citation",
-        "reference",
-        "source",
-        "footnote",
-        "evidence"
-      ]
+      "keywords": ["citation", "reference", "source", "footnote", "evidence"]
     },
     {
       "name": "CoachedField",
@@ -193,13 +142,7 @@
       "path": "components/intake/CoachedField.tsx",
       "metadata": "components/intake/CoachedField.meta.ts",
       "tokens": "components/intake/CoachedField.tokens.json",
-      "keywords": [
-        "coach",
-        "ai suggestion",
-        "assist",
-        "rewrite",
-        "brief field"
-      ]
+      "keywords": ["coach", "ai suggestion", "assist", "rewrite", "brief field"]
     },
     {
       "name": "Connector",
@@ -211,13 +154,7 @@
       "path": "components/canvas/DashedEdge.tsx",
       "metadata": "components/canvas/DashedEdge.meta.ts",
       "tokens": "components/canvas/DashedEdge.tokens.json",
-      "keywords": [
-        "edge",
-        "connector",
-        "line",
-        "link",
-        "arrow"
-      ]
+      "keywords": ["edge", "connector", "line", "link", "arrow"]
     },
     {
       "name": "DecisionBar",
@@ -229,13 +166,7 @@
       "path": "components/canvas/CheckpointBar.tsx",
       "metadata": "components/canvas/CheckpointBar.meta.ts",
       "tokens": "components/canvas/CheckpointBar.tokens.json",
-      "keywords": [
-        "checkpoint",
-        "decision bar",
-        "bottom bar",
-        "action bar",
-        "next step"
-      ]
+      "keywords": ["checkpoint", "decision bar", "bottom bar", "action bar", "next step"]
     },
     {
       "name": "Dialog",
@@ -247,14 +178,7 @@
       "path": "components/ui/dialog.tsx",
       "metadata": "components/ui/dialog.meta.ts",
       "tokens": "components/ui/dialog.tokens.json",
-      "keywords": [
-        "dialog",
-        "modal",
-        "confirm",
-        "popup",
-        "delete",
-        "form"
-      ]
+      "keywords": ["dialog", "modal", "confirm", "popup", "delete", "form"]
     },
     {
       "name": "EmailPreview",
@@ -266,12 +190,7 @@
       "path": "components/email/EmailPreview.tsx",
       "metadata": "components/email/EmailPreview.meta.ts",
       "tokens": "components/email/EmailPreview.tokens.json",
-      "keywords": [
-        "email preview",
-        "render",
-        "iframe",
-        "html email"
-      ]
+      "keywords": ["email preview", "render", "iframe", "html email"]
     },
     {
       "name": "EmptyState",
@@ -283,14 +202,7 @@
       "path": "components/ui/empty-state.tsx",
       "metadata": "components/ui/empty-state.meta.ts",
       "tokens": "components/ui/empty-state.tokens.json",
-      "keywords": [
-        "empty state",
-        "no results",
-        "nothing here",
-        "zero state",
-        "error",
-        "blank"
-      ]
+      "keywords": ["empty state", "no results", "nothing here", "zero state", "error", "blank"]
     },
     {
       "name": "EvidenceKind",
@@ -302,14 +214,7 @@
       "path": "components/canvas/EvidenceKind.tsx",
       "metadata": "components/canvas/EvidenceKind.meta.ts",
       "tokens": "components/canvas/EvidenceKind.tokens.json",
-      "keywords": [
-        "qualitative",
-        "quantitative",
-        "mixed",
-        "evidence type",
-        "label",
-        "ghost pill"
-      ]
+      "keywords": ["qualitative", "quantitative", "mixed", "evidence type", "label", "ghost pill"]
     },
     {
       "name": "FileDropZone",
@@ -321,13 +226,7 @@
       "path": "components/intake/UploadList.tsx",
       "metadata": "components/intake/UploadList.meta.ts",
       "tokens": "components/intake/UploadList.tokens.json",
-      "keywords": [
-        "upload",
-        "file",
-        "drop zone",
-        "dropzone",
-        "attachment"
-      ]
+      "keywords": ["upload", "file", "drop zone", "dropzone", "attachment"]
     },
     {
       "name": "FindingsList",
@@ -335,7 +234,7 @@
       "type": "display",
       "status": "built",
       "priority": "medium",
-      "description": "An email's quick-audit findings in the side panel: grouped by part, each with Friction or Working well, the lens, the principle, its strength and its proof; problems outside the toolkit apart; and notes on what was left out.",
+      "description": "The Overview tab of an email's side panel (DS33): run the quick audit, then one Needs attention list (open) and folds for Working well, Technical checks passed and the principles used. Every item carries a tag: Toolkit · principle, Technical check (measured from the phone view) or Outside the toolkit.",
       "path": "components/email/EmailAuditSection.tsx",
       "metadata": "components/email/EmailAuditSection.meta.ts",
       "tokens": "components/email/EmailAuditSection.tokens.json",
@@ -359,13 +258,7 @@
       "path": "components/ui/hover-card.tsx",
       "metadata": "components/ui/hover-card.meta.ts",
       "tokens": "components/ui/hover-card.tokens.json",
-      "keywords": [
-        "hover card",
-        "popover",
-        "preview",
-        "peek",
-        "tooltip card"
-      ]
+      "keywords": ["hover card", "popover", "preview", "peek", "tooltip card"]
     },
     {
       "name": "Icon",
@@ -377,12 +270,7 @@
       "path": "components/ui/icon.tsx",
       "metadata": "components/ui/icon.meta.ts",
       "tokens": "components/ui/icon.tokens.json",
-      "keywords": [
-        "icon",
-        "glyph",
-        "phosphor",
-        "symbol"
-      ]
+      "keywords": ["icon", "glyph", "phosphor", "symbol"]
     },
     {
       "name": "IconButton",
@@ -394,13 +282,7 @@
       "path": "components/ui/icon-button.tsx",
       "metadata": "components/ui/icon-button.meta.ts",
       "tokens": "components/ui/icon-button.tokens.json",
-      "keywords": [
-        "icon button",
-        "close",
-        "more",
-        "kebab",
-        "toolbar button"
-      ]
+      "keywords": ["icon button", "close", "more", "kebab", "toolbar button"]
     },
     {
       "name": "InlineAlert",
@@ -412,14 +294,7 @@
       "path": "components/ui/inline-alert.tsx",
       "metadata": "components/ui/inline-alert.meta.ts",
       "tokens": "components/ui/inline-alert.tokens.json",
-      "keywords": [
-        "alert",
-        "error",
-        "inline error",
-        "message",
-        "warning",
-        "notice"
-      ]
+      "keywords": ["alert", "error", "inline error", "message", "warning", "notice"]
     },
     {
       "name": "Label",
@@ -431,14 +306,7 @@
       "path": "components/ui/label.tsx",
       "metadata": "components/ui/label.meta.ts",
       "tokens": "components/ui/label.tokens.json",
-      "keywords": [
-        "label",
-        "help text",
-        "hint",
-        "error message",
-        "validation",
-        "form"
-      ]
+      "keywords": ["label", "help text", "hint", "error message", "validation", "form"]
     },
     {
       "name": "Lane",
@@ -450,13 +318,7 @@
       "path": "components/canvas/Lane.tsx",
       "metadata": "components/canvas/Lane.meta.ts",
       "tokens": "components/canvas/Lane.tokens.json",
-      "keywords": [
-        "lane",
-        "column",
-        "stage",
-        "swimlane",
-        "header"
-      ]
+      "keywords": ["lane", "column", "stage", "swimlane", "header"]
     },
     {
       "name": "LinkList",
@@ -468,12 +330,7 @@
       "path": "components/email/LinkList.tsx",
       "metadata": "components/email/LinkList.meta.ts",
       "tokens": "components/email/LinkList.tokens.json",
-      "keywords": [
-        "links",
-        "cta",
-        "buttons",
-        "email links"
-      ]
+      "keywords": ["links", "cta", "buttons", "email links"]
     },
     {
       "name": "ListView",
@@ -485,12 +342,7 @@
       "path": "components/canvas/ListView.tsx",
       "metadata": "components/canvas/ListView.meta.ts",
       "tokens": "components/canvas/ListView.tokens.json",
-      "keywords": [
-        "list view",
-        "accessible",
-        "outline",
-        "tree list"
-      ]
+      "keywords": ["list view", "accessible", "outline", "tree list"]
     },
     {
       "name": "MeasuredFacts",
@@ -498,17 +350,11 @@
       "type": "display",
       "status": "built",
       "priority": "low",
-      "description": "The phone view of an email for the audit: render it, see the picture the audit will use, and what the code measured in plain words (fits or shrunk, contrast, preheader, colours).",
+      "description": "The phone view at the top of an email's side panel (DS33): the email at phone width and the images switch. The render behind it is prepared without asking (useEmailPhone); only a failure shows Try again. Its measurements appear as technical checks in the Overview tab.",
       "path": "components/email/EmailRenderSection.tsx",
       "metadata": "components/email/EmailRenderSection.meta.ts",
       "tokens": "components/email/EmailRenderSection.tokens.json",
-      "keywords": [
-        "measured",
-        "facts",
-        "render",
-        "email check",
-        "contrast"
-      ]
+      "keywords": ["measured", "facts", "render", "email check", "contrast"]
     },
     {
       "name": "Menu",
@@ -520,14 +366,7 @@
       "path": "components/ui/dropdown-menu.tsx",
       "metadata": "components/ui/dropdown-menu.meta.ts",
       "tokens": "components/ui/dropdown-menu.tokens.json",
-      "keywords": [
-        "menu",
-        "dropdown",
-        "more",
-        "overflow",
-        "actions",
-        "kebab"
-      ]
+      "keywords": ["menu", "dropdown", "more", "overflow", "actions", "kebab"]
     },
     {
       "name": "PageHeader",
@@ -539,13 +378,7 @@
       "path": "components/ui/page-header.tsx",
       "metadata": "components/ui/page-header.meta.ts",
       "tokens": "components/ui/page-header.tokens.json",
-      "keywords": [
-        "page header",
-        "title",
-        "heading",
-        "h1",
-        "page actions"
-      ]
+      "keywords": ["page header", "title", "heading", "h1", "page actions"]
     },
     {
       "name": "PhoneFrame",
@@ -557,13 +390,7 @@
       "path": "components/email/PhoneFrame.tsx",
       "metadata": "components/email/PhoneFrame.meta.ts",
       "tokens": "components/email/PhoneFrame.tokens.json",
-      "keywords": [
-        "phone",
-        "device frame",
-        "mockup",
-        "iphone",
-        "mail app"
-      ]
+      "keywords": ["phone", "device frame", "mockup", "iphone", "mail app"]
     },
     {
       "name": "ProjectHeader",
@@ -575,12 +402,7 @@
       "path": "components/canvas/ProjectShell.tsx",
       "metadata": "components/canvas/ProjectShell.meta.ts",
       "tokens": "components/canvas/ProjectShell.tokens.json",
-      "keywords": [
-        "project header",
-        "tabs",
-        "project nav",
-        "breadcrumb"
-      ]
+      "keywords": ["project header", "tabs", "project nav", "breadcrumb"]
     },
     {
       "name": "PropertyList",
@@ -592,13 +414,7 @@
       "path": "components/canvas/PropertyList.tsx",
       "metadata": "components/canvas/PropertyList.meta.ts",
       "tokens": "components/canvas/PropertyList.tokens.json",
-      "keywords": [
-        "properties",
-        "details",
-        "key value",
-        "metadata",
-        "description list"
-      ]
+      "keywords": ["properties", "details", "key value", "metadata", "description list"]
     },
     {
       "name": "RadioGroup",
@@ -610,13 +426,7 @@
       "path": "components/ui/radio-group.tsx",
       "metadata": "components/ui/radio-group.meta.ts",
       "tokens": "components/ui/radio-group.tokens.json",
-      "keywords": [
-        "radio",
-        "choice",
-        "option",
-        "one of",
-        "mode"
-      ]
+      "keywords": ["radio", "choice", "option", "one of", "mode"]
     },
     {
       "name": "ReferenceList",
@@ -628,13 +438,7 @@
       "path": "components/report/ReferenceList.tsx",
       "metadata": "components/report/ReferenceList.meta.ts",
       "tokens": "components/report/ReferenceList.tokens.json",
-      "keywords": [
-        "references",
-        "bibliography",
-        "sources",
-        "citations",
-        "footnotes"
-      ]
+      "keywords": ["references", "bibliography", "sources", "citations", "footnotes"]
     },
     {
       "name": "ReportCard",
@@ -646,12 +450,7 @@
       "path": "components/canvas/ReportCard.tsx",
       "metadata": "components/canvas/ReportCard.meta.ts",
       "tokens": "components/canvas/ReportCard.tokens.json",
-      "keywords": [
-        "report",
-        "output",
-        "audit report",
-        "summary card"
-      ]
+      "keywords": ["report", "output", "audit report", "summary card"]
     },
     {
       "name": "ReportLayout",
@@ -663,13 +462,7 @@
       "path": "components/report/ReportView.tsx",
       "metadata": "components/report/ReportView.meta.ts",
       "tokens": "components/report/ReportView.tokens.json",
-      "keywords": [
-        "report",
-        "document",
-        "reading",
-        "audit report",
-        "article"
-      ]
+      "keywords": ["report", "document", "reading", "audit report", "article"]
     },
     {
       "name": "RunProgress",
@@ -681,14 +474,7 @@
       "path": "components/canvas/RunProgress.tsx",
       "metadata": "components/canvas/RunProgress.meta.ts",
       "tokens": "components/canvas/RunProgress.tokens.json",
-      "keywords": [
-        "progress",
-        "steps",
-        "run",
-        "stepper",
-        "activity",
-        "status"
-      ]
+      "keywords": ["progress", "steps", "run", "stepper", "activity", "status"]
     },
     {
       "name": "SearchField",
@@ -700,12 +486,7 @@
       "path": "components/ui/search-field.tsx",
       "metadata": "components/ui/search-field.meta.ts",
       "tokens": "components/ui/search-field.tokens.json",
-      "keywords": [
-        "search",
-        "filter",
-        "find",
-        "query"
-      ]
+      "keywords": ["search", "filter", "find", "query"]
     },
     {
       "name": "SegmentedControl",
@@ -717,13 +498,7 @@
       "path": "components/ui/segmented-control.tsx",
       "metadata": "components/ui/segmented-control.meta.ts",
       "tokens": "components/ui/segmented-control.tokens.json",
-      "keywords": [
-        "segmented control",
-        "toggle",
-        "view switch",
-        "filter",
-        "button group"
-      ]
+      "keywords": ["segmented control", "toggle", "view switch", "filter", "button group"]
     },
     {
       "name": "Select",
@@ -735,13 +510,7 @@
       "path": "components/ui/select.tsx",
       "metadata": "components/ui/select.meta.ts",
       "tokens": "components/ui/select.tokens.json",
-      "keywords": [
-        "select",
-        "dropdown",
-        "picker",
-        "choose",
-        "options"
-      ]
+      "keywords": ["select", "dropdown", "picker", "choose", "options"]
     },
     {
       "name": "Sheet",
@@ -753,12 +522,7 @@
       "path": "components/ui/sheet.tsx",
       "metadata": "components/ui/sheet.meta.ts",
       "tokens": "components/ui/sheet.tokens.json",
-      "keywords": [
-        "sheet",
-        "drawer",
-        "panel",
-        "slide over"
-      ]
+      "keywords": ["sheet", "drawer", "panel", "slide over"]
     },
     {
       "name": "Sidebar",
@@ -770,13 +534,7 @@
       "path": "components/shell/Sidebar.tsx",
       "metadata": "components/shell/Sidebar.meta.ts",
       "tokens": "components/shell/Sidebar.tokens.json",
-      "keywords": [
-        "sidebar",
-        "navigation",
-        "nav",
-        "menu",
-        "drawer"
-      ]
+      "keywords": ["sidebar", "navigation", "nav", "menu", "drawer"]
     },
     {
       "name": "SidePanel",
@@ -784,17 +542,11 @@
       "type": "container",
       "status": "built",
       "priority": "high",
-      "description": "The 384 px details panel on the right of the canvas: a card's type, title, properties, evidence, connections, history, and editing. Slides in 12 px with a fade over 240 ms (DS19); the canvas stays usable beside it.",
+      "description": "The 384 px details panel on the right of the canvas, laid out the same way for every card (DS33): header (type chip, a More actions menu with Edit and Show what this is built from, close), title, a summary (status, the traced path; an email's phone view), then tabs: Overview, Sources or Email when the card has them, and About (properties, Linked cards and History folds, remove). Slides in 12 px with a fade over 240 ms (DS19); the canvas stays usable beside it.",
       "path": "components/canvas/Inspector.tsx",
       "metadata": "components/canvas/Inspector.meta.ts",
       "tokens": "components/canvas/Inspector.tokens.json",
-      "keywords": [
-        "side panel",
-        "inspector",
-        "details",
-        "drawer",
-        "properties panel"
-      ]
+      "keywords": ["side panel", "inspector", "details", "drawer", "properties panel"]
     },
     {
       "name": "Skeleton",
@@ -806,12 +558,7 @@
       "path": "components/ui/skeleton.tsx",
       "metadata": "components/ui/skeleton.meta.ts",
       "tokens": "components/ui/skeleton.tokens.json",
-      "keywords": [
-        "skeleton",
-        "loading",
-        "placeholder",
-        "shimmer"
-      ]
+      "keywords": ["skeleton", "loading", "placeholder", "shimmer"]
     },
     {
       "name": "StatusCircle",
@@ -868,14 +615,7 @@
       "path": "components/ui/table.tsx",
       "metadata": "components/ui/table.meta.ts",
       "tokens": "components/ui/table.tokens.json",
-      "keywords": [
-        "table",
-        "list",
-        "rows",
-        "columns",
-        "data",
-        "grid"
-      ]
+      "keywords": ["table", "list", "rows", "columns", "data", "grid"]
     },
     {
       "name": "Tabs",
@@ -887,12 +627,7 @@
       "path": "components/ui/tabs.tsx",
       "metadata": "components/ui/tabs.meta.ts",
       "tokens": "components/ui/tabs.tokens.json",
-      "keywords": [
-        "tabs",
-        "tab",
-        "switch view",
-        "segments"
-      ]
+      "keywords": ["tabs", "tab", "switch view", "segments"]
     },
     {
       "name": "TextArea",
@@ -904,13 +639,7 @@
       "path": "components/ui/textarea.tsx",
       "metadata": "components/ui/textarea.meta.ts",
       "tokens": "components/ui/textarea.tokens.json",
-      "keywords": [
-        "textarea",
-        "multi-line",
-        "notes",
-        "description",
-        "competitors"
-      ]
+      "keywords": ["textarea", "multi-line", "notes", "description", "competitors"]
     },
     {
       "name": "TextField",
@@ -922,15 +651,7 @@
       "path": "components/ui/input.tsx",
       "metadata": "components/ui/input.meta.ts",
       "tokens": "components/ui/input.tokens.json",
-      "keywords": [
-        "input",
-        "text field",
-        "field",
-        "form",
-        "email",
-        "password",
-        "search"
-      ]
+      "keywords": ["input", "text field", "field", "form", "email", "password", "search"]
     },
     {
       "name": "TextLink",
@@ -942,13 +663,7 @@
       "path": "components/ui/text-link.tsx",
       "metadata": "components/ui/text-link.meta.ts",
       "tokens": "components/ui/text-link.tokens.json",
-      "keywords": [
-        "link",
-        "anchor",
-        "href",
-        "navigate",
-        "back"
-      ]
+      "keywords": ["link", "anchor", "href", "navigate", "back"]
     },
     {
       "name": "Toast",
@@ -960,14 +675,7 @@
       "path": "components/ui/toaster.tsx",
       "metadata": "components/ui/toaster.meta.ts",
       "tokens": "components/ui/toaster.tokens.json",
-      "keywords": [
-        "toast",
-        "notification",
-        "snackbar",
-        "undo",
-        "saved",
-        "message"
-      ]
+      "keywords": ["toast", "notification", "snackbar", "undo", "saved", "message"]
     },
     {
       "name": "Tooltip",
@@ -979,13 +687,7 @@
       "path": "components/ui/tooltip.tsx",
       "metadata": "components/ui/tooltip.meta.ts",
       "tokens": "components/ui/tooltip.tokens.json",
-      "keywords": [
-        "tooltip",
-        "hint",
-        "hover",
-        "label",
-        "title"
-      ]
+      "keywords": ["tooltip", "hint", "hover", "label", "title"]
     },
     {
       "name": "TreeCard",
@@ -1018,17 +720,8 @@
       "type": "navigation",
       "description": "⌘K search across actions and places, grouped, with shortcuts and an empty state. Opens with no animation.",
       "plannedPath": "components/ui/command-menu.tsx",
-      "variants": [
-        "results",
-        "empty",
-        "loading"
-      ],
-      "keywords": [
-        "command palette",
-        "cmd k",
-        "quick search",
-        "launcher"
-      ],
+      "variants": ["results", "empty", "loading"],
+      "keywords": ["command palette", "cmd k", "quick search", "launcher"],
       "meanwhile": "Sidebar search and page navigation.",
       "status": "core-for-clients"
     },
@@ -1038,16 +731,8 @@
       "type": "input",
       "description": "An on/off setting that takes effect at once, with its label.",
       "plannedPath": "components/ui/switch.tsx",
-      "variants": [
-        "on",
-        "off",
-        "disabled"
-      ],
-      "keywords": [
-        "switch",
-        "toggle",
-        "on off"
-      ],
+      "variants": ["on", "off", "disabled"],
+      "keywords": ["switch", "toggle", "on off"],
       "meanwhile": "Checkbox, when the setting is saved with a form.",
       "status": "core-for-clients"
     },
@@ -1057,15 +742,8 @@
       "type": "input",
       "description": "Pick a single date or a range, by typing or from a calendar.",
       "plannedPath": "components/ui/date-picker.tsx",
-      "variants": [
-        "single",
-        "range"
-      ],
-      "keywords": [
-        "date",
-        "calendar",
-        "range"
-      ],
+      "variants": ["single", "range"],
+      "keywords": ["date", "calendar", "range"],
       "meanwhile": "A Text field with the date format in its help line.",
       "status": "core-for-clients"
     },
@@ -1075,16 +753,8 @@
       "type": "container",
       "description": "One column of fields in sections, with a sticky action bar for long forms.",
       "plannedPath": "components/ui/form-layout.tsx",
-      "variants": [
-        "one-column",
-        "sections",
-        "sticky-actions"
-      ],
-      "keywords": [
-        "form",
-        "layout",
-        "fieldset"
-      ],
+      "variants": ["one-column", "sections", "sticky-actions"],
+      "keywords": ["form", "layout", "fieldset"],
       "meanwhile": "Label + field + FieldHelp in a grid with 16 px gaps.",
       "status": "core-for-clients"
     },
@@ -1094,18 +764,8 @@
       "type": "interactive",
       "description": "Table with sortable headers, filter chips, loading rows and an empty state.",
       "plannedPath": "components/ui/data-table.tsx",
-      "variants": [
-        "sortable",
-        "filtered",
-        "loading",
-        "empty"
-      ],
-      "keywords": [
-        "data table",
-        "grid",
-        "sort",
-        "filter"
-      ],
+      "variants": ["sortable", "filtered", "loading", "empty"],
+      "keywords": ["data table", "grid", "sort", "filter"],
       "meanwhile": "Table, with Search field and Segmented control above it.",
       "status": "core-for-clients"
     },
@@ -1115,15 +775,8 @@
       "type": "display",
       "description": "A keyboard key or combination, in Geist Mono with 4 px corners.",
       "plannedPath": "components/ui/key.tsx",
-      "variants": [
-        "single",
-        "combo"
-      ],
-      "keywords": [
-        "kbd",
-        "keyboard",
-        "shortcut"
-      ],
+      "variants": ["single", "combo"],
+      "keywords": ["kbd", "keyboard", "shortcut"],
       "meanwhile": "A <kbd> with the Search field's style.",
       "status": "core-for-clients"
     },
@@ -1133,17 +786,8 @@
       "type": "display",
       "description": "Bar, line and sparkline in ink by default; category colours only when comparing; direct labels instead of legends. Never uses status or evidence colours.",
       "plannedPath": "components/ui/chart.tsx",
-      "variants": [
-        "bar",
-        "line",
-        "sparkline"
-      ],
-      "keywords": [
-        "chart",
-        "graph",
-        "plot",
-        "visualisation"
-      ],
+      "variants": ["bar", "line", "sparkline"],
+      "keywords": ["chart", "graph", "plot", "visualisation"],
       "meanwhile": "A Table of the numbers.",
       "status": "core-for-clients"
     },
@@ -1153,15 +797,8 @@
       "type": "display",
       "description": "Determinate progress, or an unknown-length bar that glides back and forth (1.6 s each way, DS21).",
       "plannedPath": "components/ui/progress-bar.tsx",
-      "variants": [
-        "determinate",
-        "indeterminate"
-      ],
-      "keywords": [
-        "progress",
-        "loading bar",
-        "meter"
-      ],
+      "variants": ["determinate", "indeterminate"],
+      "keywords": ["progress", "loading bar", "meter"],
       "meanwhile": "Run progress for runs; a Button's loading state for single actions.",
       "status": "core-for-clients"
     },
@@ -1171,15 +808,8 @@
       "type": "navigation",
       "description": "2 to 4 levels of where you are, middle levels shortened when long.",
       "plannedPath": "components/ui/breadcrumbs.tsx",
-      "variants": [
-        "full",
-        "truncated"
-      ],
-      "keywords": [
-        "breadcrumb",
-        "path",
-        "hierarchy"
-      ],
+      "variants": ["full", "truncated"],
+      "keywords": ["breadcrumb", "path", "hierarchy"],
       "meanwhile": "A quiet TextLink back to the parent page.",
       "status": "core-for-clients"
     },
@@ -1189,15 +819,8 @@
       "type": "navigation",
       "description": "Numbered pages or a Load more button for long lists.",
       "plannedPath": "components/ui/pagination.tsx",
-      "variants": [
-        "numbered",
-        "load-more"
-      ],
-      "keywords": [
-        "pagination",
-        "pages",
-        "load more"
-      ],
+      "variants": ["numbered", "load-more"],
+      "keywords": ["pagination", "pages", "load more"],
       "meanwhile": "A secondary Button \"Load more\", as on the projects list.",
       "status": "core-for-clients"
     },
@@ -1207,16 +830,8 @@
       "type": "display",
       "description": "A hairline between sections, with an optional small-caps label.",
       "plannedPath": "components/ui/divider.tsx",
-      "variants": [
-        "plain",
-        "labelled"
-      ],
-      "keywords": [
-        "divider",
-        "separator",
-        "rule",
-        "section"
-      ],
+      "variants": ["plain", "labelled"],
+      "keywords": ["divider", "separator", "rule", "section"],
       "meanwhile": "A border-t in the component's own border token.",
       "status": "core-for-clients"
     },
@@ -1226,16 +841,8 @@
       "type": "display",
       "description": "A quote with its source and date, for evidence shown on its own (from Direction C).",
       "plannedPath": "components/report/EvidenceQuoteCard.tsx",
-      "variants": [
-        "quote",
-        "quote-with-source"
-      ],
-      "keywords": [
-        "quote",
-        "evidence",
-        "testimonial",
-        "excerpt"
-      ],
+      "variants": ["quote", "quote-with-source"],
+      "keywords": ["quote", "evidence", "testimonial", "excerpt"],
       "meanwhile": "Findings list rows, which show quotes with their proof.",
       "status": "core-for-clients"
     },
@@ -1245,15 +852,8 @@
       "type": "display",
       "description": "The product or client mark with its name; each theme supplies its own.",
       "plannedPath": "components/ui/logo-lockup.tsx",
-      "variants": [
-        "mark",
-        "mark-and-name"
-      ],
-      "keywords": [
-        "logo",
-        "brand",
-        "mark"
-      ],
+      "variants": ["mark", "mark-and-name"],
+      "keywords": ["logo", "brand", "mark"],
       "meanwhile": "The letter tile in the sidebar.",
       "status": "core-for-clients"
     },
@@ -1263,15 +863,8 @@
       "type": "display",
       "description": "Simple line drawings for empty states; Paper & Ink uses none beyond diagrams.",
       "plannedPath": "components/ui/illustration.tsx",
-      "variants": [
-        "empty-state",
-        "diagram"
-      ],
-      "keywords": [
-        "illustration",
-        "drawing",
-        "empty state art"
-      ],
+      "variants": ["empty-state", "diagram"],
+      "keywords": ["illustration", "drawing", "empty state art"],
       "meanwhile": "Plain words in Empty state.",
       "status": "core-for-clients"
     }

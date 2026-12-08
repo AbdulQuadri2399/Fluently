@@ -1,6 +1,6 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { Inspector } from "@/components/canvas/Inspector";
 import { canvasCopy as c } from "@/components/canvas/copy";
 import type { TreeNode } from "@/lib/canvas/load";
@@ -33,6 +33,15 @@ const objective: TreeNode = {
   data: { text: "Raise ID checks" },
 };
 const history = vi.fn(async () => [{ change: "created", at: "17 Nov, 10:00", by: "Ada" }]);
+const openTab = (name: string) => userEvent.click(screen.getByRole("tab", { name }));
+const openFold = (name: string) =>
+  userEvent.click(
+    within(screen.getByRole("region", { name })).getByRole("button", { name: new RegExp(name) }),
+  );
+const openMenu = () =>
+  userEvent.click(screen.getByRole("button", { name: c.inspector.moreActions }));
+
+beforeEach(() => localStorage.clear());
 
 function renderIt(n: TreeNode, runningStage: string | null = null) {
   const onClose = vi.fn();
@@ -53,15 +62,22 @@ function renderIt(n: TreeNode, runningStage: string | null = null) {
 }
 
 describe("SCR7 details panel", () => {
-  it("default: type, title, properties incl. model used, connections, history", async () => {
+  it("default: type, title, properties incl. model used, linked cards, history", async () => {
     const { onClose, onSelect } = renderIt(node());
     expect(screen.getByRole("complementary", { name: "Source" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Academic papers · 12 found" })).toBeInTheDocument();
+    // A source has nothing for Overview, so it opens on About.
+    expect(screen.getByRole("tab", { name: c.inspector.about })).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
     expect(screen.getByText(c.inspector.model)).toBeInTheDocument();
     expect(screen.getByText("claude-haiku-5-5")).toBeInTheDocument();
     expect(screen.getByText("AI")).toBeInTheDocument();
-    await userEvent.click(screen.getByRole("button", { name: "Raise ID checks" }));
+    await openFold(c.inspector.linkedCards);
+    await userEvent.click(screen.getByRole("button", { name: /Raise ID checks/ }));
     expect(onSelect).toHaveBeenCalledWith("o1");
+    await openFold(c.inspector.history);
     expect(await screen.findByText(/Created · 17 Nov, 10:00 · Ada/)).toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: c.inspector.close }));
     expect(onClose).toHaveBeenCalled();
@@ -72,7 +88,7 @@ describe("SCR7 details panel", () => {
     expect(screen.getByRole("status")).toHaveTextContent(c.lockedWhileRunning("Research"));
   });
 
-  it("flagged: lists each rule and reason", () => {
+  it("flagged: lists each rule and reason", async () => {
     renderIt(
       node({
         type: "ethics",
@@ -83,6 +99,7 @@ describe("SCR7 details panel", () => {
     );
     expect(screen.getByText("Hidden costs.")).toBeInTheDocument();
     expect(screen.getByText("Mentions a surprise fee.")).toBeInTheDocument();
+    await openTab(c.inspector.about);
     expect(screen.getAllByText(c.ethicsStatus.flagged(1)).length).toBeGreaterThan(0);
   });
 
@@ -101,7 +118,8 @@ describe("SCR7 details panel", () => {
         onSave={onSave}
       />,
     );
-    await userEvent.click(screen.getByRole("button", { name: c.edit.edit }));
+    await openMenu();
+    await userEvent.click(await screen.findByRole("menuitem", { name: c.edit.edit }));
     const title = screen.getByLabelText(c.edit.titleLabel);
     await userEvent.clear(title);
     await userEvent.type(title, "Sources, checked");
@@ -133,7 +151,8 @@ describe("SCR7 details panel", () => {
         onSeeLatest={onSeeLatest}
       />,
     );
-    await userEvent.click(screen.getByRole("button", { name: c.edit.edit }));
+    await openMenu();
+    await userEvent.click(await screen.findByRole("menuitem", { name: c.edit.edit }));
     await userEvent.type(screen.getByLabelText(c.edit.bodyLabel), "My note");
     await userEvent.click(screen.getByRole("button", { name: c.edit.save }));
     expect(await screen.findByRole("alert")).toHaveTextContent(c.edit.conflict("Ada"));
@@ -163,7 +182,7 @@ describe("SCR7 details panel", () => {
       "href",
       "/projects/p1/brief",
     );
-    expect(screen.queryByRole("button", { name: c.edit.edit })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: c.inspector.moreActions })).not.toBeInTheDocument();
     unmount();
     render(
       <Inspector
@@ -181,7 +200,7 @@ describe("SCR7 details panel", () => {
     expect(screen.getByText(c.edit.ethicsHint)).toBeInTheDocument();
   });
 
-  it("locked: Edit explains it waits for the running stage", () => {
+  it("locked: Edit waits for the running stage", async () => {
     render(
       <Inspector
         node={node()}
@@ -195,7 +214,9 @@ describe("SCR7 details panel", () => {
         onSave={vi.fn()}
       />,
     );
-    expect(screen.getByRole("button", { name: c.edit.edit })).toHaveAttribute(
+    expect(screen.getByRole("status")).toHaveTextContent(c.lockedWhileRunning("Research"));
+    await openMenu();
+    expect(await screen.findByRole("menuitem", { name: c.edit.edit })).toHaveAttribute(
       "aria-disabled",
       "true",
     );
@@ -244,6 +265,7 @@ describe("SCR7 details panel", () => {
           data: { sources: ["S1"] },
         }),
       );
+      await userEvent.click(await screen.findByRole("tab", { name: c.inspector.sources }));
       const link = await screen.findByRole("link", {
         name: "The goal-gradient hypothesis resurrected",
       });
@@ -301,5 +323,29 @@ describe("SCR7 details panel", () => {
       expect(await screen.findByText(c.labels.external)).toBeInTheDocument();
       expect(screen.getByText("Endowed progress · Motivation")).toBeInTheDocument();
     });
+  });
+});
+
+describe("SCR7 details panel, moving between cards (DS33)", () => {
+  it("doesn't carry one card's sources over to the next", async () => {
+    const evidence = vi.fn(async () => ({
+      sources: [{ id: "x", title: "A paper", url: null, type: "paper", handle: "S1" }],
+      external: [],
+    }));
+    const finding = node({ id: "f1", type: "finding", title: "A finding" });
+    const props = {
+      nodes: [finding, objective],
+      edges: [],
+      running: false,
+      runningStage: null,
+      loadHistory: history,
+      loadEvidence: evidence,
+      onClose: vi.fn(),
+      onSelect: vi.fn(),
+    };
+    const { rerender } = render(<Inspector node={finding} {...props} />);
+    expect(await screen.findByRole("tab", { name: c.inspector.sources })).toBeInTheDocument();
+    rerender(<Inspector node={objective} {...props} />);
+    expect(screen.queryByRole("tab", { name: c.inspector.sources })).not.toBeInTheDocument();
   });
 });

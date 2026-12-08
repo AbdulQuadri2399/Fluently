@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { openNewBrief } from "./helpers/brief";
+import { openFold, openTab } from "./helpers/panel";
 import { shoot } from "./helpers/shoot";
 import { freshWorkspaceUser } from "./helpers/workspace";
 
@@ -8,7 +9,7 @@ const HTML =
   '<table width="600" style="width:600px"><tr><td><h1>Welcome to Examplebank</h1><p>Thanks for joining.</p></td></tr>' +
   '<tr><td bgcolor="#1a5fb4" style="background-color:#1a5fb4;padding:12px"><a href="https://example.org/verify" style="color:#ffffff">Verify my identity</a></td></tr></table>';
 
-test("Phone view: render an email, see the picture and what was measured, switch images", async ({
+test("Phone view: prepared without asking, technical checks in plain words, replace the email", async ({
   page,
 }) => {
   test.setTimeout(120_000);
@@ -37,28 +38,56 @@ test("Phone view: render an email, see the picture and what was measured, switch
   await shoot(page, "SCR5-email-attached");
   await strip.click();
   await expect(strip).toContainText("Showing in the side panel");
-  const panel = page.getByRole("region", { name: "Phone view" });
+  const side = page.getByRole("complementary", { name: "Email" });
+  const panel = side.getByRole("region", { name: "Phone view" });
 
-  // One phone, showing the live email, ready before anything is rendered.
+  // One phone, showing the live email; the render behind it is prepared without a click.
   await expect(panel.getByTestId("phone-frame")).toBeVisible();
   await expect(page.getByTestId("phone-frame")).toHaveCount(1);
   const email = page.frameLocator("iframe[title^='Preview of']");
   await expect(email.getByText("Welcome to Examplebank")).toBeVisible();
   await expect(email.locator("[data-fold]")).toBeAttached();
-  await expect(panel.getByText(/Not rendered yet/)).toBeVisible();
+  await expect(side.getByRole("button", { name: /render/i })).toHaveCount(0);
 
-  // Render for the audit: the measured facts appear.
-  await panel.getByRole("button", { name: "Render for the audit" }).click();
-  await expect(panel.getByText(/Rendered for the audit/)).toBeVisible({ timeout: 60_000 });
-  await expect(panel.getByText(/Preheader: \d+ characters/)).toBeVisible();
-  await expect(panel.getByText(/Wider than a phone|Fits a phone/)).toBeVisible();
-  await expect(panel.getByText("Verify my identity")).toBeVisible();
+  // Overview: what was measured, as technical checks in plain words.
+  const attention = side.getByRole("region", { name: "Needs attention" });
+  await expect(attention.getByText(/Wider than a phone/)).toBeVisible({ timeout: 60_000 });
+  await expect(attention.getByText("Technical check").first()).toBeVisible();
+  await openFold(side, "Technical checks passed");
+  await expect(side.getByText(/Has a preheader \(\d+ characters\)/)).toBeVisible();
   await shoot(page, "SCR5-phone-view");
 
-  // The other images setting has its own render, so it starts unrendered; the phone stays one.
+  // Email tab: the parts once, buttons and links with their measurements in a fold.
+  await openTab(side, "Email");
+  await openFold(side, "Buttons and links");
+  await expect(
+    side.getByRole("region", { name: "Buttons and links" }).getByText("Verify my identity"),
+  ).toBeVisible();
+  await shoot(page, "SCR5-email-tab");
+
+  // The other images setting is prepared too; the phone stays one.
   await panel.getByLabel(/Load this email's images/).check();
-  await expect(panel.getByText(/Not rendered yet/)).toBeVisible();
   await expect(page.getByTestId("phone-frame")).toHaveCount(1);
+  await expect(panel.getByRole("alert")).toHaveCount(0);
   await panel.getByLabel(/Load this email's images/).uncheck();
-  await expect(panel.getByText(/Rendered for the audit/)).toBeVisible();
+
+  // Replace email: same card, new version, checked again.
+  await side.getByRole("button", { name: "Replace email" }).click();
+  const replace = page.getByRole("dialog", { name: "Replace this email" });
+  await replace.getByLabel("Subject line").fill("Welcome back to Examplebank");
+  await replace
+    .getByLabel("Email HTML")
+    .fill(
+      '<h1>Welcome back</h1><p><a href="https://example.org/verify">Verify my identity</a></p>',
+    );
+  await replace.getByRole("button", { name: "Replace email" }).click();
+  await expect(page.getByText("Email replaced.")).toBeVisible();
+  await expect(
+    page.locator(".react-flow__node").filter({ hasText: "Welcome back to Examplebank" }),
+  ).toBeVisible();
+  await expect(email.getByText("Welcome back", { exact: true })).toBeVisible();
+  await openTab(side, "Overview");
+  await expect(side.getByText(/Fits a phone screen without shrinking/)).toBeAttached({
+    timeout: 60_000,
+  });
 });

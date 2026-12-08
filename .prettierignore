@@ -10,3 +10,4 @@ playwright-report
 test-results
 lib/supabase/database.types.ts
 results.sarif
+supabase/migrations/meta

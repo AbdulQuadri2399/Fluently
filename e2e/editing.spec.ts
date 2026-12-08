@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { openReadyForResearch, startResearch } from "./helpers/research";
+import { cardMenu, openFold, openTab } from "./helpers/panel";
 import { shoot } from "./helpers/shoot";
 
 const card = (page: Page, text: string) =>
@@ -19,7 +20,7 @@ test("Slice 8: trace, add, connect, delete with undo, merge, regenerate stale (A
   // Trace: cards off the path fade; Esc clears.
   await card(page, "Make the ID step feel shorter").click();
   const panel = page.getByRole("complementary", { name: "Opportunity" });
-  await panel.getByRole("button", { name: "Trace" }).click();
+  await cardMenu(page, panel, "Show what this is built from");
   await expect(panel.getByRole("region", { name: "Path back to the evidence" })).toBeVisible();
   await expect(
     panel.getByRole("listitem").filter({ hasText: "Objective ·" }).first(),
@@ -42,6 +43,8 @@ test("Slice 8: trace, add, connect, delete with undo, merge, regenerate stale (A
   // Connect it to an opportunity from the details panel; the opportunity goes out of date.
   await card(page, "People fear failing the photo check").click();
   const themePanel = page.getByRole("complementary", { name: "Theme" });
+  await openTab(themePanel, "About");
+  await openFold(themePanel, "Linked cards");
   await themePanel
     .getByLabel("Add a connection")
     .selectOption({ label: "Make the ID step feel shorter" });

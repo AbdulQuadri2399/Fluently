@@ -1,10 +1,11 @@
 import { expect, test } from "@playwright/test";
 import { addPastedEmail } from "./helpers/brief";
+import { openFold } from "./helpers/panel";
 import { ready } from "./helpers/ready";
 import { shoot } from "./helpers/shoot";
 import { freshWorkspaceAdmin } from "./helpers/workspace";
 
-test("Quick audit: run it on an email, read the findings, then add measured facts after a render", async ({
+test("Quick audit: run it on an email; every item is tagged toolkit, technical or outside", async ({
   page,
 }) => {
   test.setTimeout(180_000);
@@ -45,29 +46,24 @@ test("Quick audit: run it on an email, read the findings, then add measured fact
     .filter({ hasText: "Welcome to Examplebank" })
     .getByTestId("attachment-strip")
     .click();
-  const audit = page.getByRole("region", { name: "Quick audit" });
+  const side = page.getByRole("complementary", { name: "Email" });
+  const audit = side.getByRole("region", { name: "Quick audit" });
   await expect(audit.getByText("Not audited yet.")).toBeVisible();
+  // The phone view is prepared without asking, so the audit can use its picture.
+  await expect(side.getByText("Preparing the phone view…")).toHaveCount(0, { timeout: 60_000 });
 
-  // Run it: findings by part, each with its proof; the principles used are listed.
+  // Run it: friction and failing checks under Needs attention, each with a tag and its proof.
   await audit.getByRole("button", { name: "Run quick audit" }).click();
   await expect(audit.getByText(/\d+ friction points?, \d+ working well/)).toBeVisible({
     timeout: 60_000,
   });
-  await expect(audit.getByRole("region", { name: "Subject line" })).toBeVisible();
-  await expect(audit.getByText("“Welcome to Examplebank”")).toBeVisible();
-  await expect(audit.getByText("Audited against 20 toolkit principles")).toBeVisible();
-  await expect(audit.getByText(/No phone picture was used/)).toBeVisible();
+  await openFold(side, "Working well");
+  const tags = side.getByTestId("finding-kind");
+  await expect(tags.filter({ hasText: /^Toolkit · / }).first()).toBeVisible();
+  await expect(side.getByText("“Welcome to Examplebank”").first()).toBeVisible();
+  await expect(side.getByText("Audited against 20 toolkit principles")).toBeVisible();
+  await expect(side.getByText(/No phone picture was used/)).toHaveCount(0);
   await shoot(page, "SCR15-quick-audit");
-
-  // Render for the audit, run again: measured facts now appear under "Not in the toolkit".
-  const phone = page.getByRole("region", { name: "Phone view" });
-  await phone.getByRole("button", { name: "Render for the audit" }).click();
-  await expect(phone.getByText(/Rendered for the audit/)).toBeVisible({ timeout: 60_000 });
-  await audit.getByRole("button", { name: "Run again" }).click();
-  const outside = audit.getByRole("region", { name: "Not in the toolkit" });
-  await expect(outside).toBeVisible({ timeout: 60_000 });
-  await expect(outside.getByText(/Measured:/).first()).toBeVisible();
-  await expect(audit.getByText(/No phone picture was used/)).toHaveCount(0);
 
   // P1.6b (AC33.7): the friction points are now cards under *Friction findings* in the Findings lane.
   await page.keyboard.press("Escape");

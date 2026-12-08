@@ -1,3 +1,4 @@
+import { openFold, openTab } from "./helpers/panel";
 import { expect, test } from "@playwright/test";
 import { addPastedEmail, openNewBrief } from "./helpers/brief";
 import { shoot } from "./helpers/shoot";
@@ -44,7 +45,12 @@ test("Emails only: Screens is coming soon; add emails on the brief and the canva
   await expect(card.getByText("1 button · no preheader")).toBeVisible();
   await card.click();
   const panel = page.getByRole("complementary", { name: "Email" });
+  await openTab(panel, "Email");
   await expect(panel.getByRole("region", { name: "Email parts" })).toContainText(
+    "Welcome to Examplebank",
+  );
+  await openFold(panel, "Buttons and links");
+  await expect(panel.getByRole("region", { name: "Buttons and links" })).toContainText(
     "Verify my identity",
   );
   await expect(panel.getByRole("button", { name: "Edit" })).toHaveCount(0);
@@ -70,6 +76,7 @@ test("Emails only: Screens is coming soon; add emails on the brief and the canva
   // Remove it again.
   await page.locator(".react-flow__node").filter({ hasText: "Twenty percent off" }).click();
   const second = page.getByRole("complementary", { name: "Email" });
+  await openTab(second, "About");
   await second.getByRole("button", { name: "Remove", exact: true }).click();
   await page
     .getByRole("dialog", { name: "Remove this email?" })

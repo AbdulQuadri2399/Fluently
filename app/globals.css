@@ -348,6 +348,7 @@
   --findings-list-border: var(--line);
   --findings-list-error: var(--bad);
   --findings-list-radius: 6px;
+  --findings-list-chip-bg: var(--canvas);
   --findings-list-quote-font-size: 15px;
 }
 

@@ -120,8 +120,53 @@ export const emailCopy = {
     sender: "Sender",
     to: "To: Me",
   },
+  // DS33: the panel's technical checks, in plain words (the phone render, no AI).
+  checks: {
+    fits: "Fits a phone screen without shrinking.",
+    shrunk: (px: number) =>
+      `Wider than a phone (${px} px), so it's shrunk to fit. Text and buttons end up smaller.`,
+    contrastOk: (n: number) => `All text is easy to read against its background (${n} checked).`,
+    contrastBad: (failing: number, samples: number, lowest: string, ratio: number) =>
+      `${failing} of ${samples} bits of text are hard to read against their background. Hardest: "${lowest}" (${ratio} to 1).`,
+    tapOk: "Buttons are big enough to tap with a thumb.",
+    tapBad: (n: number) =>
+      `${n} ${n === 1 ? "button is" : "buttons are"} smaller than a thumb needs (44 px).`,
+    foldOk: "The main button shows without scrolling.",
+    foldBad: "The main button is below the first screen; people have to scroll to find it.",
+    preheaderOk: (n: number) => `Has a preheader (${n} characters).`,
+    preheaderMissing: "No preheader, so the inbox shows the first line of the email instead.",
+    altOk: (n: number) => `All ${n} ${n === 1 ? "image has" : "images have"} a description.`,
+    altBad: (missing: number, n: number) =>
+      `${missing} of ${n} images have no description for screen readers.`,
+    length: (words: number, screens: number) =>
+      `${words} ${words === 1 ? "word" : "words"}, about ${screens} phone ${screens === 1 ? "screen" : "screens"} long.`,
+  },
+  overview: {
+    needsAttention: "Needs attention",
+    workingWell: "Working well",
+    checksPassed: "Technical checks passed",
+    nothing: "Nothing needs attention.",
+    toolkit: (principle: string) => `Toolkit · ${principle}`,
+    technical: "Technical check",
+    outside: "Outside the toolkit",
+    kindsHelp:
+      "Toolkit findings are judged against your toolkit's principles. Technical checks are measured from the phone view.",
+    openReport: "Open the Audit report",
+    buttonsAndLinks: "Buttons and links",
+    colours: "Colours",
+  },
+  replace: {
+    button: "Replace email",
+    title: "Replace this email",
+    body: "Upload or paste the new version. It keeps this card and its links; Fluently checks it again, and anything built from the old version is marked out of date.",
+    submit: "Replace email",
+    done: "Email replaced.",
+  },
   render: {
     title: "Phone view",
+    preparing: "Preparing the phone view…",
+    prepareFailed: "Couldn't prepare the phone view.",
+    tryAgain: "Try again",
     button: "Render for the audit",
     again: "Render again",
     rendering: "Rendering…",

@@ -19,6 +19,7 @@ import { type Lane } from "@/lib/canvas/layout";
 import { AddEmailDialog, type AddEmailFns } from "@/components/email/AddEmailDialog";
 import { emailCopy } from "@/components/email/copy";
 import type { EmailAuditFns } from "@/components/email/EmailAuditSection";
+import type { ReplaceEmailFns } from "@/components/email/EmailPanel";
 import type { EmailRenderFns } from "@/components/email/EmailRenderSection";
 import type { EmailDetail, EmailPreviewData } from "@/lib/email/service";
 import { ActivityPanel } from "./ActivityPanel";
@@ -71,6 +72,7 @@ export type CanvasActions = {
   getRunActivity?: (runId: string) => Promise<RunActivity>;
   getTrace?: (nodeId: string) => Promise<ActionResult<string[]>>;
   addEmail?: AddEmailFns;
+  replaceEmail?: ReplaceEmailFns;
   removeEmail?: (emailId: string) => Promise<ActionResult>;
   getEmail?: (nodeId: string) => Promise<EmailDetail | null>;
   getEmailPreview?: (by: { nodeId: string }) => Promise<EmailPreviewData | null>;
@@ -357,6 +359,7 @@ export function ProjectCanvas({
           loadEmail={actions.getEmail}
           emailRender={actions.emailRender}
           emailAudit={actions.emailAudit}
+          replaceEmail={actions.replaceEmail}
           loadEmailPreview={
             actions.getEmailPreview ? (nodeId) => actions.getEmailPreview!({ nodeId }) : undefined
           }

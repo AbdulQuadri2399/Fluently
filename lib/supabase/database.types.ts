@@ -987,6 +987,9 @@ isOneToOne: false
 "remove_email":
 { Args: { "p_email": string }; Returns: undefined
                            },
+"replace_email":
+{ Args: { "p_email": string,"p_html": string,"p_parts": Json,"p_source": string,"p_subject": string,"p_upload": string }; Returns: string
+                           },
 "restore_node":
 { Args: { "p_node": string }; Returns: undefined
                            },

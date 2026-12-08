@@ -7,7 +7,7 @@ export const findingsListMeta = {
     category: "organisms",
     type: "display",
     description:
-      "An email's quick-audit findings in the side panel: grouped by part, each with Friction or Working well, the lens, the principle, its strength and its proof; problems outside the toolkit apart; and notes on what was left out.",
+      "The Overview tab of an email's side panel (DS33): run the quick audit, then one Needs attention list (open) and folds for Working well, Technical checks passed and the principles used. Every item carries a tag: Toolkit · principle, Technical check (measured from the phone view) or Outside the toolkit.",
     path: "components/email/EmailAuditSection.tsx",
     status: "built",
     figma: {
@@ -15,15 +15,16 @@ export const findingsListMeta = {
     },
   },
   props: {
-    emailId: {
-      type: "string",
+    audit: {
+      type: "EmailAudit (from useEmailAudit)",
       required: true,
-      description: "Which email.",
+      description:
+        "The audit's state and start(); the hook loads it and keeps checking while it runs.",
     },
-    fns: {
-      type: "{ load, start }",
+    checks: {
+      type: "PhoneCheck[] | null",
       required: true,
-      description: "Read the audit; start a run.",
+      description: "Technical checks from the phone view; null until it's prepared.",
     },
   },
   variants: {
@@ -33,7 +34,8 @@ export const findingsListMeta = {
     purpose: {
       "state.not-run": '"Not audited yet" and a Run button.',
       "state.running": "Status line; checks every 2 s.",
-      "state.done": "Summary, principles used, findings by part, Not in the toolkit, notes.",
+      "state.done":
+        "Summary, Needs attention (friction and failing checks), folds for what works, notes.",
       "state.failed": "What went wrong in words, with Run again.",
     },
   },
@@ -41,7 +43,11 @@ export const findingsListMeta = {
     mustBeChildOf: ["Side panel (email card)"],
     mustBeParentOf: ["StrengthTag", "Badge", "Button"],
     commonPartners: ["Phone view", "Email parts"],
-    exposesState: ["data-testid=audit-finding"],
+    exposesState: [
+      "data-testid=audit-finding",
+      "data-testid=technical-check",
+      "data-testid=finding-kind",
+    ],
     role: 'region labelled "Quick audit"',
     keyboardSupport: "Run button and the principles disclosure are tabbable.",
     screenReader: 'Each part is a labelled region; proofs read as "From the email: …".',
@@ -52,6 +58,7 @@ export const findingsListMeta = {
       muted: "findings-list.muted",
       border: "findings-list.border",
       error: "findings-list.error",
+      "chip-bg": "findings-list.chip-bg",
     },
     border: {
       radius: "findings-list.radius",
@@ -82,8 +89,7 @@ export const findingsListMeta = {
       commonPatterns: [
         {
           name: "One finding",
-          composition:
-            "Verdict badge + lens badge + StrengthTag + principle name + proof line + explanation",
+          composition: "Kind tag + part badge + StrengthTag + proof line + explanation",
         },
       ],
       antiPatterns: [
@@ -94,9 +100,10 @@ export const findingsListMeta = {
             "Always show the quote, the named part read from the image, or the measured fact.",
         },
         {
-          scenario: "Mixing problems outside the toolkit in with toolkit findings",
-          reason: "They aren't toolkit findings (AC31.8).",
-          alternative: 'Keep the "Not in the toolkit" section.',
+          scenario: "An item without its kind tag",
+          reason:
+            "Toolkit judgements, measurements and problems outside the toolkit carry different weight (AC31.8, DS33).",
+          alternative: "Always tag: Toolkit · principle, Technical check or Outside the toolkit.",
         },
       ],
     },

@@ -99,7 +99,7 @@ export const canvasCopy = {
     merging: "Merging…",
     merged: "Cards merged.",
     clearSelection: "Clear selection",
-    connections: "Connections",
+    connections: "Linked cards",
     builtFromLabel: "Built from",
     leadsTo: "Leads to",
     addConnection: "Add a connection",
@@ -130,8 +130,9 @@ export const canvasCopy = {
     redrawFailed: "Couldn't redraw the themes. Try again in a minute.",
   },
   trace: {
-    button: "Trace",
-    clear: "Clear trace",
+    // DS33: in the card's menu, in plain words.
+    button: "Show what this is built from",
+    clear: "Hide the path",
     title: "Path back to the evidence",
     hint: "Cards not on this path are dimmed. Press Esc to clear.",
     failed: "Couldn't trace this card. Try again.",
@@ -325,6 +326,13 @@ export const canvasCopy = {
       string
     >,
     connected: "Connected to",
+    // DS33: the panel's tabs, menu and folds.
+    tabs: "Card details",
+    overview: "Overview",
+    email: "Email",
+    about: "About",
+    moreActions: "More actions",
+    linkedCards: "Linked cards",
     sources: "Sources",
     history: "History",
     historyNames: {

@@ -6,12 +6,32 @@ import * as auditActions from "@/lib/actions/audit";
 import * as emailActions from "@/lib/actions/email";
 import * as intakeActions from "@/lib/actions/intake";
 import type { ProjectTree } from "@/lib/canvas/load";
+import type { ActionResult } from "@/lib/actions/result";
 import { createClient } from "@/lib/supabase/client";
 import { ProjectCanvas, type Budget } from "./ProjectCanvas";
+
+/** Sends a file from the browser straight to private storage and records the upload. */
+async function uploadFile(
+  projectId: string,
+  kind: "asset" | "client_data",
+  file: File,
+): Promise<ActionResult<{ uploadId: string }>> {
+  const request = { projectId, kind, fileName: file.name, mime: file.type, size: file.size };
+  const signed = await intakeActions.createUploadUrl(request);
+  if (!signed.ok) return signed;
+  const put = await createClient()
+    .storage.from("uploads")
+    .uploadToSignedUrl(signed.data.path, signed.data.token, file);
+  if (put.error) return { ok: false, code: "unavailable" };
+  const confirmed = await intakeActions.confirmUpload({ ...request, path: signed.data.path });
+  if (!confirmed.ok) return confirmed;
+  return { ok: true, data: { uploadId: confirmed.data.id } };
+}
 
 /** Wires the tree to the server; files for Add source go straight from the browser to private storage. */
 export function ProjectCanvasScreen({ tree, budget }: { tree: ProjectTree; budget?: Budget }) {
   const projectId = tree.project.id;
+  const uploadEmailFile = (file: File) => uploadFile(projectId, "asset", file);
   return (
     <ProjectCanvas
       tree={tree}
@@ -42,28 +62,27 @@ export function ProjectCanvasScreen({ tree, budget }: { tree: ProjectTree; budge
           addPaste: (subject, html) =>
             emailActions.addEmail({ source: "paste", projectId, subject, html }),
           addFile: async (file, subject) => {
-            const request = {
-              projectId,
-              kind: "asset" as const,
-              fileName: file.name,
-              mime: file.type,
-              size: file.size,
-            };
-            const signed = await intakeActions.createUploadUrl(request);
-            if (!signed.ok) return signed;
-            const put = await createClient()
-              .storage.from("uploads")
-              .uploadToSignedUrl(signed.data.path, signed.data.token, file);
-            if (put.error) return { ok: false as const, code: "unavailable" as const };
-            const confirmed = await intakeActions.confirmUpload({
-              ...request,
-              path: signed.data.path,
-            });
-            if (!confirmed.ok) return confirmed;
+            const up = await uploadEmailFile(file);
+            if (!up.ok) return up;
             return emailActions.addEmail({
               source: file.name.toLowerCase().endsWith(".eml") ? "eml" : "html",
               projectId,
-              uploadId: confirmed.data.id,
+              uploadId: up.data.uploadId,
+              subject: subject.trim() || undefined,
+            });
+          },
+        },
+        // DS33: a new version of an email, from the Email tab (O44).
+        replaceEmail: {
+          replacePaste: (emailId, subject, html) =>
+            emailActions.replaceEmail({ source: "paste", emailId, subject, html }),
+          replaceFile: async (emailId, file, subject) => {
+            const up = await uploadEmailFile(file);
+            if (!up.ok) return up;
+            return emailActions.replaceEmail({
+              source: file.name.toLowerCase().endsWith(".eml") ? "eml" : "html",
+              emailId,
+              uploadId: up.data.uploadId,
               subject: subject.trim() || undefined,
             });
           },
@@ -97,28 +116,12 @@ export function ProjectCanvasScreen({ tree, budget }: { tree: ProjectTree; budge
           addLink: (url, title) =>
             canvasActions.addSource({ kind: "link", projectId, url, title: title || undefined }),
           addFile: async (file) => {
-            const request = {
-              projectId,
-              kind: "client_data" as const,
-              fileName: file.name,
-              mime: file.type,
-              size: file.size,
-            };
-            const signed = await intakeActions.createUploadUrl(request);
-            if (!signed.ok) return signed;
-            const put = await createClient()
-              .storage.from("uploads")
-              .uploadToSignedUrl(signed.data.path, signed.data.token, file);
-            if (put.error) return { ok: false as const, code: "unavailable" as const };
-            const confirmed = await intakeActions.confirmUpload({
-              ...request,
-              path: signed.data.path,
-            });
-            if (!confirmed.ok) return confirmed;
+            const up = await uploadFile(projectId, "client_data", file);
+            if (!up.ok) return up;
             return canvasActions.addSource({
               kind: "upload",
               projectId,
-              uploadId: confirmed.data.id,
+              uploadId: up.data.uploadId,
             });
           },
         },

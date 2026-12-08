@@ -185,9 +185,10 @@ describe("J10 audit report", () => {
       code: "conflict",
     });
     const ready = await researched();
-    expect(
-      await buildAuditReport(admin.client, ready.projectId, (p) => launched.push(p)),
-    ).toEqual({ ok: true, data: { started: true } });
+    expect(await buildAuditReport(admin.client, ready.projectId, (p) => launched.push(p))).toEqual({
+      ok: true,
+      data: { started: true },
+    });
     expect(launched).toEqual([ready.projectId]);
     expect((await getAuditReport(admin.client, ready.projectId))!.state).toBe("building");
   });

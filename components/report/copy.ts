@@ -151,7 +151,8 @@ export const auditCopy = {
   },
   unthemedHint: "The research doesn't link these to a theme.",
   measuredHint: "Facts measured from the rendered email, such as size and contrast.",
-  outsideHint: "Real problems the toolkit has no principle for. They aren't counted as toolkit findings.",
+  outsideHint:
+    "Real problems the toolkit has no principle for. They aren't counted as toolkit findings.",
   neurons: "Neurons analysis, coming soon",
   lens: { toolkit: "Toolkit", research: "Research" },
   research: {

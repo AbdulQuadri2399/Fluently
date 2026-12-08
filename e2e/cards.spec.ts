@@ -1,3 +1,4 @@
+import { cardMenu, openTab, openFold } from "./helpers/panel";
 import { expect, test } from "@playwright/test";
 import { ready } from "./helpers/ready";
 import { freshWorkspaceUser, seedApprovedProject, serviceClient } from "./helpers/workspace";
@@ -101,20 +102,22 @@ test.describe("Cards: expand, edit (AC22.9, AC24.1, MI13, MI6)", () => {
     await openSeeded(page);
     await page.getByText("Research sources").click();
     const panel = page.getByRole("complementary", { name: "Source" });
-    await panel.getByRole("button", { name: "Edit" }).click();
+    await cardMenu(page, panel, "Edit");
     await panel.getByLabel("Title").fill("Sources, checked by Ada");
     await panel.getByLabel("Notes").fill("Two duplicate papers removed.");
     await panel.getByRole("button", { name: "Save" }).click();
     await expect(
       page.locator(".react-flow__node").filter({ hasText: "Sources, checked by Ada" }),
     ).toBeVisible();
-    await expect(panel.getByText("AI, edited by a person")).toBeVisible();
     await expect(panel.getByText("Two duplicate papers removed.")).toBeVisible();
-    await panel.getByText("History").click();
+    await openTab(panel, "About");
+    await expect(panel.getByText("AI, edited by a person")).toBeVisible();
+    await openFold(panel, "History");
     await expect(panel.getByText(/^Edited · /)).toBeVisible();
 
     // Objectives point to the brief instead.
     await page.locator(".react-flow__node").filter({ hasText: "Raise ID checks by 15%" }).click();
+    await openTab(page.getByRole("complementary", { name: "Objective" }), "Overview");
     await expect(page.getByText("Objectives are edited in the brief.")).toBeVisible();
   });
 });

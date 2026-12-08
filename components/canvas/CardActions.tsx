@@ -125,8 +125,8 @@ export function ConnectionsSection({
   );
 
   return (
-    <section aria-label={c.editing.connections} className="grid gap-3">
-      <h3 className="text-small font-medium">{c.editing.connections}</h3>
+    // DS33: sits inside the About tab's "Linked cards" fold, which gives it its heading.
+    <div data-testid="connections" className="grid gap-3">
       {incoming.length ? (
         <div className="grid gap-1">
           <p className="text-caption text-muted">{c.editing.builtFromLabel}</p>
@@ -196,6 +196,6 @@ export function ConnectionsSection({
           </Button>
         </form>
       ) : null}
-    </section>
+    </div>
   );
 }

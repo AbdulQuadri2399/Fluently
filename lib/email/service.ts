@@ -48,6 +48,38 @@ export async function addEmail(
   if (!me) return fail("forbidden");
   const v = parsed.data;
 
+  const read = await readEmail(client, v.projectId, v);
+  if (!read.ok) return read;
+  const { html, subject: subjectLine, uploadId } = read.data;
+
+  const parts = splitEmail(html, subjectLine);
+  const { data, error } = await client.rpc("add_email", {
+    p_project: v.projectId,
+    p_source: v.source,
+    p_subject: subjectLine,
+    p_html: html,
+    p_parts: parts as unknown as Json,
+    p_upload: uploadId as string,
+  });
+  if (error) {
+    if (error.code === "P0002") return fail("not_found");
+    if (error.code === "P0009") return fail("too_many");
+    if (error.code === "22023") return fail("validation");
+    return fail("unavailable");
+  }
+  return ok({ id: data as string });
+}
+
+type SourceInput =
+  | { source: "paste"; subject: string; html: string }
+  | { source: "html" | "eml"; uploadId: string; subject?: string };
+
+/** The email's HTML and subject line from a paste or an uploaded `.html` / `.eml` (AC31.2). */
+async function readEmail(
+  client: Client,
+  projectId: string,
+  v: SourceInput,
+): Promise<ActionResult<{ html: string; subject: string; uploadId: string | null }>> {
   let html: string;
   let subjectLine: string;
   let uploadId: string | null = null;
@@ -60,7 +92,7 @@ export async function addEmail(
       .select("id, file_name, storage_path, project_id, kind")
       .eq("id", v.uploadId)
       .maybeSingle();
-    if (!up || up.project_id !== v.projectId || up.kind !== "asset") return fail("not_found");
+    if (!up || up.project_id !== projectId || up.kind !== "asset") return fail("not_found");
     const ext = extensionOf(up.file_name);
     if (v.source === "eml" ? ext !== "eml" : ext !== "html" && ext !== "htm")
       return fail("validation");
@@ -81,23 +113,61 @@ export async function addEmail(
   subjectLine = subjectLine.trim();
   if (!subjectLine || subjectLine.length > 300 || !html.trim() || html.length > MAX_HTML_CHARS)
     return fail("validation");
+  return ok({ html, subject: subjectLine, uploadId });
+}
 
-  const parts = splitEmail(html, subjectLine);
-  const { data, error } = await client.rpc("add_email", {
-    p_project: v.projectId,
+export const replaceEmailSchema = z.discriminatedUnion("source", [
+  z.object({
+    source: z.literal("paste"),
+    emailId: z.uuid(),
+    subject,
+    html: z.string().min(1).max(MAX_HTML_CHARS),
+  }),
+  z.object({
+    source: z.enum(["html", "eml"]),
+    emailId: z.uuid(),
+    uploadId: z.uuid(),
+    subject: subject.optional(),
+  }),
+]);
+export type ReplaceEmailInput = z.input<typeof replaceEmailSchema>;
+
+/**
+ * O44 replaceEmail (DS33): swaps an email for a new version, keeping its card and links. The old
+ * phone renders are cleared and what it fed is marked out of date; the caller renders it again.
+ */
+export async function replaceEmail(
+  client: Client,
+  input: ReplaceEmailInput,
+): Promise<ActionResult<{ id: string; projectId: string }>> {
+  const parsed = replaceEmailSchema.safeParse(input);
+  if (!parsed.success) return fail("validation");
+  const me = await currentMember(client);
+  if (!me) return fail("forbidden");
+  const v = parsed.data;
+  const { data: current } = await client
+    .from("emails")
+    .select("id, project_id")
+    .eq("id", v.emailId)
+    .maybeSingle();
+  if (!current) return fail("not_found");
+  const read = await readEmail(client, current.project_id, v);
+  if (!read.ok) return read;
+  const parts = splitEmail(read.data.html, read.data.subject);
+  const { error } = await client.rpc("replace_email", {
+    p_email: v.emailId,
     p_source: v.source,
-    p_subject: subjectLine,
-    p_html: html,
+    p_subject: read.data.subject,
+    p_html: read.data.html,
     p_parts: parts as unknown as Json,
-    p_upload: uploadId as string,
+    p_upload: read.data.uploadId as string,
   });
   if (error) {
     if (error.code === "P0002") return fail("not_found");
-    if (error.code === "P0009") return fail("too_many");
     if (error.code === "22023") return fail("validation");
     return fail("unavailable");
   }
-  return ok({ id: data as string });
+  return ok({ id: v.emailId, projectId: current.project_id });
 }
 
 /** O37 removeEmail (AC31.2): removes the email and its card; what it fed is marked out of date. */

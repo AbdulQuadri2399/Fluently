@@ -155,10 +155,29 @@ describe("SCR7 trace in the details panel", () => {
     return { onSelect, onTrace };
   }
 
-  it("Trace starts trace mode", async () => {
+  it("Show what this is built from (in the card's menu) starts trace mode", async () => {
     const { onTrace } = panel(null);
-    await userEvent.click(screen.getByRole("button", { name: c.trace.button }));
+    await userEvent.click(screen.getByRole("button", { name: c.inspector.moreActions }));
+    await userEvent.click(await screen.findByRole("menuitem", { name: c.trace.button }));
     expect(onTrace).toHaveBeenCalledWith(true);
+  });
+
+  it("isn't offered on cards with nothing behind them (DS33)", () => {
+    render(
+      <Inspector
+        node={nodes[0]!}
+        nodes={nodes}
+        edges={edges}
+        running={false}
+        runningStage={null}
+        loadHistory={async () => []}
+        onClose={() => undefined}
+        onSelect={() => undefined}
+        onTrace={vi.fn()}
+        tracePath={null}
+      />,
+    );
+    expect(screen.queryByRole("button", { name: c.inspector.moreActions })).not.toBeInTheDocument();
   });
 
   it("lists the path in order, opportunity back to the objective; Clear trace ends it", async () => {

@@ -207,7 +207,7 @@ describe("Connections section (AC30.7)", () => {
 
   it("lists what it's built from and what it leads to, with a way to remove each", async () => {
     const { onDisconnect } = section();
-    const region = screen.getByRole("region", { name: c.editing.connections });
+    const region = screen.getByTestId("connections");
     expect(within(region).getByText(/Every extra step/)).toBeInTheDocument();
     expect(within(region).getByText(/Make the ID step shorter/)).toBeInTheDocument();
     await userEvent.click(

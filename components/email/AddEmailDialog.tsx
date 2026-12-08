@@ -23,12 +23,16 @@ export function AddEmailDialog({
   onOpenChange,
   fns,
   onAdded,
+  labels,
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   fns: AddEmailFns;
   onAdded: () => void;
+  /** Replace mode (DS33) reuses this dialog with its own title, body and button. */
+  labels?: { title: string; body?: string; submit: string };
 }) {
+  const title = labels?.title ?? c.addTitle;
   const [tab, setTab] = useState<"paste" | "file">("paste");
   const [subject, setSubject] = useState("");
   const [html, setHtml] = useState("");
@@ -96,11 +100,15 @@ export function AddEmailDialog({
   return (
     <Dialog open={open} onOpenChange={(o) => !busy && onOpenChange(o)}>
       <DialogContent className="grid max-h-[85vh] gap-4 overflow-y-auto">
-        <DialogTitle className="text-panel font-semibold tracking-tight">{c.addTitle}</DialogTitle>
-        <DialogDescription className="sr-only">{c.help}</DialogDescription>
+        <DialogTitle className="text-panel font-semibold tracking-tight">{title}</DialogTitle>
+        {labels?.body ? (
+          <DialogDescription className="text-small text-muted">{labels.body}</DialogDescription>
+        ) : (
+          <DialogDescription className="sr-only">{c.help}</DialogDescription>
+        )}
         <div
           role="group"
-          aria-label={c.addTitle}
+          aria-label={title}
           className="flex w-fit gap-0.5 rounded-sm bg-soft p-0.5"
         >
           {tabButton("paste", c.tabPaste)}
@@ -168,7 +176,7 @@ export function AddEmailDialog({
               {c.cancel}
             </Button>
             <Button type="submit" loading={busy} loadingLabel={c.adding}>
-              {c.submit}
+              {labels?.submit ?? c.submit}
             </Button>
           </div>
         </form>

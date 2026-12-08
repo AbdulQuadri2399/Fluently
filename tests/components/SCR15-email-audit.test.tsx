@@ -1,12 +1,18 @@
 import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { EmailAuditSection, type EmailAuditFns } from "@/components/email/EmailAuditSection";
+import {
+  EmailAuditSection,
+  useEmailAudit,
+  type EmailAuditFns,
+} from "@/components/email/EmailAuditSection";
+import type { PhoneCheck } from "@/lib/email/phoneChecks";
 import { emailCopy as c } from "@/components/email/copy";
 import { canvasCopy as cc } from "@/components/canvas/copy";
 import type { AuditFinding, EmailAuditView } from "@/lib/audit/service";
 
-// The quick audit in the side panel (AC31.6–AC31.8): states, grouping, labels, trust notes.
+// The Overview of an email's panel (AC31.6–AC31.8, DS33): the quick audit's states, one
+// "Needs attention" list with a tag on every item, and folds for what works.
 const finding = (over: Partial<AuditFinding>): AuditFinding => ({
   id: Math.random().toString(36),
   part: "subject",
@@ -34,7 +40,7 @@ const done = (over: Partial<EmailAuditView> = {}): EmailAuditView => ({
   usedMeasured: true,
   finishedAt: new Date().toISOString(),
   findings: [
-    finding({}),
+    finding({ id: "w1" }),
     finding({
       part: "ctas",
       verdict: "friction",
@@ -72,101 +78,142 @@ const fns = (view: EmailAuditView | null, extra: Partial<EmailAuditFns> = {}): E
   ...extra,
 });
 
-describe("quick audit section", () => {
-  it("says it hasn't been run yet, and offers to run it", async () => {
-    render(<EmailAuditSection emailId="e1" fns={fns(null)} />);
+function Overview({ fns: f, checks = null }: { fns: EmailAuditFns; checks?: PhoneCheck[] | null }) {
+  const audit = useEmailAudit("e1", f);
+  return <EmailAuditSection audit={audit} checks={checks} />;
+}
+const show = (f: EmailAuditFns, checks: PhoneCheck[] | null = null) =>
+  render(<Overview fns={f} checks={checks} />);
+const fold = (name: string) => screen.getByRole("region", { name });
+const openFold = async (name: string) =>
+  userEvent.click(within(fold(name)).getByRole("button", { name: new RegExp(name) }));
+
+const checks: PhoneCheck[] = [
+  { key: "width", ok: false, text: c.checks.shrunk(608) },
+  { key: "contrast", ok: true, text: c.checks.contrastOk(10) },
+];
+
+beforeEach(() => localStorage.clear());
+
+describe("email overview", () => {
+  it("says the audit hasn't been run yet, and offers to run it", async () => {
+    show(fns(null));
     expect(await screen.findByText(c.audit.notRun)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: c.audit.run })).toBeInTheDocument();
+    expect(screen.getByTestId("audit-preview")).toHaveTextContent(c.audit.preview);
   });
 
-  it("shows findings grouped by part, with lens, verdict, principle and strength", async () => {
-    render(<EmailAuditSection emailId="e1" fns={fns(done())} />);
-    expect(await screen.findByText(c.audit.summary(2, 2))).toBeInTheDocument();
-    const subject = screen.getByRole("region", { name: c.audit.parts.subject });
-    expect(within(subject).getByText(c.audit.working)).toBeInTheDocument();
-    expect(within(subject).getByText(c.audit.lens.content)).toBeInTheDocument();
-    expect(within(subject).getByText("Step Shrinking")).toBeInTheDocument();
-    expect(within(subject).getByText(cc.strengthLabel("High"))).toBeInTheDocument();
-    expect(within(subject).getByText("“Welcome to Examplebank”")).toBeInTheDocument();
-    const ctas = screen.getByRole("region", { name: c.audit.parts.ctas });
-    expect(within(ctas).getByText(c.audit.friction)).toBeInTheDocument();
-    expect(within(ctas).getByText(cc.strengthLabel("Low"))).toBeInTheDocument();
+  it("before an audit, failing technical checks already need attention", async () => {
+    show(fns(null), checks);
+    await screen.findByText(c.audit.notRun);
+    const attention = fold(c.overview.needsAttention);
+    expect(within(attention).getByText(c.checks.shrunk(608))).toBeInTheDocument();
+    expect(within(attention).getByText(c.overview.technical)).toBeInTheDocument();
+    // passes are folded away
+    expect(screen.queryByText(c.checks.contrastOk(10))).not.toBeInTheDocument();
+    await openFold(c.overview.checksPassed);
+    expect(screen.getByText(c.checks.contrastOk(10))).toBeInTheDocument();
+  });
+
+  it("tags every item: toolkit principle, technical check", async () => {
+    show(fns(done()), checks);
+    expect(await screen.findByText(c.audit.summary(1, 2))).toBeInTheDocument();
+    const attention = fold(c.overview.needsAttention);
+    const tags = within(attention)
+      .getAllByTestId("finding-kind")
+      .map((t) => t.textContent);
+    expect(tags).toEqual([c.overview.toolkit("Step Shrinking"), c.overview.technical]);
+    expect(within(attention).getByText(c.audit.parts.ctas)).toBeInTheDocument();
+    expect(within(attention).getByText(cc.strengthLabel("Low"))).toBeInTheDocument();
+    expect(within(attention).getByText("“Verify my identity”")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: c.audit.again })).toBeInTheDocument();
+    expect(screen.getByText(c.overview.kindsHelp)).toBeInTheDocument();
   });
 
-  it("labels a picture-based finding 'read from the image' and a measured one 'measured'", async () => {
-    render(<EmailAuditSection emailId="e1" fns={fns(done())} />);
-    await screen.findByText(c.audit.summary(2, 2));
-    const hero = screen.getByRole("region", { name: c.audit.parts.hero });
-    expect(within(hero).getByText(new RegExp(c.audit.proofImage))).toBeInTheDocument();
-    expect(within(hero).getByText("the hero image")).toBeInTheDocument();
-    const outside = screen.getByRole("region", { name: c.audit.outsideTitle });
-    expect(within(outside).getByText(new RegExp(c.audit.proofMeasured))).toBeInTheDocument();
+  it("leaves out a measured problem the audit restates without a principle", async () => {
+    show(fns(done()), checks);
+    await screen.findByText(c.audit.summary(1, 2));
+    expect(screen.queryByText("Text this pale is hard to read.")).not.toBeInTheDocument();
   });
 
-  it("keeps problems outside the toolkit apart: no principle, no strength", async () => {
-    render(<EmailAuditSection emailId="e1" fns={fns(done())} />);
-    await screen.findByText(c.audit.summary(2, 2));
-    const outside = screen.getByRole("region", { name: c.audit.outsideTitle });
-    expect(within(outside).getByText(c.audit.outsideHelp)).toBeInTheDocument();
-    expect(within(outside).getByText("Text this pale is hard to read.")).toBeInTheDocument();
-    expect(within(outside).queryByText(/strength/)).not.toBeInTheDocument();
-    // and it is not repeated under its part
-    expect(screen.queryByRole("region", { name: c.audit.parts.body })).not.toBeInTheDocument();
+  it("tags a problem outside the toolkit, with no strength", async () => {
+    const outside = finding({
+      id: "o1",
+      verdict: "friction",
+      principleKey: null,
+      principleName: null,
+      outsideToolkit: true,
+      strength: null,
+      proofText: "Dear customer",
+      explanation: "Generic greeting.",
+    });
+    show(fns(done({ findings: [outside] })));
+    await screen.findByText(c.audit.summary(1, 0));
+    const attention = fold(c.overview.needsAttention);
+    expect(within(attention).getByText(c.overview.outside)).toBeInTheDocument();
+    expect(within(attention).queryByText(/strength/i)).not.toBeInTheDocument();
+  });
+
+  it("folds what works, with the picture-based proof labelled", async () => {
+    show(fns(done()));
+    await screen.findByText(c.audit.summary(1, 2));
+    expect(screen.queryByText("the hero image")).not.toBeInTheDocument();
+    await openFold(c.overview.workingWell);
+    const working = fold(c.overview.workingWell);
+    expect(within(working).getByText(c.overview.toolkit("Salience"))).toBeInTheDocument();
+    expect(within(working).getByText(new RegExp(c.audit.proofImage))).toBeInTheDocument();
+    expect(within(working).getByText("the hero image")).toBeInTheDocument();
+  });
+
+  it("remembers a fold you opened", async () => {
+    const { unmount } = show(fns(done()));
+    await screen.findByText(c.audit.summary(1, 2));
+    await openFold(c.overview.workingWell);
+    unmount();
+    show(fns(done()));
+    expect(await screen.findByText("the hero image")).toBeInTheDocument();
+  });
+
+  it("says nothing needs attention when nothing does", async () => {
+    show(fns(done({ findings: [finding({ id: "w" })] })), [checks[1]!]);
+    expect(await screen.findByText(c.overview.nothing)).toBeInTheDocument();
   });
 
   it("lists the principles used, and marks any outside the shortlist", async () => {
-    render(<EmailAuditSection emailId="e1" fns={fns(done())} />);
-    const summary = await screen.findByText(c.audit.usedPrinciples(2));
-    await userEvent.click(summary);
+    show(fns(done()));
+    await screen.findByText(c.audit.summary(1, 2));
+    await openFold(c.audit.usedPrinciples(2));
     expect(screen.getByText(`Loss Aversion · ${c.audit.extraMarker}`)).toBeInTheDocument();
   });
 
   it("tells you what was left out, and what the audit couldn't use", async () => {
-    render(
-      <EmailAuditSection
-        emailId="e1"
-        fns={fns(done({ droppedCount: 2, usedImage: false, usedMeasured: false }))}
-      />,
-    );
+    show(fns(done({ droppedCount: 2, usedImage: false, usedMeasured: false })));
     expect(await screen.findByText(c.audit.dropped(2))).toBeInTheDocument();
     expect(screen.getByText(c.audit.noImage)).toBeInTheDocument();
-    expect(screen.getByText(c.audit.noMeasured)).toBeInTheDocument();
   });
 
   it("explains a failure, and a missing toolkit in particular", async () => {
-    const { unmount } = render(
-      <EmailAuditSection
-        emailId="e1"
-        fns={fns(done({ status: "failed", errorCode: "unavailable", findings: [] }))}
-      />,
+    const { unmount } = show(
+      fns(done({ status: "failed", errorCode: "unavailable", findings: [] })),
     );
     expect(await screen.findByRole("alert")).toHaveTextContent(c.audit.failed);
     unmount();
-    render(
-      <EmailAuditSection
-        emailId="e1"
-        fns={fns(done({ status: "failed", errorCode: "no_toolkit", findings: [] }))}
-      />,
-    );
+    show(fns(done({ status: "failed", errorCode: "no_toolkit", findings: [] })));
     expect(await screen.findByRole("alert")).toHaveTextContent(c.audit.noToolkit);
   });
 
   it("says so when it can't start", async () => {
-    render(
-      <EmailAuditSection
-        emailId="e1"
-        fns={fns(null, {
-          start: vi.fn(async () => ({ ok: false as const, code: "unavailable" as const })),
-        })}
-      />,
+    show(
+      fns(null, {
+        start: vi.fn(async () => ({ ok: false as const, code: "unavailable" as const })),
+      }),
     );
     await userEvent.click(await screen.findByRole("button", { name: c.audit.run }));
     expect(await screen.findByRole("alert")).toHaveTextContent(c.audit.failed);
   });
 });
 
-describe("quick audit section while it runs", () => {
+describe("email overview while the audit runs", () => {
   beforeEach(() => vi.useFakeTimers({ shouldAdvanceTime: true }));
   afterEach(() => vi.useRealTimers());
 
@@ -184,15 +231,15 @@ describe("quick audit section while it runs", () => {
       load,
       start: vi.fn(async () => ({ ok: true as const, data: { started: true as const } })),
     };
-    render(<EmailAuditSection emailId="e1" fns={f} />);
+    show(f);
     await userEvent.click(await screen.findByRole("button", { name: c.audit.run }));
     expect(f.start).toHaveBeenCalledWith("e1");
     expect(await screen.findByRole("status")).toHaveTextContent(c.audit.running);
-    expect(screen.queryByText(c.audit.summary(2, 2))).not.toBeInTheDocument();
+    expect(screen.queryByText(c.audit.summary(1, 2))).not.toBeInTheDocument();
     await act(async () => {
       await vi.advanceTimersByTimeAsync(4500);
     });
-    expect(await screen.findByText(c.audit.summary(2, 2))).toBeInTheDocument();
+    expect(await screen.findByText(c.audit.summary(1, 2))).toBeInTheDocument();
     expect(screen.queryByRole("status")).not.toBeInTheDocument();
   });
 });

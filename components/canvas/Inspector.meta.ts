@@ -9,7 +9,7 @@ export const sidePanelMeta = {
     category: "organisms",
     type: "container",
     description:
-      "The 384 px details panel on the right of the canvas: a card's type, title, properties, evidence, connections, history, and editing. Slides in 12 px with a fade over 240 ms (DS19); the canvas stays usable beside it.",
+      "The 384 px details panel on the right of the canvas, laid out the same way for every card (DS33): header (type chip, a More actions menu with Edit and Show what this is built from, close), title, a summary (status, the traced path; an email's phone view), then tabs: Overview, Sources or Email when the card has them, and About (properties, Linked cards and History folds, remove). Slides in 12 px with a fade over 240 ms (DS19); the canvas stays usable beside it.",
     path: "components/canvas/Inspector.tsx",
     status: "built",
   },
@@ -64,7 +64,8 @@ export const sidePanelMeta = {
       commonPatterns: [
         {
           name: "Details",
-          composition: "SidePanel > title + PropertyList + sections",
+          composition:
+            "SidePanel > header + title + summary + PanelTabs (Overview | Sources/Email | About) > PanelFold",
         },
       ],
       antiPatterns: [
@@ -72,6 +73,12 @@ export const sidePanelMeta = {
           scenario: "Covering the canvas with a modal for details",
           reason: "People lose their place in the tree.",
           alternative: "Use the side panel.",
+        },
+        {
+          scenario:
+            "Putting the same fact in two places, or a section only one card type has where others have something else",
+          reason: "People learn where things live; repeats and moved sections break that (DS33).",
+          alternative: "Summary, then tabs, then folds; each fact once.",
         },
         {
           scenario: "Saving edits as people type",

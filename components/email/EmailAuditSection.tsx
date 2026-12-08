@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { PanelFold } from "@/components/canvas/Panel";
 import { StrengthTag } from "@/components/canvas/StrengthTag";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import type { ActionResult } from "@/lib/actions/result";
 import type { AuditFinding, EmailAuditView } from "@/lib/audit/service";
+import type { PhoneCheck } from "@/lib/email/phoneChecks";
 import { emailCopy as c } from "./copy";
 
 export type EmailAuditFns = {
@@ -16,112 +18,8 @@ export type EmailAuditFns = {
 const PART_ORDER = ["subject", "preheader", "hero", "body", "ctas", "footer"] as const;
 const POLL_MS = 2000;
 
-function Finding({ f }: { f: AuditFinding }) {
-  const proofLabel =
-    f.proofKind === "quote"
-      ? c.audit.proofQuote
-      : f.proofKind === "image"
-        ? c.audit.proofImage
-        : c.audit.proofMeasured;
-  return (
-    <li
-      className="grid gap-1.5 rounded-(--findings-list-radius) border border-(color:--findings-list-border) p-2.5"
-      data-testid="audit-finding"
-    >
-      <div className="flex flex-wrap items-center gap-1.5">
-        <Badge kind="status" tone={f.verdict === "friction" ? "warn" : "ok"}>
-          {f.verdict === "friction" ? c.audit.friction : c.audit.working}
-        </Badge>
-        <Badge>{c.audit.lens[f.lens]}</Badge>
-        {f.strength ? <StrengthTag level={f.strength} of="strength" /> : null}
-      </div>
-      {f.principleName ? (
-        <p className="text-caption font-medium">
-          {f.principleName}
-          {f.extra ? (
-            <span className="font-normal text-(color:--findings-list-muted)">
-              {" "}
-              · {c.audit.extraMarker}
-            </span>
-          ) : null}
-        </p>
-      ) : null}
-      <p className="text-caption text-(color:--findings-list-muted)">
-        {proofLabel}:{" "}
-        <span className="text-(color:--findings-list-fg)">
-          {f.proofKind === "quote" ? `“${f.proofText}”` : f.proofText}
-        </span>
-      </p>
-      <p className="text-caption">{f.explanation}</p>
-    </li>
-  );
-}
-
-function Results({ view }: { view: EmailAuditView }) {
-  const inToolkit = view.findings.filter((f) => !f.outsideToolkit);
-  const outside = view.findings.filter((f) => f.outsideToolkit);
-  const friction = view.findings.filter((f) => f.verdict === "friction").length;
-  const working = view.findings.length - friction;
-  const used = view.shortlist.length;
-  return (
-    <div className="grid gap-3">
-      <p className="text-caption font-medium">{c.audit.summary(friction, working)}</p>
-      <details className="text-caption text-(color:--findings-list-muted)">
-        <summary className="cursor-pointer">{c.audit.usedPrinciples(used)}</summary>
-        <ul className="mt-1 grid gap-0.5">
-          {view.shortlist.map((p) => (
-            <li key={p.key}>
-              {p.name}
-              {p.extra ? ` · ${c.audit.extraMarker}` : ""}
-            </li>
-          ))}
-        </ul>
-      </details>
-      {PART_ORDER.map((part) => {
-        const list = inToolkit.filter((f) => f.part === part);
-        if (!list.length) return null;
-        return (
-          <section key={part} aria-label={c.audit.parts[part]} className="grid gap-1.5">
-            <h4 className="text-small font-medium">{c.audit.parts[part]}</h4>
-            <ul className="grid gap-1.5">
-              {list.map((f) => (
-                <Finding key={f.id} f={f} />
-              ))}
-            </ul>
-          </section>
-        );
-      })}
-      {!inToolkit.length ? (
-        <p className="text-caption text-(color:--findings-list-muted)">{c.audit.noFindings}</p>
-      ) : null}
-      {outside.length ? (
-        <section aria-label={c.audit.outsideTitle} className="grid gap-1.5">
-          <h4 className="text-small font-medium">{c.audit.outsideTitle}</h4>
-          <p className="text-caption text-(color:--findings-list-muted)">{c.audit.outsideHelp}</p>
-          <ul className="grid gap-1.5">
-            {outside.map((f) => (
-              <Finding key={f.id} f={f} />
-            ))}
-          </ul>
-        </section>
-      ) : null}
-      {view.droppedCount ? (
-        <p className="text-caption text-(color:--findings-list-muted)">
-          {c.audit.dropped(view.droppedCount)}
-        </p>
-      ) : null}
-      {!view.usedImage ? (
-        <p className="text-caption text-(color:--findings-list-muted)">{c.audit.noImage}</p>
-      ) : null}
-      {!view.usedMeasured ? (
-        <p className="text-caption text-(color:--findings-list-muted)">{c.audit.noMeasured}</p>
-      ) : null}
-    </div>
-  );
-}
-
-/** The quick audit of one email, in the details panel (AC31.6–AC31.8). */
-export function EmailAuditSection({ emailId, fns }: { emailId: string; fns: EmailAuditFns }) {
+/** The quick audit's state for one email: load, keep checking while it runs, start it. */
+export function useEmailAudit(emailId: string, fns: EmailAuditFns) {
   const [loaded, setLoaded] = useState<{ emailId: string; view: EmailAuditView | null } | null>(
     null,
   );
@@ -162,41 +60,209 @@ export function EmailAuditSection({ emailId, fns }: { emailId: string; fns: Emai
     setStarting(false);
   }
 
-  const busy = starting || running;
+  return { view, running, busy: starting || running, failedToStart, start };
+}
+
+export type EmailAudit = ReturnType<typeof useEmailAudit>;
+
+/** DS33: what kind of finding this is, so toolkit judgements and measurements aren't confused. */
+function KindTag({
+  kind,
+  principle,
+}: {
+  kind: "toolkit" | "technical" | "outside";
+  principle?: string;
+}) {
   return (
-    <section aria-label={c.audit.title} className="grid gap-3">
-      <h3 className="text-small font-medium">{c.audit.title}</h3>
-      <p className="text-caption text-(color:--findings-list-muted)">{c.audit.help}</p>
-      <p
-        data-testid="audit-preview"
-        className="text-caption font-medium text-(color:--findings-list-muted)"
-      >
-        {c.audit.preview}
+    <span
+      data-testid="finding-kind"
+      className="rounded-full bg-(--findings-list-chip-bg) px-2 text-caption font-medium text-(color:--findings-list-muted)"
+    >
+      {kind === "toolkit"
+        ? c.overview.toolkit(principle ?? "")
+        : kind === "technical"
+          ? c.overview.technical
+          : c.overview.outside}
+    </span>
+  );
+}
+
+function Finding({ f }: { f: AuditFinding }) {
+  const proofLabel =
+    f.proofKind === "quote"
+      ? c.audit.proofQuote
+      : f.proofKind === "image"
+        ? c.audit.proofImage
+        : c.audit.proofMeasured;
+  return (
+    <li
+      className="grid gap-1.5 rounded-(--findings-list-radius) border border-(color:--findings-list-border) p-2.5"
+      data-testid="audit-finding"
+    >
+      <div className="flex flex-wrap items-center gap-1.5">
+        {f.outsideToolkit || !f.principleName ? (
+          <KindTag kind="outside" />
+        ) : (
+          <KindTag kind="toolkit" principle={f.principleName} />
+        )}
+        <Badge>{c.audit.parts[f.part]}</Badge>
+        {f.strength ? <StrengthTag level={f.strength} of="strength" /> : null}
+      </div>
+      {f.extra ? (
+        <p className="text-caption text-(color:--findings-list-muted)">{c.audit.extraMarker}</p>
+      ) : null}
+      <p className="text-caption text-(color:--findings-list-muted)">
+        {proofLabel}:{" "}
+        <span className="text-(color:--findings-list-fg)">
+          {f.proofKind === "quote" ? `“${f.proofText}”` : f.proofText}
+        </span>
       </p>
-      <Button
-        variant="secondary"
-        size="sm"
-        className="justify-self-start"
-        loading={busy}
-        loadingLabel={c.audit.running}
-        onClick={() => void start()}
-      >
-        {view && view.status !== "running" ? c.audit.again : c.audit.run}
-      </Button>
-      {running ? (
-        <p role="status" className="text-caption text-(color:--findings-list-muted)">
-          {c.audit.running}
+      <p className="text-caption">{f.explanation}</p>
+    </li>
+  );
+}
+
+function Check({ check }: { check: PhoneCheck }) {
+  return (
+    <li
+      className="grid gap-1.5 rounded-(--findings-list-radius) border border-(color:--findings-list-border) p-2.5"
+      data-testid="technical-check"
+    >
+      <div className="flex flex-wrap items-center gap-1.5">
+        <KindTag kind="technical" />
+      </div>
+      <p className="text-caption">{check.text}</p>
+    </li>
+  );
+}
+
+const byPart = (a: AuditFinding, b: AuditFinding) =>
+  PART_ORDER.indexOf(a.part) - PART_ORDER.indexOf(b.part);
+
+/**
+ * The Overview of an email's panel (AC31.6–AC31.8, DS33): run the quick audit, then one list of
+ * what needs attention and folds for what works. Toolkit findings, technical checks (measured
+ * from the phone view) and problems outside the toolkit each carry a tag. A measured problem the
+ * audit restates without a toolkit principle is left out: the technical check already says it.
+ */
+export function EmailAuditSection({
+  audit,
+  checks,
+}: {
+  audit: EmailAudit;
+  /** The phone view's technical checks; `null` until it's prepared. */
+  checks: PhoneCheck[] | null;
+}) {
+  const { view, running, busy } = audit;
+  const done = view?.status === "done" ? view : null;
+  const findings = (done?.findings ?? []).filter(
+    (f) => !(f.outsideToolkit && f.proofKind === "measured"),
+  );
+  const friction = findings.filter((f) => f.verdict === "friction").sort(byPart);
+  const working = findings.filter((f) => f.verdict === "working").sort(byPart);
+  const failing = (checks ?? []).filter((k) => !k.ok);
+  const passing = (checks ?? []).filter((k) => k.ok);
+  const attention = friction.length + failing.length;
+
+  return (
+    <div className="grid gap-5">
+      <section aria-label={c.audit.title} className="grid gap-2">
+        <p
+          data-testid="audit-preview"
+          className="text-caption font-medium text-(color:--findings-list-muted)"
+        >
+          {c.audit.preview}
+        </p>
+        <div className="flex flex-wrap items-center gap-2">
+          <Button
+            variant="secondary"
+            size="sm"
+            loading={busy}
+            loadingLabel={c.audit.running}
+            onClick={() => void audit.start()}
+          >
+            {view && view.status !== "running" ? c.audit.again : c.audit.run}
+          </Button>
+          {done ? (
+            <span className="text-caption text-(color:--findings-list-muted)">
+              {c.audit.summary(friction.length, working.length)}
+            </span>
+          ) : null}
+        </div>
+        {running ? (
+          <p role="status" className="text-caption text-(color:--findings-list-muted)">
+            {c.audit.running}
+          </p>
+        ) : null}
+        {audit.failedToStart || view?.status === "failed" ? (
+          <p role="alert" className="text-caption text-(color:--findings-list-error)">
+            {view?.errorCode === "no_toolkit" ? c.audit.noToolkit : c.audit.failed}
+          </p>
+        ) : null}
+        {view === null ? (
+          <p className="text-caption text-(color:--findings-list-muted)">{c.audit.notRun}</p>
+        ) : null}
+        <p className="text-caption text-(color:--findings-list-muted)">{c.overview.kindsHelp}</p>
+      </section>
+
+      <PanelFold id="attention" title={c.overview.needsAttention} count={attention} defaultOpen>
+        {attention ? (
+          <ul className="grid gap-1.5">
+            {friction.map((f) => (
+              <Finding key={f.id} f={f} />
+            ))}
+            {failing.map((k) => (
+              <Check key={k.key} check={k} />
+            ))}
+          </ul>
+        ) : (
+          <p className="text-caption text-(color:--findings-list-muted)">{c.overview.nothing}</p>
+        )}
+      </PanelFold>
+
+      {working.length ? (
+        <PanelFold id="working" title={c.overview.workingWell} count={working.length}>
+          <ul className="grid gap-1.5">
+            {working.map((f) => (
+              <Finding key={f.id} f={f} />
+            ))}
+          </ul>
+        </PanelFold>
+      ) : null}
+
+      {passing.length ? (
+        <PanelFold id="checks-passed" title={c.overview.checksPassed} count={passing.length}>
+          <ul className="grid gap-1 text-caption">
+            {passing.map((k) => (
+              <li key={k.key} data-testid="technical-check-passed">
+                {k.text}
+              </li>
+            ))}
+          </ul>
+        </PanelFold>
+      ) : null}
+
+      {done ? (
+        <PanelFold id="principles" title={c.audit.usedPrinciples(done.shortlist.length)}>
+          <ul className="grid gap-0.5 text-caption text-(color:--findings-list-muted)">
+            {done.shortlist.map((p) => (
+              <li key={p.key}>
+                {p.name}
+                {p.extra ? ` · ${c.audit.extraMarker}` : ""}
+              </li>
+            ))}
+          </ul>
+        </PanelFold>
+      ) : null}
+
+      {done?.droppedCount ? (
+        <p className="text-caption text-(color:--findings-list-muted)">
+          {c.audit.dropped(done.droppedCount)}
         </p>
       ) : null}
-      {failedToStart || view?.status === "failed" ? (
-        <p role="alert" className="text-caption text-(color:--findings-list-error)">
-          {view?.errorCode === "no_toolkit" ? c.audit.noToolkit : c.audit.failed}
-        </p>
+      {done && !done.usedImage ? (
+        <p className="text-caption text-(color:--findings-list-muted)">{c.audit.noImage}</p>
       ) : null}
-      {view === null ? (
-        <p className="text-caption text-(color:--findings-list-muted)">{c.audit.notRun}</p>
-      ) : null}
-      {view?.status === "done" ? <Results view={view} /> : null}
-    </section>
+    </div>
   );
 }

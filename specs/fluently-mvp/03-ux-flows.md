@@ -909,6 +909,30 @@ Format: user action → system response → resulting state (ACs).
 | editing.redrawBody | "Fluently groups the findings into themes again, including friction from emails added since research. It doesn't search again. Themes people wrote or edited stay." |
 | editing.redrawDone / editing.redrawFailed | "Themes redrawn." / "Couldn't redraw the themes. Try again in a minute." |
 
+**Added 2026-12-08 (DS33, the side panel as summary, tabs and folds; Replace email): please confirm this wording.** Every card's side panel has the same layout: a header with the card's ⋯ menu, the title, a summary (status, the traced path; for an email, the phone view), then tabs. An email's phone view is prepared without a click, and what it measures shows as technical checks. Every item in an email's Overview carries a tag saying what kind of finding it is.
+
+| Key | Copy |
+|---|---|
+| inspector.tabs / inspector.overview / inspector.email / inspector.sources / inspector.about | "Card details" (the tab list's name, for screen readers) / "Overview" / "Email" / "Sources" / "About" |
+| inspector.moreActions | "More actions" (the ⋯ menu: Edit, and Show what this is built from) |
+| inspector.linkedCards / editing.connections | "Linked cards" (the fold in About; was "Connections") |
+| trace.button / trace.clear | "Show what this is built from" / "Hide the path" (was "Trace" / "Clear trace"; not offered on objectives, emails, sources, the ethics check or overrides) |
+| email.overview.needsAttention / workingWell / checksPassed / nothing | "Needs attention" / "Working well" / "Technical checks passed" / "Nothing needs attention." |
+| email.overview.toolkit / technical / outside | "Toolkit · [principle]" / "Technical check" / "Outside the toolkit" (the tag on every item) |
+| email.overview.kindsHelp | "Toolkit findings are judged against your toolkit's principles. Technical checks are measured from the phone view." |
+| email.overview.buttonsAndLinks / colours | "Buttons and links" / "Colours" (folds in the Email tab) |
+| email.checks.fits / shrunk | "Fits a phone screen without shrinking." / "Wider than a phone ([n] px), so it's shrunk to fit. Text and buttons end up smaller." |
+| email.checks.contrastOk / contrastBad | "All text is easy to read against its background ([n] checked)." / "[n] of [m] bits of text are hard to read against their background. Hardest: "[text]" ([ratio] to 1)." |
+| email.checks.tapOk / tapBad | "Buttons are big enough to tap with a thumb." / "[n] button is / buttons are smaller than a thumb needs (44 px)." |
+| email.checks.foldOk / foldBad | "The main button shows without scrolling." / "The main button is below the first screen; people have to scroll to find it." |
+| email.checks.preheaderOk / preheaderMissing | "Has a preheader ([n] characters)." / "No preheader, so the inbox shows the first line of the email instead." |
+| email.checks.altOk / altBad | "All [n] images have a description." / "[n] of [m] images have no description for screen readers." |
+| email.checks.length | "[n] words, about [m] phone screens long." (information, never a problem) |
+| email.render.preparing / prepareFailed / tryAgain | "Preparing the phone view…" / "Couldn't prepare the phone view." / "Try again" (replace "Render for the audit", "Render again", "Not rendered yet…", "Rendered for the audit…" and "Measured") |
+| email.replace.button / title / submit | "Replace email" / "Replace this email" / "Replace email" |
+| email.replace.body | "Upload or paste the new version. It keeps this card and its links; Fluently checks it again, and anything built from the old version is marked out of date." |
+| email.replace.done | "Email replaced." |
+
 **Added 2026-12-07 (DS32): agreed with the owner.** Objective cards use the objective's name as their label ("Behavioural objective", "Business objective") above its text, with no line underneath.
 
 ## 8. Behavioural design notes (for Fluently's own interface)
